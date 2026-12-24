@@ -217,6 +217,7 @@ export default function ProductCategories() {
                       {/* Independent transparent product bag asset */}
                       <div className="relative -mx-3 mt-auto h-[245px] sm:h-[260px] xl:h-[280px]">
                         <Image
+                          unoptimized
                           src={`${category.image}`}
                           alt={`${category.title} product packaging`}
                           fill

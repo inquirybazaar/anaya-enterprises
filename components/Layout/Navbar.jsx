@@ -108,6 +108,7 @@ export default function Navbar({
             {/* Logo */}
             <Link href="/" aria-label="Aanya Enterprises home" className="relative block h-10 w-[130px] shrink-0 md:h-17 sm:w-[185px]">
               <Image
+                unoptimized
                 src={logoSrc}
                 alt="Aanya Enterprises"
                 height={100}

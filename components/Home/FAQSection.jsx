@@ -223,6 +223,7 @@ export default function FAQSection({
           <div className="relative flex min-w-0 flex-col overflow-hidden rounded-[18px] bg-[#302820] sm:rounded-[20px]">
             <div className="faq-photo group relative min-h-[290px] flex-1 overflow-hidden bg-[#DED3C3] sm:min-h-[340px] lg:min-h-[365px]">
               <Image
+                unoptimized
                 src="/faq2.webp"
                 alt="Three industrial titanium dioxide bulk bags stored in a warehouse"
                 fill

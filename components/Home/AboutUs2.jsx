@@ -478,6 +478,7 @@ export default function AboutUs2() {
                 className={`about-gallery-item group relative w-full overflow-hidden bg-[#EDE5D8] ${item.shape} ${item.height}`}
               >
                 <Image
+                  unoptimized
                   src={item.image}
                   alt={item.alt}
                   fill

@@ -223,6 +223,7 @@ export default function Testimonials() {
             <div className="testimonial-product relative mx-auto mt-7 aspect-square w-full h-[600px] lg:mx-0 lg:mt-9">
 
               <Image
+                unoptimized
                 src="/testi2.webp"
                 alt="Titanium dioxide powder and industrial chemical products supplied by Aanya Enterprises"
                 fill
@@ -289,6 +290,7 @@ export default function Testimonials() {
                   <div className="relative h-[54px] w-[54px] shrink-0 overflow-hidden rounded-full border border-[#D8C7AC] bg-[#E5DACC] sm:h-[60px] sm:w-[60px]">
 
                     <Image
+                      unoptimized
                       src={item.image}
                       alt=""
                       fill

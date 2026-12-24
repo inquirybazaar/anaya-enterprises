@@ -378,6 +378,7 @@ export default function IndustriesSection() {
                       >
 
                         <Image
+                          unoptimized
                           src={industry.image}
                           alt={`${industry.title} industry applications`}
                           fill

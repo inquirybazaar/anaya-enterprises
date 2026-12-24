@@ -253,6 +253,7 @@ export default function CompanyStats() {
             className="stats-factory-image pointer-events-none absolute inset-y-0 right-0 -z-10 w-[65%] overflow-hidden sm:w-[48%] lg:w-[38%]"
           >
             <Image
+              unoptimized
               src="/images/about/chemical-plant.webp"
               alt=""
               fill
