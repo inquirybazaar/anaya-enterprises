@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { Suspense, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -252,136 +252,139 @@ export default function WhyChooseUs() {
 
         <div className="why-slider">
 
-          <Swiper
-            modules={[Autoplay, Pagination, A11y]}
-            onSwiper={(swiper) => {
-              swiperRef.current = swiper;
+          {/* Swiper reads the current time while rendering, so it cannot be prerendered */}
+          <Suspense fallback={<div aria-hidden="true" className="h-[385px] lg:h-[480px]" />}>
+            <Swiper
+              modules={[Autoplay, Pagination, A11y]}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
 
-              if (
-                window.matchMedia(
-                  "(prefers-reduced-motion: reduce)"
-                ).matches
-              ) {
-                swiper.autoplay.stop();
-                setIsPlaying(false);
-              }
-            }}
-            slidesPerView={1}
-            spaceBetween={16}
-            centeredSlides={true}
-            loop={true}
-            speed={900}
-            grabCursor={true}
-            watchSlidesProgress={true}
-            autoplay={{
-              delay: 3500,
-              disableOnInteraction: false,
-              pauseOnMouseEnter: true,
-            }}
-            pagination={{
-              clickable: true,
-              dynamicBullets: false,
-            }}
-            breakpoints={{
-              640: {
-                slidesPerView: 2,
-                centeredSlides: false,
-                spaceBetween: 20,
-              },
-              1024: {
-                slidesPerView: 3,
-                centeredSlides: true,
-                spaceBetween: 24,
-              },
-            }}
-            className="why-swiper"
-          >
-            {FEATURES.map((feature, index) => {
-              const Icon = feature.icon;
+                if (
+                  window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                  ).matches
+                ) {
+                  swiper.autoplay.stop();
+                  setIsPlaying(false);
+                }
+              }}
+              slidesPerView={1}
+              spaceBetween={16}
+              centeredSlides={true}
+              loop={true}
+              speed={900}
+              grabCursor={true}
+              watchSlidesProgress={true}
+              autoplay={{
+                delay: 3500,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }}
+              pagination={{
+                clickable: true,
+                dynamicBullets: false,
+              }}
+              breakpoints={{
+                640: {
+                  slidesPerView: 2,
+                  centeredSlides: false,
+                  spaceBetween: 20,
+                },
+                1024: {
+                  slidesPerView: 3,
+                  centeredSlides: true,
+                  spaceBetween: 24,
+                },
+              }}
+              className="why-swiper"
+            >
+              {FEATURES.map((feature, index) => {
+                const Icon = feature.icon;
 
-              return (
-                <SwiperSlide key={feature.title}>
-
-                  {/* ==========================================
-                      FEATURE CARD
-                  ========================================== */}
-
-                  <article className="why-card group relative isolate flex min-h-[340px] flex-col items-center justify-center overflow-hidden rounded-[22px] border border-[#E5DACC]/60 bg-[#EFE8DD] px-6 py-9 text-center transition-[background-color,border-color] duration-500 hover:border-[#B89B65]/40 hover:bg-[#EAE0D1] sm:px-8 lg:min-h-[380px] lg:rounded-[26px] lg:px-8">
+                return (
+                  <SwiperSlide key={feature.title}>
 
                     {/* ==========================================
-                        DYNAMIC BACKGROUND SVG ICON
+                        FEATURE CARD
                     ========================================== */}
 
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center overflow-hidden"
-                    >
-                      <Icon
-                        strokeWidth={0.8}
-                        className="h-[240px] w-[240px] shrink-0 text-[#B89B65]/15 transition-transform duration-1000 ease-out group-hover:rotate-6 group-hover:scale-110 sm:h-[270px] sm:w-[270px] xl:h-[300px] xl:w-[300px]"
-                      />
-                    </div>
+                    <article className="why-card group relative isolate flex min-h-[340px] flex-col items-center justify-center overflow-hidden rounded-[22px] border border-[#E5DACC]/60 bg-[#EFE8DD] px-6 py-9 text-center transition-[background-color,border-color] duration-500 hover:border-[#B89B65]/40 hover:bg-[#EAE0D1] sm:px-8 lg:min-h-[380px] lg:rounded-[26px] lg:px-8">
 
-                    {/* ==========================================
-                        CARD NUMBER
-                    ========================================== */}
+                      {/* ==========================================
+                          DYNAMIC BACKGROUND SVG ICON
+                      ========================================== */}
 
-                    <span
-                      aria-hidden="true"
-                      className="absolute right-6 top-5 text-[13px] font-medium tracking-[0.15em] text-[#8E6B35]/60"
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
-                    {/* ==========================================
-                        MAIN FOREGROUND ICON
-                    ========================================== */}
-
-                    <div className="relative mb-6 flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full bg-[#302820] text-[#D4B77D] transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:scale-105 group-hover:bg-[#8E6B35] group-hover:text-white lg:h-[76px] lg:w-[76px]">
-
-                      <Icon
+                      <div
                         aria-hidden="true"
-                        strokeWidth={1.65}
-                        className="h-8 w-8 lg:h-9 lg:w-9"
+                        className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center overflow-hidden"
+                      >
+                        <Icon
+                          strokeWidth={0.8}
+                          className="h-[240px] w-[240px] shrink-0 text-[#B89B65]/15 transition-transform duration-1000 ease-out group-hover:rotate-6 group-hover:scale-110 sm:h-[270px] sm:w-[270px] xl:h-[300px] xl:w-[300px]"
+                        />
+                      </div>
+
+                      {/* ==========================================
+                          CARD NUMBER
+                      ========================================== */}
+
+                      <span
+                        aria-hidden="true"
+                        className="absolute right-6 top-5 text-[13px] font-medium tracking-[0.15em] text-[#8E6B35]/60"
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+
+                      {/* ==========================================
+                          MAIN FOREGROUND ICON
+                      ========================================== */}
+
+                      <div className="relative mb-6 flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full bg-[#302820] text-[#D4B77D] transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:scale-105 group-hover:bg-[#8E6B35] group-hover:text-white lg:h-[76px] lg:w-[76px]">
+
+                        <Icon
+                          aria-hidden="true"
+                          strokeWidth={1.65}
+                          className="h-8 w-8 lg:h-9 lg:w-9"
+                        />
+
+                      </div>
+
+                      {/* ==========================================
+                          FEATURE TITLE
+                      ========================================== */}
+
+                      <h3 className="relative font-serif text-[25px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#302820] lg:text-[28px]">
+
+                        {feature.title}
+
+                      </h3>
+
+                      {/* ==========================================
+                          MUTED GOLD DIVIDER
+                      ========================================== */}
+
+                      <span
+                        aria-hidden="true"
+                        className="relative my-5 h-[2px] w-12 shrink-0 rounded-full bg-[#B89B65] transition-[width] duration-500 group-hover:w-20"
                       />
 
-                    </div>
+                      {/* ==========================================
+                          FEATURE DESCRIPTION
+                      ========================================== */}
 
-                    {/* ==========================================
-                        FEATURE TITLE
-                    ========================================== */}
+                      <p className="relative max-w-[380px] text-[14px] leading-[1.8] text-[#655B50] lg:text-[15px]">
 
-                    <h3 className="relative font-serif text-[25px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#302820] lg:text-[28px]">
+                        {feature.description}
 
-                      {feature.title}
+                      </p>
 
-                    </h3>
+                    </article>
 
-                    {/* ==========================================
-                        MUTED GOLD DIVIDER
-                    ========================================== */}
-
-                    <span
-                      aria-hidden="true"
-                      className="relative my-5 h-[2px] w-12 shrink-0 rounded-full bg-[#B89B65] transition-[width] duration-500 group-hover:w-20"
-                    />
-
-                    {/* ==========================================
-                        FEATURE DESCRIPTION
-                    ========================================== */}
-
-                    <p className="relative max-w-[380px] text-[14px] leading-[1.8] text-[#655B50] lg:text-[15px]">
-
-                      {feature.description}
-
-                    </p>
-
-                  </article>
-
-                </SwiperSlide>
-              );
-            })}
-          </Swiper>
+                  </SwiperSlide>
+                );
+              })}
+            </Swiper>
+          </Suspense>
 
           {/* ==========================================
               SLIDER NAVIGATION

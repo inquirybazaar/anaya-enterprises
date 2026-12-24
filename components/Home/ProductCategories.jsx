@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { Suspense, useId, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
@@ -154,79 +154,82 @@ export default function ProductCategories() {
 
         {/* Product carousel */}
         <div className="pc-slider-reveal relative">
-          <Swiper
-            modules={[Autoplay, Pagination, A11y]}
-            onSwiper={(swiper) => {
-              swiperRef.current = swiper;
-              if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                swiper.autoplay.stop();
-              }
-              setIsPlaying(swiper.autoplay.running);
-            }}
-            onAutoplayStart={() => setIsPlaying(true)}
-            onAutoplayStop={() => setIsPlaying(false)}
-            slidesPerView={1}
-            spaceBetween={14}
-            speed={750}
-            rewind
-            grabCursor
-            autoplay={{
-              delay: 4000,
-              disableOnInteraction: false,
-              pauseOnMouseEnter: true,
-            }}
-            pagination={{ clickable: true }}
-            breakpoints={{
-              540: { slidesPerView: 2, spaceBetween: 16 },
-              900: { slidesPerView: 3, spaceBetween: 18 },
-              1200: { slidesPerView: 4, spaceBetween: 16 },
-              1536: { slidesPerView: 4, spaceBetween: 20 },
-            }}
-            className="pc-swiper"
-          >
-            {CATEGORIES.map((category, index) => {
-              const Icon = category.icon;
-              const alternate = index % 2 !== 0;
-              return (
-                <SwiperSlide key={category.title}>
-                  <Link
-                    href={category.href}
-                    aria-label={`Explore ${category.title}`}
-                    className={`pc-card group relative isolate flex h-full min-h-[420px] flex-col overflow-hidden rounded-[28px] p-6 transition-colors duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#8E6B35] sm:rounded-[30px]   ${
-                      alternate ? "bg-[#F2ECE2] hover:bg-[#EDE5D8]" : "bg-[#EDE5D8] hover:bg-[#E5D9C8]"
-                    }`}
-                  >
-                    {/* Rounded lower colour field, matching the reference */}
-                    <div
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute -bottom-[32%] -right-[48%] -z-10 h-[74%] w-[190%] -rotate-[22deg] rounded-[50%] ${
-                        alternate ? "bg-[#E6D8C1]" : "bg-[#DCCDB6]"
+          {/* Swiper reads the current time while rendering, so it cannot be prerendered */}
+          <Suspense fallback={<div aria-hidden="true" className="h-[462px]" />}>
+            <Swiper
+              modules={[Autoplay, Pagination, A11y]}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                  swiper.autoplay.stop();
+                }
+                setIsPlaying(swiper.autoplay.running);
+              }}
+              onAutoplayStart={() => setIsPlaying(true)}
+              onAutoplayStop={() => setIsPlaying(false)}
+              slidesPerView={1}
+              spaceBetween={14}
+              speed={750}
+              rewind
+              grabCursor
+              autoplay={{
+                delay: 4000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }}
+              pagination={{ clickable: true }}
+              breakpoints={{
+                540: { slidesPerView: 2, spaceBetween: 16 },
+                900: { slidesPerView: 3, spaceBetween: 18 },
+                1200: { slidesPerView: 4, spaceBetween: 16 },
+                1536: { slidesPerView: 4, spaceBetween: 20 },
+              }}
+              className="pc-swiper"
+            >
+              {CATEGORIES.map((category, index) => {
+                const Icon = category.icon;
+                const alternate = index % 2 !== 0;
+                return (
+                  <SwiperSlide key={category.title}>
+                    <Link
+                      href={category.href}
+                      aria-label={`Explore ${category.title}`}
+                      className={`pc-card group relative isolate flex h-full min-h-[420px] flex-col overflow-hidden rounded-[28px] p-6 transition-colors duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#8E6B35] sm:rounded-[30px]   ${
+                        alternate ? "bg-[#F2ECE2] hover:bg-[#EDE5D8]" : "bg-[#EDE5D8] hover:bg-[#E5D9C8]"
                       }`}
-                    />
-                    <div className="relative z-10">
-                     
-                      <h3 className="text-[27px] font-bold leading-tight tracking-[-0.035em] text-[#302820] xl:text-[32px]">
-                        {category.title}
-                      </h3>
-                      <p className="mt-2 text-[14px] leading-4 text-[#4A423A] md:text-[14px]">
-                        {category.description}
-                      </p>
-                    </div>
-                    {/* Independent transparent product bag asset */}
-                    <div className="relative -mx-3 mt-auto h-[245px] sm:h-[260px] xl:h-[280px]">
-                      <Image
-                        src={`${category.image}`}
-                        alt={`${category.title} product packaging`}
-                        fill
-                        sizes="(max-width: 539px) 90vw, (max-width: 899px) 46vw, (max-width: 1199px) 30vw, 24vw"
-                        className="object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+                    >
+                      {/* Rounded lower colour field, matching the reference */}
+                      <div
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute -bottom-[32%] -right-[48%] -z-10 h-[74%] w-[190%] -rotate-[22deg] rounded-[50%] ${
+                          alternate ? "bg-[#E6D8C1]" : "bg-[#DCCDB6]"
+                        }`}
                       />
-                    </div>
-                  </Link>
-                </SwiperSlide>
-              );
-            })}
-          </Swiper>
+                      <div className="relative z-10">
+                       
+                        <h3 className="text-[27px] font-bold leading-tight tracking-[-0.035em] text-[#302820] xl:text-[32px]">
+                          {category.title}
+                        </h3>
+                        <p className="mt-2 text-[14px] leading-4 text-[#4A423A] md:text-[14px]">
+                          {category.description}
+                        </p>
+                      </div>
+                      {/* Independent transparent product bag asset */}
+                      <div className="relative -mx-3 mt-auto h-[245px] sm:h-[260px] xl:h-[280px]">
+                        <Image
+                          src={`${category.image}`}
+                          alt={`${category.title} product packaging`}
+                          fill
+                          sizes="(max-width: 539px) 90vw, (max-width: 899px) 46vw, (max-width: 1199px) 30vw, 24vw"
+                          className="object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+                        />
+                      </div>
+                    </Link>
+                  </SwiperSlide>
+                );
+              })}
+            </Swiper>
+          </Suspense>
 
           {/* Floating side arrows */}
           <button

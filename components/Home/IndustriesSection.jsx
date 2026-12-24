@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { Suspense, useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -293,164 +293,167 @@ export default function IndustriesSection() {
 
         <div className="industry-slider">
 
-          <Swiper
-            modules={[Autoplay, Scrollbar, FreeMode, A11y]}
-            onSwiper={(swiper) => {
-              swiperRef.current = swiper;
+          {/* Swiper reads the current time while rendering, so it cannot be prerendered */}
+          <Suspense fallback={<div aria-hidden="true" className="h-[328px] sm:h-[348px] lg:h-[355px] xl:h-[385px]" />}>
+            <Swiper
+              modules={[Autoplay, Scrollbar, FreeMode, A11y]}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
 
-              if (
-                window.matchMedia(
-                  "(prefers-reduced-motion: reduce)"
-                ).matches
-              ) {
-                swiper.autoplay.stop();
-              }
-            }}
-            slidesPerView={1.08}
-            spaceBetween={12}
-            speed={850}
-            grabCursor={true}
-            freeMode={{
-              enabled: true,
-              sticky: true,
-            }}
-            autoplay={{
-              delay: 3500,
-              disableOnInteraction: false,
-              pauseOnMouseEnter: true,
-              stopOnLastSlide: false,
-            }}
-            scrollbar={{
-              draggable: true,
-              hide: false,
-            }}
-            breakpoints={{
-              480: {
-                slidesPerView: 1.5,
-                spaceBetween: 14,
-              },
-              640: {
-                slidesPerView: 2.1,
-                spaceBetween: 16,
-              },
-              1024: {
-                slidesPerView: 3,
-                spaceBetween: 18,
-              },
-              1440: {
-                slidesPerView: 3.15,
-                spaceBetween: 20,
-              },
-            }}
-            className="industries-swiper"
-          >
+                if (
+                  window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                  ).matches
+                ) {
+                  swiper.autoplay.stop();
+                }
+              }}
+              slidesPerView={1.08}
+              spaceBetween={12}
+              speed={850}
+              grabCursor={true}
+              freeMode={{
+                enabled: true,
+                sticky: true,
+              }}
+              autoplay={{
+                delay: 3500,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+                stopOnLastSlide: false,
+              }}
+              scrollbar={{
+                draggable: true,
+                hide: false,
+              }}
+              breakpoints={{
+                480: {
+                  slidesPerView: 1.5,
+                  spaceBetween: 14,
+                },
+                640: {
+                  slidesPerView: 2.1,
+                  spaceBetween: 16,
+                },
+                1024: {
+                  slidesPerView: 3,
+                  spaceBetween: 18,
+                },
+                1440: {
+                  slidesPerView: 3.15,
+                  spaceBetween: 20,
+                },
+              }}
+              className="industries-swiper"
+            >
 
-            {INDUSTRIES.map((industry, index) => {
-              const alternate = index % 2 !== 0;
+              {INDUSTRIES.map((industry, index) => {
+                const alternate = index % 2 !== 0;
 
-              return (
-                <SwiperSlide key={industry.id}>
+                return (
+                  <SwiperSlide key={industry.id}>
 
-                  <article
-                    style={{
-                      backgroundColor: industry.background,
-                    }}
-                    className="industry-card group relative isolate h-[280px] overflow-hidden rounded-[28px] p-5 sm:h-[300px] sm:rounded-[32px] sm:p-6 xl:h-[330px] xl:rounded-[38px] xl:p-7"
-                  >
-
-                    {/* ==========================================
-                        INDUSTRY IMAGE
-                    ========================================== */}
-
-                    <div
-                      className={`absolute right-5 z-0 w-[47%] overflow-hidden sm:right-6 xl:right-7 ${
-                        alternate
-                          ? "bottom-5 h-[66%] sm:bottom-6 xl:bottom-7"
-                          : "top-5 h-[68%] sm:top-6 xl:top-7"
-                      }`}
+                    <article
                       style={{
-                        clipPath: alternate
-                          ? "url(#industry-image-shape-up)"
-                          : "url(#industry-image-shape-down)",
+                        backgroundColor: industry.background,
                       }}
+                      className="industry-card group relative isolate h-[280px] overflow-hidden rounded-[28px] p-5 sm:h-[300px] sm:rounded-[32px] sm:p-6 xl:h-[330px] xl:rounded-[38px] xl:p-7"
                     >
 
-                      <Image
-                        src={industry.image}
-                        alt={`${industry.title} industry applications`}
-                        fill
-                        sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 18vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                      />
+                      {/* ==========================================
+                          INDUSTRY IMAGE
+                      ========================================== */}
 
-                    </div>
+                      <div
+                        className={`absolute right-5 z-0 w-[47%] overflow-hidden sm:right-6 xl:right-7 ${
+                          alternate
+                            ? "bottom-5 h-[66%] sm:bottom-6 xl:bottom-7"
+                            : "top-5 h-[68%] sm:top-6 xl:top-7"
+                        }`}
+                        style={{
+                          clipPath: alternate
+                            ? "url(#industry-image-shape-up)"
+                            : "url(#industry-image-shape-down)",
+                        }}
+                      >
 
-                    {/* ==========================================
-                        CARD CONTENT
-                    ========================================== */}
+                        <Image
+                          src={industry.image}
+                          alt={`${industry.title} industry applications`}
+                          fill
+                          sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 18vw"
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                        />
 
-                    <div
-                      className={`relative z-10 flex w-[52%] flex-col items-start ${
-                        alternate
-                          ? "justify-start"
-                          : "h-full justify-end"
-                      }`}
-                    >
+                      </div>
 
-                      {/* Category Badge */}
+                      {/* ==========================================
+                          CARD CONTENT
+                      ========================================== */}
 
-                      <span className="mb-3 inline-flex rounded-full border border-[#302820]/60 px-2.5 py-0.5 text-[10px] font-medium leading-tight text-[#302820] sm:text-[11px]">
+                      <div
+                        className={`relative z-10 flex w-[52%] flex-col items-start ${
+                          alternate
+                            ? "justify-start"
+                            : "h-full justify-end"
+                        }`}
+                      >
 
-                        Industry
+                        {/* Category Badge */}
 
-                      </span>
+                        <span className="mb-3 inline-flex rounded-full border border-[#302820]/60 px-2.5 py-0.5 text-[10px] font-medium leading-tight text-[#302820] sm:text-[11px]">
 
-                      {/* Industry Name */}
+                          Industry
 
-                      <h3 className="text-[22px] font-semibold leading-[1.15] tracking-[-0.035em] text-[#302820] sm:text-[24px] xl:text-[29px]">
+                        </span>
 
-                        {industry.title}
+                        {/* Industry Name */}
 
-                      </h3>
+                        <h3 className="text-[22px] font-semibold leading-[1.15] tracking-[-0.035em] text-[#302820] sm:text-[24px] xl:text-[29px]">
 
-                      {/* Description */}
+                          {industry.title}
 
-                      <p className="mt-2 text-[12px] leading-[1.5] text-[#302820]/85 sm:text-[14px] xl:text-[15px]">
+                        </h3>
 
-                        {industry.description}
+                        {/* Description */}
 
-                      </p>
+                        <p className="mt-2 text-[12px] leading-[1.5] text-[#302820]/85 sm:text-[14px] xl:text-[15px]">
 
-                    </div>
+                          {industry.description}
 
-                    {/* ==========================================
-                        ARROW BUTTON
-                    ========================================== */}
+                        </p>
 
-                    <Link
-                      href={industry.href}
-                      aria-label={`Explore ${industry.title} industry`}
-                      className={`absolute left-5 z-20 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-white text-[#302820] transition-all duration-500 hover:rotate-12 hover:bg-[#302820] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#302820] sm:left-6 sm:h-[48px] sm:w-[48px] xl:left-7 xl:h-[54px] xl:w-[54px] ${
-                        alternate
-                          ? "bottom-5 sm:bottom-6 xl:bottom-7"
-                          : "top-5 sm:top-6 xl:top-7"
-                      }`}
-                    >
+                      </div>
 
-                      <ArrowUpRight
-                        strokeWidth={1.8}
-                        className="h-5 w-5 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-6 sm:w-6"
-                      />
+                      {/* ==========================================
+                          ARROW BUTTON
+                      ========================================== */}
 
-                    </Link>
+                      <Link
+                        href={industry.href}
+                        aria-label={`Explore ${industry.title} industry`}
+                        className={`absolute left-5 z-20 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-white text-[#302820] transition-all duration-500 hover:rotate-12 hover:bg-[#302820] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#302820] sm:left-6 sm:h-[48px] sm:w-[48px] xl:left-7 xl:h-[54px] xl:w-[54px] ${
+                          alternate
+                            ? "bottom-5 sm:bottom-6 xl:bottom-7"
+                            : "top-5 sm:top-6 xl:top-7"
+                        }`}
+                      >
 
-                  </article>
+                        <ArrowUpRight
+                          strokeWidth={1.8}
+                          className="h-5 w-5 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-6 sm:w-6"
+                        />
 
-                </SwiperSlide>
-              );
-            })}
+                      </Link>
 
-          </Swiper>
+                    </article>
+
+                  </SwiperSlide>
+                );
+              })}
+
+            </Swiper>
+          </Suspense>
 
           {/* Accessible Autoplay Control */}
 
