@@ -152,7 +152,7 @@ function FooterLinks({
 export default function Footer({
   logoSrc = "/Logo.Webp",
   copyrightYear = 2025,
-  marketplaceHref = "https://dir.inquirybazaar.com",
+  marketplaceHref = "https://inquirybazaar.com",
 }) {
   const footerRef = useRef(null);
 

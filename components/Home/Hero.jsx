@@ -174,7 +174,7 @@ export default function Hero({
 
       <Link
         href="/products"
-        className="group inline-flex items-center gap-3 rounded-lg bg-[#B89B65] px-5 py-3.5 text-sm font-bold text-[#302820] transition-colors hover:bg-[#D0B983]"
+        className="group inline-flex items-center gap-3 rounded-lg bg-[#B89B65] px-5 py-3.5 text-sm font-bold text-[#fff] transition-colors hover:bg-[#D0B983]"
       >
         Explore Products
 

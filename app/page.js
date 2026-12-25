@@ -3,6 +3,7 @@ import CompanyStats from '@/components/Home/CompanyStats'
 import FAQSection from '@/components/Home/FAQSection'
 import Hero from '@/components/Home/Hero'
 import IndustriesSection from '@/components/Home/IndustriesSection'
+import OurProcess from '@/components/Home/OurProcess'
 import ProductCategories from '@/components/Home/ProductCategories'
 import Testimonials from '@/components/Home/Testimonials'
 import WhyChooseUs from '@/components/Home/WhyChooseUs'
@@ -18,6 +19,7 @@ export default function page() {
     <AboutUs2/>
     <WhyChooseUs/>
     <IndustriesSection/>
+    <OurProcess/>
     <Testimonials/>
     <FAQSection/>
     </>
