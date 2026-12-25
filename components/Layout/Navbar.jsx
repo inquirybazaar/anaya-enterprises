@@ -95,8 +95,8 @@ export default function Navbar({
     <div
       className={`z-50 w-full px-2 sm:px-3 lg:px-4 ${
         overlay
-          ? "pointer-events-none absolute inset-x-0 top-0 pt-2 sm:pt-3 lg:pt-4"
-          : "relative bg-[#F7F4EF] py-3 lg:py-2"
+          ? "pointer-events-none fixed inset-x-0 top-0 pt-2 sm:pt-3 lg:pt-4"
+          : "sticky top-0 bg-[#F7F4EF] py-3 lg:py-2"
       }`}
     >
       <div className={`mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-[5%] ${

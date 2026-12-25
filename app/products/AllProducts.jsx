@@ -192,7 +192,7 @@ function EnquiryCard() {
   return (
     <aside
       aria-labelledby="product-enquiry-heading"
-      className="min-w-0 md:sticky md:top-5"
+      className="min-w-0 md:sticky md:top-28"
     >
       <div className="relative isolate overflow-hidden rounded-[20px] bg-[#302820] p-6 text-[#F7F4EF] sm:p-7">
         <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl border border-[#B89B65]/40 text-[#D4B77D]">
