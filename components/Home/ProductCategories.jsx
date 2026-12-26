@@ -125,28 +125,28 @@ export default function ProductCategories() {
     <section
       ref={sectionRef}
       aria-labelledby={headingId}
-      className="overflow-hidden bg-[#F7F4EF] py-6 sm:py-12"
+      className="overflow-hidden bg-white py-6 sm:py-12"
     >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-8 lg:px-12 xl:px-16">
         {/* Section heading */}
         <div className="mx-auto mb-9 max-w-[1300px] text-center lg:mb-12">
           <div className="mb-4 flex items-center justify-center gap-3 sm:gap-5">
-            <span className="pc-line h-[2px] w-8 origin-right bg-[#B89B65] sm:w-16" />
-            <span className="pc-eyebrow text-sm font-semibold text-[#8E6B35] sm:text-lg">
+            <span className="pc-line h-[2px] w-8 origin-right bg-primary sm:w-16" />
+            <span className="pc-eyebrow text-sm font-semibold text-primary-dark sm:text-lg">
               Our Product Categories
             </span>
-            <span className="pc-line h-[2px] w-8 origin-left bg-[#B89B65] sm:w-16" />
+            <span className="pc-line h-[2px] w-8 origin-left bg-primary sm:w-16" />
           </div>
           <div className="overflow-hidden pb-2">
             <h2
               id={headingId}
-              className="pc-heading text-[34px] font-bold leading-[1.12] tracking-[-0.045em] text-[#302820] sm:text-[46px] lg:text-[56px] xl:text-[62px]"
+              className="pc-heading text-[34px] font-bold leading-[1.12] tracking-[-0.045em] text-ink sm:text-[46px] lg:text-[56px] xl:text-[62px]"
             >
               Wide Range of{" "}
-              <span className="text-[#8E6B35]">Industrial Materials</span>
+              <span className="text-primary-dark">Industrial Materials</span>
             </h2>
           </div>
-          <p className="pc-description mx-auto mt-3 max-w-[1000px] text-[15px] leading-relaxed text-[#4A423A] sm:text-[17px] lg:text-[19px]">
+          <p className="pc-description mx-auto mt-3 max-w-[1000px] text-[15px] leading-relaxed text-muted sm:text-[17px] lg:text-[19px]">
             A comprehensive portfolio of high-quality chemical and mineral
             products for diverse industrial applications.
           </p>
@@ -194,23 +194,23 @@ export default function ProductCategories() {
                     <Link
                       href={category.href}
                       aria-label={`Explore ${category.title}`}
-                      className={`pc-card group relative isolate flex h-full min-h-[420px] flex-col overflow-hidden rounded-[28px] p-6 transition-colors duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#8E6B35] sm:rounded-[30px]   ${
-                        alternate ? "bg-[#F2ECE2] hover:bg-[#EDE5D8]" : "bg-[#EDE5D8] hover:bg-[#E5D9C8]"
+                      className={`pc-card group relative isolate flex h-full min-h-[420px] flex-col overflow-hidden rounded-[28px] p-6 transition-colors duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-primary-dark sm:rounded-[30px]   ${
+                        alternate ? "bg-surface hover:bg-soft" : "bg-soft hover:bg-tint"
                       }`}
                     >
                       {/* Rounded lower colour field, matching the reference */}
                       <div
                         aria-hidden="true"
                         className={`pointer-events-none absolute -bottom-[32%] -right-[48%] -z-10 h-[74%] w-[190%] -rotate-[22deg] rounded-[50%] ${
-                          alternate ? "bg-[#E6D8C1]" : "bg-[#DCCDB6]"
+                          alternate ? "bg-tint" : "bg-tint"
                         }`}
                       />
                       <div className="relative z-10">
                        
-                        <h3 className="text-[27px] font-bold leading-tight tracking-[-0.035em] text-[#302820] xl:text-[32px]">
+                        <h3 className="text-[27px] font-bold leading-tight tracking-[-0.035em] text-ink xl:text-[32px]">
                           {category.title}
                         </h3>
-                        <p className="mt-2 text-[14px] leading-4 text-[#4A423A] md:text-[14px]">
+                        <p className="mt-2 text-[14px] leading-4 text-muted md:text-[14px]">
                           {category.description}
                         </p>
                       </div>
@@ -237,7 +237,7 @@ export default function ProductCategories() {
             type="button"
             aria-label="Previous category"
             onClick={() => swiperRef.current?.slidePrev()}
-            className="absolute left-0 top-[45%] z-20 flex h-10 w-10 -translate-x-1/3 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#302820] shadow-[0_5px_20px_rgba(48,40,32,0.12)] transition-colors hover:bg-[#302820] hover:text-white sm:h-12 sm:w-12 lg:-translate-x-1/2"
+            className="absolute left-0 top-[45%] z-20 flex h-10 w-10 -translate-x-1/3 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-[0_5px_20px_rgba(11,42,66,0.12)] transition-colors hover:bg-primary hover:text-white sm:h-12 sm:w-12 lg:-translate-x-1/2"
           >
             <ChevronLeft aria-hidden="true" size={24} strokeWidth={2} />
           </button>
@@ -245,7 +245,7 @@ export default function ProductCategories() {
             type="button"
             aria-label="Next category"
             onClick={() => swiperRef.current?.slideNext()}
-            className="absolute right-0 top-[45%] z-20 flex h-10 w-10 translate-x-1/3 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#302820] shadow-[0_5px_20px_rgba(48,40,32,0.12)] transition-colors hover:bg-[#302820] hover:text-white sm:h-12 sm:w-12 lg:translate-x-1/2"
+            className="absolute right-0 top-[45%] z-20 flex h-10 w-10 translate-x-1/3 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-[0_5px_20px_rgba(11,42,66,0.12)] transition-colors hover:bg-primary hover:text-white sm:h-12 sm:w-12 lg:translate-x-1/2"
           >
             <ChevronRight aria-hidden="true" size={24} strokeWidth={2} />
           </button>
@@ -255,7 +255,7 @@ export default function ProductCategories() {
               type="button"
               onClick={toggleAutoplay}
               aria-label={isPlaying ? "Pause automatic sliding" : "Resume automatic sliding"}
-              className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-[#655B50] hover:bg-[#EDE5D8]"
+              className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-muted hover:bg-soft"
             >
               {isPlaying ? <Pause size={13} /> : <Play size={13} />}
               {isPlaying ? "Pause" : "Play"}
@@ -280,13 +280,13 @@ export default function ProductCategories() {
           width: 11px;
           height: 11px;
           border-radius: 30px;
-          background: #D6CCBE;
+          background: var(--color-tint);
           opacity: 1;
           transition: width 0.35s ease, background 0.35s ease;
         }
         .pc-swiper .swiper-pagination-bullet-active {
           width: 28px;
-          background: #B89B65;
+          background: var(--color-primary);
         }
         @media (prefers-reduced-motion: reduce) {
           .pc-swiper .swiper-wrapper,

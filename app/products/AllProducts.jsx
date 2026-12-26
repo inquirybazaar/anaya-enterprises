@@ -131,11 +131,11 @@ function ProductsHero() {
     <section
       ref={heroRef}
       aria-labelledby="products-heading"
-      className="relative isolate overflow-hidden pt-20 bg-[#F7F4EF]"
+      className="relative isolate overflow-hidden pt-20 bg-white"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-[8%] -top-[50%] -z-10 h-[185%] w-[65%] rounded-full bg-[#EDE5D8]/65"
+        className="pointer-events-none absolute -right-[8%] -top-[50%] -z-10 h-[185%] w-[65%] rounded-full bg-soft/65"
       />
 
       <div className="mx-auto grid max-w-[1600px] items-center gap-3 px-5 pb-5 pt-10 sm:px-8 lg:min-h-[340px] lg:grid-cols-[0.85fr_1.15fr] lg:gap-8 lg:px-[5%] lg:py-8">
@@ -143,16 +143,16 @@ function ProductsHero() {
         <div>
           <nav
             aria-label="Breadcrumb"
-            className="hero-breadcrumb mb-5 flex flex-wrap items-center gap-2 text-sm font-medium text-[#655B50]"
+            className="hero-breadcrumb mb-5 flex flex-wrap items-center gap-2 text-sm font-medium text-muted"
           >
             <Link
               href="/"
-              className="transition-colors hover:text-[#302820]"
+              className="transition-colors hover:text-ink"
             >
               Home
             </Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page" className="text-[#927342]">
+            <span aria-current="page" className="text-primary-dark">
               Products
             </span>
           </nav>
@@ -160,13 +160,13 @@ function ProductsHero() {
           <div className="overflow-hidden pb-2">
             <h1
               id="products-heading"
-              className="hero-title text-[clamp(42px,5vw,72px)] font-bold leading-[1.02] tracking-[-0.055em] text-[#302820]"
+              className="hero-title text-[clamp(42px,5vw,72px)] font-bold leading-[1.02] tracking-[-0.055em] text-ink"
             >
               Our Products
             </h1>
           </div>
 
-          <p className="hero-description mt-3 max-w-[480px] text-[15px] leading-[1.7] text-[#655B50] sm:text-lg">
+          <p className="hero-description mt-3 max-w-[480px] text-[15px] leading-[1.7] text-muted sm:text-lg">
             Explore our range of industrial chemicals and raw materials.
           </p>
         </div>
@@ -195,8 +195,8 @@ function EnquiryCard() {
       aria-labelledby="product-enquiry-heading"
       className="min-w-0 md:sticky md:top-28"
     >
-      <div className="relative isolate overflow-hidden rounded-[20px] bg-[#302820] p-6 text-[#F7F4EF] sm:p-7">
-        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl border border-[#B89B65]/40 text-[#D4B77D]">
+      <div className="relative isolate overflow-hidden rounded-[20px] bg-primary p-6 text-white sm:p-7">
+        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl border border-white/40 text-white">
           <Headset size={31} strokeWidth={1.6} aria-hidden="true" />
         </div>
 
@@ -207,16 +207,16 @@ function EnquiryCard() {
           Can’t find the product you need?
         </h2>
 
-        <div aria-hidden="true" className="mt-4 h-0.5 w-9 bg-[#B89B65]" />
+        <div aria-hidden="true" className="mt-4 h-0.5 w-9 bg-white" />
 
-        <p className="mt-4 text-[15px] leading-[1.75] text-[#EDE5D8]">
+        <p className="mt-4 text-[15px] leading-[1.75] text-white">
           Tell us your required grade, specification or quantity.
           We’ll help you find the right material.
         </p>
 
         <Link
           href="/contact"
-          className="group mt-7 flex w-full items-center justify-between gap-3 rounded-lg bg-[#B89B65] px-5 py-3.5 text-sm font-bold text-[#302820] transition-colors hover:bg-[#D4B77D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4B77D]"
+          className="group mt-7 flex w-full items-center justify-between gap-3 rounded-lg bg-white px-5 py-3.5 text-sm font-bold text-primary-dark transition-colors hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
           Contact Us
           <ArrowRight
@@ -274,7 +274,7 @@ function CategorySlider({ active, onSelect }) {
   };
 
   const arrowClass =
-    "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#B89B65]/50 bg-[#302820] text-white transition-colors hover:bg-[#B89B65] hover:text-[#302820] disabled:cursor-default disabled:bg-[#F7F4EF] disabled:text-[#8B8175] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B89B65]";
+    "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/50 bg-primary text-white transition-colors hover:bg-primary-dark hover:text-white disabled:cursor-default disabled:bg-surface disabled:text-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
   return (
     <div
@@ -303,10 +303,10 @@ function CategorySlider({ active, onSelect }) {
             aria-pressed={active === value}
             aria-controls="products-grid"
             onClick={() => onSelect(value)}
-            className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 text-[13px] font-semibold leading-none transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B89B65] sm:px-5 sm:text-sm ${
+            className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 text-[13px] font-semibold leading-none transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-5 sm:text-sm ${
               active === value
-                ? "border-[#302820] bg-[#302820] text-white"
-                : "border-[#B89B65]/70 bg-[#F7F4EF] text-[#302820] hover:bg-[#EDE5D8]"
+                ? "border-primary bg-primary text-white"
+                : "border-primary/70 bg-surface text-ink hover:bg-soft"
             }`}
           >
             {label}
@@ -332,20 +332,20 @@ function ProductCard({ product }) {
     <Link
       data-product-card
       href={product.href}
-      className="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-[22px] border border-[#DFD3BE] bg-[#F7F4EF] p-4 transition-colors duration-300 hover:border-[#B89B65] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B89B65] sm:p-4"
+      className="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-[22px] border border-tint bg-surface p-4 transition-colors duration-300 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:p-4"
     >
       {/* Soft curved beige background behind the product */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-[48%] -left-[30%] -z-10 h-[100%] w-[165%] -rotate-12 rounded-[50%] bg-[#E5D8C2] transition-colors duration-300 group-hover:bg-[#E0CEAE]"
+        className="pointer-events-none absolute -bottom-[48%] -left-[30%] -z-10 h-[100%] w-[165%] -rotate-12 rounded-[50%] bg-tint transition-colors duration-300 group-hover:bg-tint"
       />
 
       {/* Product title and description */}
       <div className="]">
-        <h2 className="text-[clamp(21px,1.9vw,29px)] font-bold leading-[1.13] tracking-[-0.035em] text-[#302820]">
+        <h2 className="text-[clamp(21px,1.9vw,29px)] font-bold leading-[1.13] tracking-[-0.035em] text-ink">
           {product.title}
         </h2>
-        <p className="mt-2 text-[13px] leading-[1.6] text-[#655B50] sm:text-[14px]">
+        <p className="mt-2 text-[13px] leading-[1.6] text-muted sm:text-[14px]">
           {product.description}
         </p>
       </div>
@@ -365,7 +365,7 @@ function ProductCard({ product }) {
       <div className="absolute bottom-5 right-2 mt-1 flex justify-end">
         <span
           aria-hidden="true"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-[#B89B65] text-[#302820] transition-colors duration-300 group-hover:bg-[#302820] group-hover:text-white"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white transition-colors duration-300 group-hover:bg-primary-dark group-hover:text-white"
         >
           <ArrowUpRight size={19} strokeWidth={2} />
         </span>
@@ -413,7 +413,7 @@ export default function AllProductsPage() {
   }, [activeCategory]);
 
   return (
-    <main className="bg-white text-[#302820]">
+    <main className="bg-white text-ink">
       <ProductsHero />
 
       <section aria-label="Product catalogue" className="py-8 sm:py-12 ">
@@ -445,12 +445,12 @@ export default function AllProductsPage() {
               ))}
 
               {filteredProducts.length === 0 && (
-                <div className="col-span-full rounded-2xl border border-[#EDE5D8] bg-[#F7F4EF] p-8 text-center">
+                <div className="col-span-full rounded-2xl border border-soft bg-surface p-8 text-center">
                   <p className="font-semibold">No products found in this category.</p>
                   <button
                     type="button"
                     onClick={() => setActiveCategory("all")}
-                    className="mt-4 rounded-lg bg-[#302820] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#655B50]"
+                    className="mt-4 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
                   >
                     Show All Products
                   </button>

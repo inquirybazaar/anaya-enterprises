@@ -135,24 +135,24 @@ export default function FAQSection({
         <div className="mb-8 grid items-end gap-4 lg:mb-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
           <div>
             <div className="mb-3 flex items-center gap-3">
-              <span aria-hidden="true" className="faq-eyebrow-line h-[3px] w-9 origin-left rounded-full bg-[#B89B65] sm:w-14" />
-              <span className="faq-eyebrow-text text-[13px] font-semibold text-[#8E6B35] sm:text-[16px]">
+              <span aria-hidden="true" className="faq-eyebrow-line h-[3px] w-9 origin-left rounded-full bg-primary sm:w-14" />
+              <span className="faq-eyebrow-text text-[13px] font-semibold text-primary-dark sm:text-[16px]">
                 Frequently Asked Questions
               </span>
             </div>
             <div className="overflow-hidden pb-1">
-              <h2 id={`${uid}-heading`} className="faq-heading text-[clamp(32px,4vw,56px)] font-bold leading-[1.13] tracking-[-0.045em] text-[#302820]">
+              <h2 id={`${uid}-heading`} className="faq-heading text-[clamp(32px,4vw,56px)] font-bold leading-[1.13] tracking-[-0.045em] text-ink">
                 Answers to Your Questions
               </h2>
             </div>
           </div>
-          <p className="faq-intro max-w-[510px] text-[15px] leading-[1.65] text-[#4A423A] sm:text-[17px] lg:justify-self-end lg:pb-1">
+          <p className="faq-intro max-w-[510px] text-[15px] leading-[1.65] text-muted sm:text-[17px] lg:justify-self-end lg:pb-1">
             Find helpful information about our products, supply and order enquiries.
           </p>
         </div>
 
         {/* FAQ panel */}
-        <div className="faq-panel grid items-stretch gap-5 rounded-[24px] bg-[#EDE5D8] p-3 sm:gap-6 sm:rounded-[30px] sm:p-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:p-7 xl:p-8">
+        <div className="faq-panel grid items-stretch gap-5 rounded-[24px] bg-soft p-3 sm:gap-6 sm:rounded-[30px] sm:p-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:p-7 xl:p-8">
 
           {/* Left: accordion */}
           <div className="flex min-w-0 flex-col gap-3">
@@ -167,8 +167,8 @@ export default function FAQSection({
                   key={faq.question}
                   className={`faq-item overflow-hidden rounded-[15px] transition-colors duration-300 sm:rounded-[18px] ${
                     isOpen
-                      ? "bg-[#302820] text-white"
-                      : "bg-[#F7F4EF] text-[#302820] hover:bg-[#FCFAF6]"
+                      ? "bg-primary text-white"
+                      : "bg-surface text-ink hover:bg-white"
                   }`}
                 >
                   <h3>
@@ -178,12 +178,12 @@ export default function FAQSection({
                       aria-expanded={isOpen}
                       aria-controls={answerId}
                       onClick={() => setActiveIndex((current) => current === index ? -1 : index)}
-                      className="flex w-full items-center gap-3 px-4 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B89B65] sm:gap-4 sm:px-6 sm:py-5"
+                      className="flex w-full items-center gap-3 px-4 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary sm:gap-4 sm:px-6 sm:py-5"
                     >
                       <Icon
                         aria-hidden="true"
                         strokeWidth={1.7}
-                        className={`h-7 w-7 shrink-0 sm:h-9 sm:w-9 ${isOpen ? "text-[#D4B77D]" : "text-[#8E6B35]"}`}
+                        className={`h-7 w-7 shrink-0 sm:h-9 sm:w-9 ${isOpen ? "text-white" : "text-primary-dark"}`}
                       />
                       <span className="min-w-0 flex-1 text-[15px] font-semibold leading-snug tracking-[-0.02em] sm:text-[18px] xl:text-[20px]">
                         {faq.question}
@@ -208,7 +208,7 @@ export default function FAQSection({
                   >
                     <div className="min-h-0 overflow-hidden">
                       <div className="mx-4 border-t border-white/30 pb-5 pt-3 sm:mx-6 sm:pb-6 sm:pt-4">
-                        <p className="text-[14px] leading-[1.7] text-[#F7F4EF] sm:text-[16px]">
+                        <p className="text-[14px] leading-[1.7] text-white sm:text-[16px]">
                           {faq.answer}
                         </p>
                       </div>
@@ -220,8 +220,8 @@ export default function FAQSection({
           </div>
 
           {/* Right: original product photograph and contact CTA */}
-          <div className="relative flex min-w-0 flex-col overflow-hidden rounded-[18px] bg-[#302820] sm:rounded-[20px]">
-            <div className="faq-photo group relative min-h-[290px] flex-1 overflow-hidden bg-[#DED3C3] sm:min-h-[340px] lg:min-h-[365px]">
+          <div className="relative flex min-w-0 flex-col overflow-hidden rounded-[18px] bg-primary sm:rounded-[20px]">
+            <div className="faq-photo group relative min-h-[290px] flex-1 overflow-hidden bg-soft sm:min-h-[340px] lg:min-h-[365px]">
               <Image
                 unoptimized
                 src="/faq2.webp"
@@ -231,13 +231,13 @@ export default function FAQSection({
                 className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transition-none"
               />
             </div>
-            <div className="faq-contact flex flex-wrap items-center justify-between gap-4 bg-[#302820] px-4 py-4 sm:px-6 sm:py-5">
+            <div className="faq-contact flex flex-wrap items-center justify-between gap-4 bg-primary px-4 py-4 sm:px-6 sm:py-5">
               <p className="text-[17px] font-semibold leading-tight text-white sm:text-[20px]">
                 Need more information?
               </p>
               <Link
                 href={contactHref}
-                className="group inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#B89B65] px-4 py-3 text-sm font-bold text-[#302820] transition-colors hover:bg-[#D0B983] sm:px-5 sm:text-[15px]"
+                className="group inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-4 py-3 text-sm font-bold text-primary-dark transition-colors hover:bg-primary-dark sm:px-5 sm:text-[15px]"
               >
                 Contact Us
                 <ArrowUpRight aria-hidden="true" size={17} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

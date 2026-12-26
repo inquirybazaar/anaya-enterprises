@@ -62,17 +62,17 @@ const DEFAULT_MAP_EMBED = `https://maps.google.com/maps?q=${MAP_QUERY}&z=15&outp
 const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`;
 
 const inputClass =
-  "w-full rounded-[10px] border border-[#D9CFC0] bg-[#F7F4EF] px-4 py-3.5 text-sm text-[#302820] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#8C8276] focus:border-[#B89B65] focus:ring-2 focus:ring-[#B89B65]/25 disabled:cursor-not-allowed disabled:opacity-70";
+  "w-full rounded-[10px] border border-tint bg-surface px-4 py-3.5 text-sm text-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-subtle focus:border-primary focus:ring-2 focus:ring-primary/25 disabled:cursor-not-allowed disabled:opacity-70";
 
 function SectionHeading({ children, id }) {
   return (
     <h2
       id={id}
-      className="flex items-center gap-3 text-[clamp(24px,3vw,35px)] font-bold leading-tight tracking-[-0.035em] text-[#302820]"
+      className="flex items-center gap-3 text-[clamp(24px,3vw,35px)] font-bold leading-tight tracking-[-0.035em] text-ink"
     >
       <span
         aria-hidden="true"
-        className="h-7 w-[5px] shrink-0 rounded-sm bg-[#B89B65]"
+        className="h-7 w-[5px] shrink-0 rounded-sm bg-primary"
       />
       {children}
     </h2>
@@ -84,9 +84,9 @@ function Field({ label, id, children }) {
     <div className="min-w-0">
       <label
         htmlFor={id}
-        className="mb-2 block text-sm font-semibold text-[#302820]"
+        className="mb-2 block text-sm font-semibold text-ink"
       >
-        {label} <span aria-hidden="true" className="text-[#927342]">*</span>
+        {label} <span aria-hidden="true" className="text-primary-dark">*</span>
       </label>
       {children}
     </div>
@@ -97,38 +97,38 @@ function ContactHero() {
   return (
     <section
       aria-labelledby="contact-page-heading"
-      className="relative isolate overflow-hidden bg-[#F7F4EF] px-5 py-14 text-center sm:px-8 sm:pt-30"
+      className="relative isolate overflow-hidden bg-white px-5 py-14 text-center sm:px-8 sm:pt-30"
     >
       {/* Subtle line decoration, no background assets needed */}
-      <div aria-hidden="true" className="pointer-events-none absolute -left-[220px] -top-[265px] -z-10 hidden h-[440px] w-[440px] rounded-full border border-[#B89B65]/35 sm:block" />
-      <div aria-hidden="true" className="pointer-events-none absolute -left-[194px] -top-[275px] -z-10 hidden h-[440px] w-[440px] rounded-full border border-[#B89B65]/25 sm:block" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-[310px] -right-[210px] -z-10 hidden h-[440px] w-[440px] rounded-full border border-[#B89B65]/35 sm:block" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-[295px] -right-[240px] -z-10 hidden h-[440px] w-[440px] rounded-full border border-[#B89B65]/25 sm:block" />
+      <div aria-hidden="true" className="pointer-events-none absolute -left-[220px] -top-[265px] -z-10 hidden h-[440px] w-[440px] rounded-full border border-primary/35 sm:block" />
+      <div aria-hidden="true" className="pointer-events-none absolute -left-[194px] -top-[275px] -z-10 hidden h-[440px] w-[440px] rounded-full border border-primary/25 sm:block" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-[310px] -right-[210px] -z-10 hidden h-[440px] w-[440px] rounded-full border border-primary/35 sm:block" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-[295px] -right-[240px] -z-10 hidden h-[440px] w-[440px] rounded-full border border-primary/25 sm:block" />
 
       <div className="mx-auto max-w-[1000px]">
         <nav
           aria-label="Breadcrumb"
-          className="contact-hero-breadcrumb flex items-center justify-center gap-2 text-sm font-medium text-[#655B50]"
+          className="contact-hero-breadcrumb flex items-center justify-center gap-2 text-sm font-medium text-muted"
         >
-          <Link href="/" className="transition-colors hover:text-[#302820]">
+          <Link href="/" className="transition-colors hover:text-ink">
             Home
           </Link>
           <span aria-hidden="true">/</span>
-          <span aria-current="page" className="text-[#927342]">Contact</span>
+          <span aria-current="page" className="text-primary-dark">Contact</span>
         </nav>
 
         <div className="mt-5 overflow-hidden pb-2">
           <h1
             id="contact-page-heading"
-            className="contact-hero-title text-[clamp(46px,6vw,76px)] font-bold leading-[1.06] tracking-[-0.055em] text-[#302820]"
+            className="contact-hero-title text-[clamp(46px,6vw,76px)] font-bold leading-[1.06] tracking-[-0.055em] text-ink"
           >
             Contact Us
           </h1>
         </div>
 
-        <div aria-hidden="true" className="contact-hero-line mx-auto mt-3 h-[4px] w-14 rounded-full bg-[#B89B65]" />
+        <div aria-hidden="true" className="contact-hero-line mx-auto mt-3 h-[4px] w-14 rounded-full bg-primary" />
 
-        <p className="contact-hero-copy mx-auto mt-5 max-w-[670px] text-[15px] leading-[1.7] text-[#655B50] sm:text-[18px]">
+        <p className="contact-hero-copy mx-auto mt-5 max-w-[670px] text-[15px] leading-[1.7] text-muted sm:text-[18px]">
           Get in touch with us for product enquiries and supply requirements.
         </p>
       </div>
@@ -274,7 +274,7 @@ function EnquiryForm({ endpoint }) {
               <ChevronDown
                 aria-hidden="true"
                 size={18}
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#655B50]"
+                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted"
               />
             </div>
           </Field>
@@ -299,7 +299,7 @@ function EnquiryForm({ endpoint }) {
             <button
               type="submit"
               disabled={loading}
-              className="group inline-flex min-h-[48px] items-center justify-center gap-3 rounded-full bg-[#B89B65] px-7 py-3 text-sm font-bold text-[#302820] transition-colors duration-300 hover:bg-[#302820] hover:text-white disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B89B65]"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-3 rounded-full bg-primary px-7 py-3 text-sm font-bold text-white transition-colors duration-300 hover:bg-primary-dark hover:text-white disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
               {loading ? "Sending..." : "Send Enquiry"}
               {loading ? (
@@ -331,11 +331,11 @@ function EnquiryForm({ endpoint }) {
 
 function EnquiryCard() {
   return (
-    <aside className="contact-enquiry-card flex min-w-0 flex-col justify-center rounded-[22px] bg-[#302820] p-7 text-[#F7F4EF] sm:p-9">
+    <aside className="contact-enquiry-card flex min-w-0 flex-col justify-center rounded-[22px] bg-primary p-7 text-white sm:p-9">
       <Headset
         size={56}
         strokeWidth={1.45}
-        className="mb-6 text-[#D4B77D]"
+        className="mb-6 text-white"
         aria-hidden="true"
       />
 
@@ -343,13 +343,13 @@ function EnquiryCard() {
         Let’s talk about your requirements.
       </h2>
 
-      <p className="mt-5 text-[15px] leading-[1.75] text-[#EDE5D8] sm:text-base">
+      <p className="mt-5 text-[15px] leading-[1.75] text-white sm:text-base">
         Share the product grade, quantity and delivery requirements with our team.
       </p>
 
       <a
         href={CONTACT.phones[0].href}
-        className="group mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-[#B89B65] px-5 py-3.5 text-base font-bold text-[#302820] transition-colors hover:bg-[#D4B77D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4B77D]"
+        className="group mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3.5 text-base font-bold text-primary-dark transition-colors hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
       >
         <Phone size={19} aria-hidden="true" className="transition-transform motion-safe:group-hover:-rotate-12" />
         Call Us
@@ -367,13 +367,13 @@ function EnquiryCard() {
 
 function DetailCard({ icon: Icon, heading, children, white = false }) {
   return (
-    <div className={`contact-info-card flex min-w-0 items-start gap-4 rounded-[20px] border p-5 transition-colors duration-300 hover:border-[#B89B65] sm:p-6 xl:p-7 ${white ? "border-[#EDE5D8] bg-white" : "border-transparent bg-[#F7F4EF]"}`}>
-      <div className="shrink-0 border-r border-[#B89B65]/50 pr-3 pt-1 text-[#302820] sm:pr-4">
+    <div className={`contact-info-card flex min-w-0 items-start gap-4 rounded-[20px] border p-5 transition-colors duration-300 hover:border-primary sm:p-6 xl:p-7 ${white ? "border-soft bg-white" : "border-transparent bg-surface"}`}>
+      <div className="shrink-0 border-r border-primary/50 pr-3 pt-1 text-ink sm:pr-4">
         <Icon size={32} strokeWidth={1.5} aria-hidden="true" />
       </div>
       <div className="min-w-0">
-        <h3 className="mb-3 text-xl font-bold tracking-tight text-[#302820]">{heading}</h3>
-        <div className="space-y-1.5 text-[14px] leading-[1.6] text-[#655B50] sm:text-[15px]">
+        <h3 className="mb-3 text-xl font-bold tracking-tight text-ink">{heading}</h3>
+        <div className="space-y-1.5 text-[14px] leading-[1.6] text-muted sm:text-[15px]">
           {children}
         </div>
       </div>
@@ -383,7 +383,7 @@ function DetailCard({ icon: Icon, heading, children, white = false }) {
 
 function ContactDetails() {
   const contactLinkClass =
-    "inline-block max-w-full break-words underline-offset-4 transition-colors hover:text-[#927342] hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B89B65]";
+    "inline-block max-w-full break-words underline-offset-4 transition-colors hover:text-primary-dark hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
 
   return (
     <section aria-label="Contact details" className="contact-details mt-10 grid grid-cols-1 gap-4 md:grid-cols-3 lg:mt-12">
@@ -421,14 +421,14 @@ function ContactMap({ mapEmbedSrc }) {
           href={MAP_LINK}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#927342] underline-offset-4 hover:underline"
+          className="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary-dark underline-offset-4 hover:underline"
         >
           Open in Google Maps
           <ArrowUpRight size={16} aria-hidden="true" className="transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
         </a>
       </div>
 
-      <div className="h-[300px] overflow-hidden rounded-[20px] border border-[#EDE5D8] bg-[#F7F4EF] sm:h-[340px]">
+      <div className="h-[300px] overflow-hidden rounded-[20px] border border-soft bg-surface sm:h-[340px]">
         <iframe
           title="Map of Aanya Enterprises, Pooth Khurd, New Delhi"
           src={mapEmbedSrc}
@@ -508,7 +508,7 @@ export default function ContactPage({
   }, []);
 
   return (
-    <main ref={pageRef} className="bg-white text-[#302820]">
+    <main ref={pageRef} className="bg-white text-ink">
       <ContactHero />
       <div className="mx-auto max-w-[1400px] px-5 py-10 sm:px-8 sm:py-12">
         <div className="contact-form-grid grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,0.95fr)] lg:gap-10">

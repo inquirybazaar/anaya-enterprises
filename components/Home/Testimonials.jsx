@@ -166,7 +166,7 @@ export default function Testimonials() {
     <section
       ref={sectionRef}
       aria-labelledby="testimonials-heading"
-      className="relative overflow-hidden bg-[#F7F4EF] py-6 sm:py-12"
+      className="relative overflow-hidden bg-white py-6 sm:py-12"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
 
@@ -182,13 +182,13 @@ export default function Testimonials() {
 
             <div className="mb-5 flex items-center gap-3">
 
-              <span className="testimonial-line h-[2px] w-10 origin-right bg-[#B89B65] sm:w-14" />
+              <span className="testimonial-line h-[2px] w-10 origin-right bg-primary sm:w-14" />
 
-              <span className="testimonial-eyebrow text-sm font-semibold tracking-wide text-[#8E6B35] sm:text-lg">
+              <span className="testimonial-eyebrow text-sm font-semibold tracking-wide text-primary-dark sm:text-lg">
                 Testimonials
               </span>
 
-              <span className="testimonial-line h-[2px] w-10 origin-left bg-[#B89B65] sm:w-14" />
+              <span className="testimonial-line h-[2px] w-10 origin-left bg-primary sm:w-14" />
 
             </div>
 
@@ -196,7 +196,7 @@ export default function Testimonials() {
 
             <h2
               id="testimonials-heading"
-              className="font-serif text-[36px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#302820] sm:text-[46px] lg:text-[48px] xl:text-[60px]"
+              className="font-serif text-[36px] font-semibold leading-[1.12] tracking-[-0.035em] text-ink sm:text-[46px] lg:text-[48px] xl:text-[60px]"
             >
               <span className="block overflow-hidden pb-1">
                 <span className="testimonial-heading-line block">
@@ -213,7 +213,7 @@ export default function Testimonials() {
 
             {/* Description */}
 
-            <p className="testimonial-description mt-4 max-w-[540px] text-[15px] leading-[1.8] text-[#655B50] sm:text-[17px] lg:text-[19px]">
+            <p className="testimonial-description mt-4 max-w-[540px] text-[15px] leading-[1.8] text-muted sm:text-[17px] lg:text-[19px]">
               Our clients value our commitment to quality,
               reliability and timely service.
             </p>
@@ -244,7 +244,7 @@ export default function Testimonials() {
             {TESTIMONIALS.map((item) => (
               <article
                 key={item.id}
-                className="testimonial-card group flex flex-col overflow-hidden rounded-[20px] border border-[#DED3C3] bg-[#FAF8F4] transition-[border-color,box-shadow] duration-500 hover:border-[#B89B65] hover:shadow-[0_12px_35px_-20px_rgba(48,40,32,0.25)]"
+                className="testimonial-card group flex flex-col overflow-hidden rounded-[20px] border border-soft bg-surface transition-[border-color,box-shadow] duration-500 hover:border-primary hover:shadow-[0_12px_35px_-20px_rgba(11,42,66,0.25)]"
               >
 
                 {/* Review Content */}
@@ -264,8 +264,8 @@ export default function Testimonials() {
                         strokeWidth={1.3}
                         className={`h-[19px] w-[19px] ${
                           index < item.rating
-                            ? "fill-[#B89B65] text-[#B89B65]"
-                            : "fill-transparent text-[#D8CDBD]"
+                            ? "fill-primary text-primary"
+                            : "fill-transparent text-tint"
                         }`}
                       />
                     ))}
@@ -273,7 +273,7 @@ export default function Testimonials() {
 
                   {/* Testimonial Text */}
 
-                  <blockquote className="text-[15px] font-medium leading-[1.75] text-[#302820] sm:text-[16px] xl:text-[18px]">
+                  <blockquote className="text-[15px] font-medium leading-[1.75] text-ink sm:text-[16px] xl:text-[18px]">
                     &ldquo;{item.review}&rdquo;
                   </blockquote>
 
@@ -283,11 +283,11 @@ export default function Testimonials() {
                     CLIENT INFORMATION
                 ========================================== */}
 
-                <div className="flex items-center gap-4 bg-[#EFE8DD]/60 px-6 py-5 xl:px-7">
+                <div className="flex items-center gap-4 bg-surface/60 px-6 py-5 xl:px-7">
 
                   {/* Client Profile Image */}
 
-                  <div className="relative h-[54px] w-[54px] shrink-0 overflow-hidden rounded-full border border-[#D8C7AC] bg-[#E5DACC] sm:h-[60px] sm:w-[60px]">
+                  <div className="relative h-[54px] w-[54px] shrink-0 overflow-hidden rounded-full border border-tint bg-soft sm:h-[60px] sm:w-[60px]">
 
                     <Image
                       unoptimized
@@ -304,11 +304,11 @@ export default function Testimonials() {
 
                   <div className="min-w-0">
 
-                    <h3 className="text-[15px] font-semibold leading-tight text-[#302820] xl:text-[17px]">
+                    <h3 className="text-[15px] font-semibold leading-tight text-ink xl:text-[17px]">
                       {item.name}
                     </h3>
 
-                    <p className="mt-1 text-[12px] leading-relaxed text-[#655B50] xl:text-[14px]">
+                    <p className="mt-1 text-[12px] leading-relaxed text-muted xl:text-[14px]">
                       {item.designation}
                     </p>
 

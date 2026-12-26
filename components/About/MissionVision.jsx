@@ -132,7 +132,7 @@ export default function MissionVision({
     <section
       ref={sectionRef}
       aria-labelledby={headingId}
-      className="overflow-hidden bg-[#F7F4EF] py-12 text-[#302820] sm:py-16 lg:py-20"
+      className="overflow-hidden bg-white py-12 text-ink sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1800px] space-y-12 lg:space-y-7">
 
@@ -146,7 +146,7 @@ export default function MissionVision({
 
           <div
             aria-hidden="true"
-            className="mv-band absolute inset-y-[8%] left-1/2 right-0 -z-10 hidden bg-[#EDE5D8] lg:block"
+            className="mv-band absolute inset-y-[8%] left-1/2 right-0 -z-10 hidden bg-soft lg:block"
           />
 
           {/* Main section heading */}
@@ -171,13 +171,13 @@ export default function MissionVision({
 
             <div
               aria-hidden="true"
-              className="mv-gold-line mt-5 h-[4px] w-24 bg-[#B89B65] sm:mt-7 sm:w-32"
+              className="mv-gold-line mt-5 h-[4px] w-24 bg-primary sm:mt-7 sm:w-32"
             />
           </div>
 
           {/* Mission circular image */}
 
-          <div className="mv-circle relative z-10 mx-auto aspect-square w-[72%] max-w-[380px] overflow-hidden rounded-full border-[3px] border-[#B89B65] bg-[#EDE5D8] lg:w-full">
+          <div className="mv-circle relative z-10 mx-auto aspect-square w-[72%] max-w-[380px] overflow-hidden rounded-full border-[3px] border-primary bg-soft lg:w-full">
             <Image
               unoptimized
               src={missionImage}
@@ -190,13 +190,13 @@ export default function MissionVision({
 
           {/* Mission content */}
 
-          <div className="-mt-16 rounded-2xl bg-[#EDE5D8] px-6 pb-7 pt-20 text-center sm:px-10 lg:mt-0 lg:rounded-none lg:bg-transparent lg:py-10 lg:pl-0 lg:pr-[5vw] lg:text-left">
+          <div className="-mt-16 rounded-2xl bg-soft px-6 pb-7 pt-20 text-center sm:px-10 lg:mt-0 lg:rounded-none lg:bg-transparent lg:py-10 lg:pl-0 lg:pr-[5vw] lg:text-left">
 
             <h3 className="mv-text text-[clamp(28px,3.2vw,53px)] font-bold leading-[1.1] tracking-[-0.04em]">
               Our Mission
             </h3>
 
-            <p className="mv-text mt-4 text-[15px] leading-[1.7] text-[#655B50] sm:text-[17px] xl:text-[19px]">
+            <p className="mv-text mt-4 text-[15px] leading-[1.7] text-muted sm:text-[17px] xl:text-[19px]">
               To supply quality industrial chemicals and raw
               materials that meet the diverse requirements of
               our customers, with reliable service and
@@ -216,12 +216,12 @@ export default function MissionVision({
 
           <div
             aria-hidden="true"
-            className="mv-band absolute inset-y-[8%] left-0 right-1/2 -z-10 hidden bg-[#EDE5D8] lg:block"
+            className="mv-band absolute inset-y-[8%] left-0 right-1/2 -z-10 hidden bg-soft lg:block"
           />
 
           {/* Vision circular image */}
 
-          <div className="mv-circle relative z-10 mx-auto aspect-square w-[72%] max-w-[380px] overflow-hidden rounded-full border-[3px] border-[#B89B65] bg-[#EDE5D8] lg:col-start-2 lg:row-start-1 lg:w-full">
+          <div className="mv-circle relative z-10 mx-auto aspect-square w-[72%] max-w-[380px] overflow-hidden rounded-full border-[3px] border-primary bg-soft lg:col-start-2 lg:row-start-1 lg:w-full">
             <Image
               unoptimized
               src={visionImage}
@@ -234,13 +234,13 @@ export default function MissionVision({
 
           {/* Vision content */}
 
-          <div className="-mt-16 rounded-2xl bg-[#EDE5D8] px-6 pb-7 pt-20 text-center sm:px-10 lg:col-start-1 lg:row-start-1 lg:mt-0 lg:rounded-none lg:bg-transparent lg:py-10 lg:pl-[5.5vw] lg:pr-0 lg:text-left">
+          <div className="-mt-16 rounded-2xl bg-soft px-6 pb-7 pt-20 text-center sm:px-10 lg:col-start-1 lg:row-start-1 lg:mt-0 lg:rounded-none lg:bg-transparent lg:py-10 lg:pl-[5.5vw] lg:pr-0 lg:text-left">
 
             <h3 className="mv-text text-[clamp(28px,3.2vw,53px)] font-bold leading-[1.1] tracking-[-0.04em]">
               Our Vision
             </h3>
 
-            <p className="mv-text mt-4 text-[15px] leading-[1.7] text-[#655B50] sm:text-[17px] xl:text-[19px]">
+            <p className="mv-text mt-4 text-[15px] leading-[1.7] text-muted sm:text-[17px] xl:text-[19px]">
               To become a trusted partner for industries across
               India, building long-term relationships through
               quality, reliability and responsible growth.

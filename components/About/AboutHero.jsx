@@ -88,7 +88,7 @@ export default function AboutHero({
     <section
       ref={sectionRef}
       aria-label="About Aanya Enterprises"
-      className="overflow-hidden bg-[#F7F4EF] px-5 pb-8 pt-9 sm:px-8 sm:pb-12 sm:pt-29 lg:px-[4%] lg:pb-14"
+      className="overflow-hidden bg-white px-5 pb-8 pt-9 sm:px-8 sm:pb-12 sm:pt-29 lg:px-[4%] lg:pb-14"
     >
       <div className="mx-auto max-w-[1600px]">
 
@@ -96,11 +96,11 @@ export default function AboutHero({
 
         <nav
           aria-label="Breadcrumb"
-          className="about-hero-breadcrumb flex flex-wrap items-center gap-2 text-sm font-medium text-[#655B50]"
+          className="about-hero-breadcrumb flex flex-wrap items-center gap-2 text-sm font-medium text-muted"
         >
           <Link
             href="/"
-            className="text-[#927342] underline-offset-4 transition-colors hover:text-[#302820] hover:underline"
+            className="text-primary-dark underline-offset-4 transition-colors hover:text-ink hover:underline"
           >
             Home
           </Link>
@@ -121,21 +121,21 @@ export default function AboutHero({
           <div className="shrink-0">
 
             <div className=" pb-2">
-              <h1 className=" text-[clamp(44px,6vw,72px)] font-bold leading-[1.06] tracking-[-0.055em] text-[#302820]">
+              <h1 className=" text-[clamp(44px,6vw,72px)] font-bold leading-[1.06] tracking-[-0.055em] text-ink">
                 {title}
               </h1>
             </div>
 
             <div
               aria-hidden="true"
-              className="about-hero-line mt-0 h-1 w-20 bg-[#B89B65] sm:w-28"
+              className="about-hero-line mt-0 h-1 w-20 bg-primary sm:w-28"
             />
 
           </div>
 
           {/* Right description */}
 
-          <p className="about-hero-description max-w-[690px] text-[15px] leading-6 text-[#655B50] sm:text-[18px] lg:max-w-[690px] lg:pb-4 lg:text-right">
+          <p className="about-hero-description max-w-[690px] text-[15px] leading-6 text-muted sm:text-[18px] lg:max-w-[690px] lg:pb-4 lg:text-right">
             {description}
           </p>
 
@@ -143,7 +143,7 @@ export default function AboutHero({
 
         {/* ================= HERO IMAGE ================= */}
 
-        <div className="about-hero-frame relative mt-7 aspect-[16/9] overflow-hidden rounded-[24px] bg-[#EDE5D8] sm:mt-5 sm:aspect-[3/1] lg:aspect-[3.6/1]">
+        <div className="about-hero-frame relative mt-7 aspect-[16/9] overflow-hidden rounded-[24px] bg-soft sm:mt-5 sm:aspect-[3/1] lg:aspect-[3.6/1]">
 
           <Image
             src={imageSrc}

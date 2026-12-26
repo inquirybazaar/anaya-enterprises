@@ -205,7 +205,7 @@ export default function IndustriesSection() {
     <section
       ref={sectionRef}
       aria-labelledby="industries-heading"
-      className="relative isolate overflow-hidden bg-[#F7F4EF] py-12 sm:py-12"
+      className="relative isolate overflow-hidden bg-white py-12 sm:py-12"
     >
       <div className="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
 
@@ -225,7 +225,7 @@ export default function IndustriesSection() {
             <path
               className="industry-decoration-path"
               d="M30 -30C230 75 470 320 430 480C390 610 130 150 210 160C310 135 530 340 570 450"
-              stroke="#B89B65"
+              stroke="var(--color-primary)"
               strokeWidth="1.6"
               strokeDasharray="1800"
               strokeDashoffset="0"
@@ -244,7 +244,7 @@ export default function IndustriesSection() {
 
           <div className="max-w-[390px]">
 
-            <div className="industry-intro-icon mb-5 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-[#302820] text-[#D4B77D] sm:h-[56px] sm:w-[56px]">
+            <div className="industry-intro-icon mb-5 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-primary text-white sm:h-[56px] sm:w-[56px]">
 
               <Factory
                 size={26}
@@ -254,7 +254,7 @@ export default function IndustriesSection() {
 
             </div>
 
-            <p className="industry-intro-text text-[15px] leading-[1.7] text-[#4A423A] sm:text-[17px] lg:text-[18px]">
+            <p className="industry-intro-text text-[15px] leading-[1.7] text-muted sm:text-[17px] lg:text-[18px]">
               Supplying high-quality raw materials and chemical
               solutions for a wide range of industries.
             </p>
@@ -267,7 +267,7 @@ export default function IndustriesSection() {
 
             <h2
               id="industries-heading"
-              className="text-[48px] font-semibold leading-[0.98] tracking-[-0.055em] text-[#302820] sm:text-[65px] lg:text-[clamp(65px,6.5vw,108px)]"
+              className="text-[48px] font-semibold leading-[0.98] tracking-[-0.055em] text-ink sm:text-[65px] lg:text-[clamp(65px,6.5vw,108px)]"
             >
 
               <span className="block overflow-hidden pb-2">
@@ -402,7 +402,7 @@ export default function IndustriesSection() {
 
                         {/* Category Badge */}
 
-                        <span className="mb-3 inline-flex rounded-full border border-[#302820]/60 px-2.5 py-0.5 text-[10px] font-medium leading-tight text-[#302820] sm:text-[11px]">
+                        <span className="mb-3 inline-flex rounded-full border border-ink/60 px-2.5 py-0.5 text-[10px] font-medium leading-tight text-ink sm:text-[11px]">
 
                           Industry
 
@@ -410,7 +410,7 @@ export default function IndustriesSection() {
 
                         {/* Industry Name */}
 
-                        <h3 className="text-[22px] font-semibold leading-[1.15] tracking-[-0.035em] text-[#302820] sm:text-[24px] xl:text-[29px]">
+                        <h3 className="text-[22px] font-semibold leading-[1.15] tracking-[-0.035em] text-ink sm:text-[24px] xl:text-[29px]">
 
                           {industry.title}
 
@@ -418,7 +418,7 @@ export default function IndustriesSection() {
 
                         {/* Description */}
 
-                        <p className="mt-2 text-[12px] leading-[1.5] text-[#302820]/85 sm:text-[14px] xl:text-[15px]">
+                        <p className="mt-2 text-[12px] leading-[1.5] text-ink/85 sm:text-[14px] xl:text-[15px]">
 
                           {industry.description}
 
@@ -433,7 +433,7 @@ export default function IndustriesSection() {
                       <Link
                         href={industry.href}
                         aria-label={`Explore ${industry.title} industry`}
-                        className={`absolute left-5 z-20 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-white text-[#302820] transition-all duration-500 hover:rotate-12 hover:bg-[#302820] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#302820] sm:left-6 sm:h-[48px] sm:w-[48px] xl:left-7 xl:h-[54px] xl:w-[54px] ${
+                        className={`absolute left-5 z-20 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-white text-ink transition-all duration-500 hover:rotate-12 hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:left-6 sm:h-[48px] sm:w-[48px] xl:left-7 xl:h-[54px] xl:w-[54px] ${
                           alternate
                             ? "bottom-5 sm:bottom-6 xl:bottom-7"
                             : "top-5 sm:top-6 xl:top-7"
@@ -476,7 +476,7 @@ export default function IndustriesSection() {
                     "Pause slider";
                 }
               }}
-              className="text-xs font-medium text-[#655B50] underline-offset-4 hover:underline"
+              className="text-xs font-medium text-muted underline-offset-4 hover:underline"
             >
               Pause / Play slider
             </button>
@@ -566,11 +566,11 @@ export default function IndustriesSection() {
           width: 98%;
           height: 7px;
           border-radius: 30px;
-          background: #e7e1d8;
+          background: var(--color-tint);
         }
 
         .industries-swiper .swiper-scrollbar-drag {
-          background: #8e6b35;
+          background: var(--color-primary-dark);
           border-radius: 30px;
           cursor: grab;
         }

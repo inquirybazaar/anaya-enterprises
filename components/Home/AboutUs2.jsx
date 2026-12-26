@@ -404,7 +404,7 @@ export default function AboutUs2() {
     <section
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className="relative isolate overflow-hidden bg-[#F7F4EF] pb-14 pt-6 sm:pb-20 sm:pt-8 lg:pb-24"
+      className="relative isolate overflow-hidden bg-white pb-14 pt-6 sm:pb-20 sm:pt-8 lg:pb-24"
     >
       {/* ==========================================
           BOTTOM RIGHT DECORATION
@@ -428,12 +428,12 @@ export default function AboutUs2() {
             >
               <path
                 d="M650 25C450 -45 320 100 230 165C145 225 75 270 0 350H650V25Z"
-                fill="#EDE5D8"
+                fill="var(--color-soft)"
               />
 
               <path
                 d="M650 25C500 -25 390 40 295 125C415 40 515 10 650 65V25Z"
-                fill="#B89B65"
+                fill="var(--color-primary)"
                 opacity="0.8"
               />
             </svg>
@@ -442,15 +442,15 @@ export default function AboutUs2() {
 
           <div className="absolute bottom-10 right-40 flex w-[590px] flex-col items-end text-right">
 
-  <span className=" lora text-[90px] font-bold leading-[0.85] tracking-[-0.07em] text-[#B89B65]">
+  <span className=" lora text-[90px] font-bold leading-[0.85] tracking-[-0.07em] text-primary">
     No.1
   </span>
 
-  <span className="mt-2 font- text-[76px] font-semibold leading-none tracking-[-0.05em] text-[#302820]">
+  <span className="mt-2 font- text-[76px] font-semibold leading-none tracking-[-0.05em] text-ink">
     Supplier
   </span>
 
-  <span className="my-3 text-[13px] font-semibold uppercase tracking-[0.3em] text-[#8E6B35]">
+  <span className="my-3 text-[13px] font-semibold uppercase tracking-[0.3em] text-primary-dark">
     Of Industrial Chemicals
   </span>
 
@@ -475,7 +475,7 @@ export default function AboutUs2() {
               className={`about-gallery-parallax min-w-0 ${item.offset}`}
             >
               <div
-                className={`about-gallery-item group relative w-full overflow-hidden bg-[#EDE5D8] ${item.shape} ${item.height}`}
+                className={`about-gallery-item group relative w-full overflow-hidden bg-soft ${item.shape} ${item.height}`}
               >
                 <Image
                   unoptimized
@@ -488,7 +488,7 @@ export default function AboutUs2() {
 
                 {/* Hover Zoom Layer */}
 
-                <div className="absolute inset-0 bg-[#302820]/0 transition-colors duration-500 group-hover:bg-[#302820]/10" />
+                <div className="absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/10" />
               </div>
             </div>
           ))}
@@ -511,15 +511,15 @@ export default function AboutUs2() {
         >
           <div className="mb-4 flex items-center gap-4">
 
-            <span className="about-intro-line h-[4px] w-10 shrink-0 rounded-full bg-[#B89B65] sm:w-[58px]" />
+            <span className="about-intro-line h-[4px] w-10 shrink-0 rounded-full bg-primary sm:w-[58px]" />
 
-            <span className="about-intro-label text-[12px] font-bold uppercase tracking-[0.24em] text-[#8E6B35] sm:text-[15px]">
+            <span className="about-intro-label text-[12px] font-bold uppercase tracking-[0.24em] text-primary-dark sm:text-[15px]">
               Aanya Enterprises
             </span>
 
           </div>
 
-          <p className="about-intro-text text-[16px] leading-[1.6] text-[#4A423A] sm:text-[19px] xl:text-[21px]">
+          <p className="about-intro-text text-[16px] leading-[1.6] text-muted sm:text-[19px] xl:text-[21px]">
             We don&apos;t just supply industrial chemicals;
             we deliver consistent quality, reliable sourcing,
             and long-term value to industries across India.
@@ -540,7 +540,7 @@ export default function AboutUs2() {
 
             <h2
               id="about-heading"
-              className=" text-[38px]  font-semibold leading-[1.06] tracking-[-0.045em] text-[#302820] sm:text-[48px] lg:text-[clamp(30px,3.35vw,62px)]"
+              className=" text-[38px]  font-semibold leading-[1.06] tracking-[-0.045em] text-ink sm:text-[48px] lg:text-[clamp(30px,3.35vw,62px)]"
             >
               <span className="block overflow-hidden pb-1">
                 <span className="about-heading-line block">
@@ -575,7 +575,7 @@ export default function AboutUs2() {
                   >
                     {/* Feature Icon */}
 
-                    <div className="about-feature-icon relative flex h-[60px] w-[66px] shrink-0 items-center justify-center overflow-hidden rounded-[17px] bg-[#EDE5D8]/75 text-[#8E6B35] transition-colors duration-500 group-hover:bg-[#302820] group-hover:text-[#B89B65] xl:h-[70px] xl:w-[85px]">
+                    <div className="about-feature-icon relative flex h-[60px] w-[66px] shrink-0 items-center justify-center overflow-hidden rounded-[17px] bg-soft/75 text-primary-dark transition-colors duration-500 group-hover:bg-primary group-hover:text-white xl:h-[70px] xl:w-[85px]">
 
                       <Icon
                         strokeWidth={1.65}
@@ -588,11 +588,11 @@ export default function AboutUs2() {
 
                     <div className="min-w-0">
 
-                      <h3 className="text-[17px] font-bold leading-tight tracking-[-0.025em] text-[#302820] xl:text-[23px]">
+                      <h3 className="text-[17px] font-bold leading-tight tracking-[-0.025em] text-ink xl:text-[23px]">
                         {feature.title}
                       </h3>
 
-                      <p className="mt-1 text-[13px] leading-relaxed text-[#4A423A] sm:text-[15px] xl:text-[18px]">
+                      <p className="mt-1 text-[13px] leading-relaxed text-muted sm:text-[15px] xl:text-[18px]">
                         {feature.description}
                       </p>
 
@@ -611,7 +611,7 @@ export default function AboutUs2() {
             ref={imageRef}
             className="relative mx-auto w-full max-w-[550px] lg:max-w-none"
           >
-            <div className="about-main-image-wrapper group relative aspect-[0.85] overflow-hidden rounded-[24px] bg-[#EDE5D8] sm:aspect-[1.1] lg:aspect-[0.77]">
+            <div className="about-main-image-wrapper group relative aspect-[0.85] overflow-hidden rounded-[24px] bg-soft sm:aspect-[1.1] lg:aspect-[0.77]">
 
               {/* Separate Parallax Layer */}
 
@@ -631,7 +631,7 @@ export default function AboutUs2() {
                 </div>
               </div>
 
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#302820]/10 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/10 to-transparent" />
 
             </div>
           </div>
@@ -644,7 +644,7 @@ export default function AboutUs2() {
             ref={descriptionRef}
             className="relative lg:pt-1"
           >
-            <div className="space-y-5 text-[16px] leading-[1.65] text-[#4A423A] sm:text-[18px] lg:text-[clamp(14px,1.35vw,21px)]">
+            <div className="space-y-5 text-[16px] leading-[1.65] text-muted sm:text-[18px] lg:text-[clamp(14px,1.35vw,21px)]">
 
               <p className="about-description-text">
                 Aanya Enterprises is a trusted supplier of
@@ -672,7 +672,7 @@ export default function AboutUs2() {
 
               <Link
                 href="/about"
-                className="group relative inline-flex items-center justify-center gap-4 overflow-hidden rounded-[13px] bg-[#B89B65] px-6 py-3.5 text-[15px] font-bold text-[#302820] transition-all duration-500 hover:-translate-y-1 hover:bg-[#302820] hover:text-white hover:shadow-[0_12px_30px_rgba(48,40,32,0.18)] sm:px-7 sm:py-4 xl:text-[18px]"
+                className="group relative inline-flex items-center justify-center gap-4 overflow-hidden rounded-[13px] bg-primary px-6 py-3.5 text-[15px] font-bold text-white transition-all duration-500 hover:-translate-y-1 hover:bg-primary-dark hover:text-white hover:shadow-[0_12px_30px_rgba(11,42,66,0.18)] sm:px-7 sm:py-4 xl:text-[18px]"
               >
                 {/* Animated Shine */}
 

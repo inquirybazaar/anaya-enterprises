@@ -93,19 +93,19 @@ export default function AboutStory({
     <section
       ref={sectionRef}
       aria-labelledby={headingId}
-      className="overflow-hidden bg-[#F7F4EF] py-6 sm:py-12"
+      className="overflow-hidden bg-white py-6 sm:py-12"
     >
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-[4%]">
         {/* INTRODUCTION */}
         <div className="about-intro grid items-center gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-12">
           <div className="min-w-0">
-            <p className="about-intro-label mb-4 text-xs font-bold uppercase tracking-[0.21em] text-[#927342] sm:text-sm">
+            <p className="about-intro-label mb-4 text-xs font-bold uppercase tracking-[0.21em] text-primary-dark sm:text-sm">
               Aanya Enterprises
             </p>
 
             <h2
               id={headingId}
-              className="text-[clamp(34px,4.7vw,69px)] font-bold leading-[1.08] tracking-[-0.055em] text-[#302820]"
+              className="text-[clamp(34px,4.7vw,69px)] font-bold leading-[1.08] tracking-[-0.055em] text-ink"
             >
               <span className="block overflow-hidden pb-1">
                 <span className="about-intro-line block">
@@ -114,14 +114,14 @@ export default function AboutStory({
               </span>
 
               <span className="block overflow-hidden pb-1">
-                <span className="about-intro-line block text-[#9B804D]">
+                <span className="about-intro-line block text-primary">
                   with the right materials.
                 </span>
               </span>
             </h2>
           </div>
 
-          <p className="about-intro-description max-w-[550px] text-[15px] leading-[1.75] text-[#655B50] sm:text-[18px] lg:pt-8 xl:text-[20px]">
+          <p className="about-intro-description max-w-[550px] text-[15px] leading-[1.75] text-muted sm:text-[18px] lg:pt-8 xl:text-[20px]">
             We supply titanium dioxide and industrial chemicals for a wide range
             of manufacturing applications.
           </p>
@@ -129,7 +129,7 @@ export default function AboutStory({
 
         {/* ASYMMETRIC IMAGE GALLERY */}
         <div className="about-gallery mt-8 grid gap-4 sm:mt-10 sm:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:mt-12 lg:gap-5">
-          <div className="about-gallery-image group relative h-[245px] overflow-hidden rounded-[16px] bg-[#EDE5D8] sm:h-[300px] lg:h-[375px] xl:h-[410px]">
+          <div className="about-gallery-image group relative h-[245px] overflow-hidden rounded-[16px] bg-soft sm:h-[300px] lg:h-[375px] xl:h-[410px]">
             <Image
               src="/aboutleft.webp"
               unoptimized
@@ -140,7 +140,7 @@ export default function AboutStory({
             />
           </div>
 
-          <div className="about-gallery-image group relative h-[245px] overflow-hidden rounded-[16px] bg-[#EDE5D8] sm:h-[300px] lg:h-[375px] xl:h-[410px]">
+          <div className="about-gallery-image group relative h-[245px] overflow-hidden rounded-[16px] bg-soft sm:h-[300px] lg:h-[375px] xl:h-[410px]">
             <Image
             src="/aboutright.webp"
               unoptimized
@@ -154,11 +154,11 @@ export default function AboutStory({
 
         {/* OUR STORY */}
         <div className="about-story-content mt-10 grid items-start gap-6 sm:mt-14 lg:mt-16 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-12">
-          <h3 className="about-story-heading text-[clamp(34px,4.5vw,62px)] font-bold leading-[1.12] tracking-[-0.05em] text-[#302820]">
+          <h3 className="about-story-heading text-[clamp(34px,4.5vw,62px)] font-bold leading-[1.12] tracking-[-0.05em] text-ink">
             Our Story
           </h3>
 
-          <div className="max-w-[840px] space-y-5 text-[15px] leading-[1.8] text-[#655B50] sm:text-[17px] xl:text-[18px]">
+          <div className="max-w-[840px] space-y-5 text-[15px] leading-[1.8] text-muted sm:text-[17px] xl:text-[18px]">
             <p className="about-story-paragraph">
               Aanya Enterprises focuses on the supply and import of industrial
               chemicals, including titanium dioxide, lithopone, optical

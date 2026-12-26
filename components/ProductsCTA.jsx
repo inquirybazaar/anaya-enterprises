@@ -69,9 +69,9 @@ export default function ProductsCTA({
     <section
       ref={sectionRef}
       aria-labelledby={headingId}
-      className="bg-[#F7F4EF] px-5 py-12 sm:px-8"
+      className="bg-white px-5 py-12 sm:px-8"
     >
-      <div className="relative isolate mx-auto flex min-h-[320px] max-w-[1160px] flex-col items-center overflow-hidden rounded-[12px] border border-[#EDE5D8] bg-white px-5 pb-20 pt-10 text-center shadow-[0_22px_45px_-30px_rgba(48,40,32,0.35)] sm:min-h-[400px] sm:px-10 sm:pb-24 sm:pt-12">
+      <div className="relative isolate mx-auto flex min-h-[320px] max-w-[1160px] flex-col items-center overflow-hidden rounded-[12px] border border-soft bg-white px-5 pb-20 pt-10 text-center shadow-[0_22px_45px_-30px_rgba(11,42,66,0.35)] sm:min-h-[400px] sm:px-10 sm:pb-24 sm:pt-12">
         {/* Bottom-aligned absolute image behind the content */}
         <div
           aria-hidden="true"
@@ -91,19 +91,19 @@ export default function ProductsCTA({
 
         <a
           href={`mailto:${email}`}
-          className="cta-email max-w-full break-all text-sm font-medium text-[#796D60] underline-offset-4 transition-colors hover:text-[#302820] hover:underline"
+          className="cta-email max-w-full break-all text-sm font-medium text-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
         >
           {email}
         </a>
 
         <h2
           id={headingId}
-          className="mt-4 max-w-[810px] text-[clamp(30px,4.3vw,58px)] font-bold leading-[0.90] tracking-[-0.045em] text-[#302820]"
+          className="mt-4 max-w-[810px] text-[clamp(30px,4.3vw,58px)] font-bold leading-[0.90] tracking-[-0.045em] text-ink"
         >
           <span className="block overflow-hidden pb-[0.08em]">
             <span className="cta-line block">
               Let’s find the{" "}
-              <span className="text-[#9B804D]">right material</span>
+              <span className="text-primary">right material</span>
             </span>
           </span>
           <span className="block overflow-hidden pb-[0.08em]">
@@ -113,7 +113,7 @@ export default function ProductsCTA({
 
         <Link
           href={href}
-          className="cta-button group mt-7 inline-flex items-center justify-center gap-3 rounded-full bg-[#302820] px-7 py-3.5 text-sm font-semibold text-[#F7F4EF] transition-colors duration-300 hover:bg-[#B89B65] hover:text-[#302820] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B89B65]"
+          className="cta-button group mt-7 inline-flex items-center justify-center gap-3 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-primary-dark hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           {buttonText}
           <ArrowRight

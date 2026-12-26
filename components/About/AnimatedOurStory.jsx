@@ -272,7 +272,7 @@ export default function AnimatedOurStory({
     <section
       ref={sectionRef}
       aria-labelledby={headingId}
-      className="bg-[#F7F4EF] text-[#302820]"
+      className="bg-white text-ink"
     >
       {/* ================= CINEMATIC INTRO ================= */}
 
@@ -281,7 +281,7 @@ export default function AnimatedOurStory({
         style={{
           "--story-navbar": `${offset}px`,
         }}
-        className="story-stage relative overflow-hidden bg-[#F7F4EF]"
+        className="story-stage relative overflow-hidden bg-white"
       >
         {/* ================= HEADING ================= */}
 
@@ -289,7 +289,7 @@ export default function AnimatedOurStory({
           ref={headingRef}
           className="story-heading relative mx-auto max-w-[1100px] px-5 pb-6 pt-8 text-center sm:px-8 sm:pt-10"
         >
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#927342]">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary-dark">
             Aanya Enterprises
           </p>
 
@@ -299,7 +299,7 @@ export default function AnimatedOurStory({
           >
             Connecting industries
 
-            <span className="mt-1 block text-[#9B804D]">
+            <span className="mt-1 block text-primary">
               with the right materials.
             </span>
           </h2>
@@ -313,7 +313,7 @@ export default function AnimatedOurStory({
 
           <div
             ref={mainRef}
-            className="story-main relative z-10 col-span-2 aspect-[4/3] overflow-hidden bg-[#EDE5D8] sm:aspect-[16/9]"
+            className="story-main relative z-10 col-span-2 aspect-[4/3] overflow-hidden bg-soft sm:aspect-[16/9]"
           >
             <Image
               unoptimized
@@ -329,7 +329,7 @@ export default function AnimatedOurStory({
 
           <div
             ref={leftRef}
-            className="story-side story-left relative aspect-[4/3] overflow-hidden bg-[#EDE5D8]"
+            className="story-side story-left relative aspect-[4/3] overflow-hidden bg-soft"
           >
             <Image
               unoptimized
@@ -345,7 +345,7 @@ export default function AnimatedOurStory({
 
           <div
             ref={rightRef}
-            className="story-side story-right relative aspect-[4/3] overflow-hidden bg-[#EDE5D8]"
+            className="story-side story-right relative aspect-[4/3] overflow-hidden bg-soft"
           >
             <Image
               unoptimized
@@ -369,10 +369,10 @@ export default function AnimatedOurStory({
         <div className="mb-6 flex items-center gap-4">
           <span
             aria-hidden="true"
-            className="h-[2px] w-12 bg-[#B89B65]"
+            className="h-[2px] w-12 bg-primary"
           />
 
-          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#927342]">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-dark">
             Our Story
           </h3>
         </div>
@@ -392,7 +392,7 @@ export default function AnimatedOurStory({
 
         <p
           ref={bodyRef}
-          className="mt-10 max-w-[520px] text-[15px] leading-[1.8] text-[#655B50] sm:text-[17px] md:ml-[50%] lg:mt-20"
+          className="mt-10 max-w-[520px] text-[15px] leading-[1.8] text-muted sm:text-[17px] md:ml-[50%] lg:mt-20"
         >
           Our product range includes titanium dioxide, lithopone,
           optical brighteners, waxes and calcium carbonate.

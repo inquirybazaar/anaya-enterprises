@@ -88,10 +88,10 @@ export default function Hero({
   };
 
   return (
-    <section className="bg-[#F7F4EF] p-2 sm:p-0">
+    <section className="bg-white p-2 sm:p-0">
       <div
         ref={sectionRef}
-        className="relative isolate flex min-h-[720px] flex-col overflow-hidden rounded-[20px] bg-[#302820] text-white sm:min-h-[730px] sm:rounded-[0px] "
+        className="relative isolate flex min-h-[720px] flex-col overflow-hidden rounded-[20px] bg-ink text-white sm:min-h-[730px] sm:rounded-[0px] "
       >
         {/* Full-bleed background video */}
         <video
@@ -115,10 +115,10 @@ export default function Hero({
           <source src={videoSrc} />
         </video>
 
-        {/* Warm cinematic overlays: keep the video visible */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 bg-[#302820]/15" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#211B16]/20 via-[#302820]/10 to-[#302820]/10" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#211B16]/5 via-[#302820]/10 to-[#211B16]/15" />
+        {/* Cinematic overlays: keep the video visible */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 bg-ink/15" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-ink/20 via-ink/10 to-ink/10" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-ink/5 via-ink/10 to-ink/15" />
 
         <div className={`relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-5 pb-6 sm:px-8 sm:pb-8 lg:px-[5%] ${
             reserveNavbarSpace ? "pt-[88px] lg:pt-[96px]" : "pt-1"
@@ -131,10 +131,10 @@ export default function Hero({
   {/* LEFT SIDE — Vertically Centered */}
   <div className="md:self-start mt-30">
 
-    <div className="hero-eyebrow mb-6 flex items-center gap-3 text-xs font-medium tracking-wide text-[#F7F4EF] sm:text-sm">
+    <div className="hero-eyebrow mb-6 flex items-center gap-3 text-xs font-medium tracking-wide text-white sm:text-sm">
       <span
         aria-hidden="true"
-        className="h-[2px] w-9 bg-[#B89B65]"
+        className="h-[2px] w-9 bg-primary"
       />
 
       Aanya Enterprises · Industrial Chemical Supplier
@@ -150,7 +150,7 @@ export default function Hero({
         <span key={line} className="block overflow-hidden pb-1">
           <span
             className={`hero-title-line block ${
-              index === 1 ? "text-[#E0C791]" : "text-white"
+              index === 1 ? "text-primary-light" : "text-white"
             }`}
           >
             {line}
@@ -164,7 +164,7 @@ export default function Hero({
   {/* RIGHT SIDE — Bottom Right */}
   <div className="flex w-full max-w-[410px] flex-col lg:self-end lg:justify-self-end">
 
-    <p className="hero-copy text-[15px] leading-[1.55] text-[#F7F4EF] [text-shadow:0_1px_8px_rgba(0,0,0,0.35)]">
+    <p className="hero-copy text-[15px] leading-[1.55] text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.35)]">
       Your trusted partner for Titanium Dioxide, Lithopone and
       specialty industrial chemicals. Supplying quality materials
       and consistent service to industries across India.
@@ -174,7 +174,7 @@ export default function Hero({
 
       <Link
         href="/products"
-        className="group inline-flex items-center gap-3 rounded-lg bg-[#B89B65] px-5 py-3.5 text-sm font-bold text-[#fff] transition-colors hover:bg-[#D0B983]"
+        className="group inline-flex items-center gap-3 rounded-lg bg-primary px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-primary-dark"
       >
         Explore Products
 
@@ -186,7 +186,7 @@ export default function Hero({
 
       <Link
         href="/about"
-        className="inline-flex items-center gap-2 rounded-lg border border-white/60 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#302820]"
+        className="inline-flex items-center gap-2 rounded-lg border border-white/60 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-ink"
       >
         About Us
       </Link>
@@ -200,14 +200,14 @@ export default function Hero({
             <div className="grid flex-1 grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-4 lg:max-w-[890px] lg:gap-x-8">
               {STATS.map((stat) => (
                 <div key={stat.label} className="hero-stat flex flex-col gap-1 sm:gap-2 lg:flex-row lg:items-center lg:gap-3" aria-label={`${stat.value}+ ${stat.label}`}>
-                  <span aria-hidden="true" className="whitespace-nowrap text-[28px] font-bold leading-none tracking-[-0.04em] text-[#E0C791] tabular-nums sm:text-[34px]">
+                  <span aria-hidden="true" className="whitespace-nowrap text-[28px] font-bold leading-none tracking-[-0.04em] text-primary-light tabular-nums sm:text-[34px]">
                     <span data-counter={stat.value}>{stat.value}</span>+
                   </span>
-                  <span className="max-w-[110px] text-xs leading-snug text-[#F7F4EF] sm:text-sm">{stat.label}</span>
+                  <span className="max-w-[110px] text-xs leading-snug text-white sm:text-sm">{stat.label}</span>
                 </div>
               ))}
             </div>
-            <button type="button" onClick={toggleVideo} aria-label={playing ? "Pause background video" : "Play background video"} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/50 bg-[#302820]/40 text-white transition-colors hover:bg-[#B89B65] hover:text-[#302820] sm:h-12 sm:w-12">
+            <button type="button" onClick={toggleVideo} aria-label={playing ? "Pause background video" : "Play background video"} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/50 bg-ink/40 text-white transition-colors hover:bg-primary hover:text-white sm:h-12 sm:w-12">
               {playing ? <Pause size={20} /> : <Play size={20} />}
             </button>
           </div>

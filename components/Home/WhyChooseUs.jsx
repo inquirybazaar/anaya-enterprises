@@ -202,7 +202,7 @@ export default function WhyChooseUs() {
     <section
       ref={sectionRef}
       aria-labelledby="why-choose-heading"
-      className="relative overflow-hidden bg-[#F7F4EF] py-6 sm:py-12"
+      className="relative overflow-hidden bg-white py-6 sm:py-12"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
 
@@ -216,13 +216,13 @@ export default function WhyChooseUs() {
 
           <div className="mb-4 flex items-center justify-center gap-4">
 
-            <span className="why-heading-line h-[2px] w-10 origin-right bg-[#B89B65] sm:w-14" />
+            <span className="why-heading-line h-[2px] w-10 origin-right bg-primary sm:w-14" />
 
-            <span className="why-eyebrow-text text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8E6B35] sm:text-[13px]">
+            <span className="why-eyebrow-text text-[11px] font-semibold uppercase tracking-[0.22em] text-primary-dark sm:text-[13px]">
               Our Strengths
             </span>
 
-            <span className="why-heading-line h-[2px] w-10 origin-left bg-[#B89B65] sm:w-14" />
+            <span className="why-heading-line h-[2px] w-10 origin-left bg-primary sm:w-14" />
 
           </div>
 
@@ -231,7 +231,7 @@ export default function WhyChooseUs() {
           <div className="overflow-hidden pb-2">
             <h2
               id="why-choose-heading"
-              className="why-heading font-serif text-[36px] font-semibold leading-[1.15] tracking-[-0.035em] text-[#302820] sm:text-[48px] lg:text-[58px]"
+              className="why-heading font-serif text-[36px] font-semibold leading-[1.15] tracking-[-0.035em] text-ink sm:text-[48px] lg:text-[58px]"
             >
               Why Choose Us
             </h2>
@@ -239,7 +239,7 @@ export default function WhyChooseUs() {
 
           {/* Description */}
 
-          <p className="why-description mx-auto mt-3 max-w-[650px] text-[15px] leading-[1.75] text-[#655B50] sm:text-[17px]">
+          <p className="why-description mx-auto mt-3 max-w-[650px] text-[15px] leading-[1.75] text-muted sm:text-[17px]">
             We deliver quality, reliability and consistent service,
             making us a trusted choice for businesses across India.
           </p>
@@ -308,7 +308,7 @@ export default function WhyChooseUs() {
                         FEATURE CARD
                     ========================================== */}
 
-                    <article className="why-card group relative isolate flex min-h-[340px] flex-col items-center justify-center overflow-hidden rounded-[22px] border border-[#E5DACC]/60 bg-[#EFE8DD] px-6 py-9 text-center transition-[background-color,border-color] duration-500 hover:border-[#B89B65]/40 hover:bg-[#EAE0D1] sm:px-8 lg:min-h-[380px] lg:rounded-[26px] lg:px-8">
+                    <article className="why-card group relative isolate flex min-h-[340px] flex-col items-center justify-center overflow-hidden rounded-[22px] border border-soft/60 bg-surface px-6 py-9 text-center transition-[background-color,border-color] duration-500 hover:border-primary/40 hover:bg-soft sm:px-8 lg:min-h-[380px] lg:rounded-[26px] lg:px-8">
 
                       {/* ==========================================
                           DYNAMIC BACKGROUND SVG ICON
@@ -320,7 +320,7 @@ export default function WhyChooseUs() {
                       >
                         <Icon
                           strokeWidth={0.8}
-                          className="h-[240px] w-[240px] shrink-0 text-[#B89B65]/15 transition-transform duration-1000 ease-out group-hover:rotate-6 group-hover:scale-110 sm:h-[270px] sm:w-[270px] xl:h-[300px] xl:w-[300px]"
+                          className="h-[240px] w-[240px] shrink-0 text-primary/15 transition-transform duration-1000 ease-out group-hover:rotate-6 group-hover:scale-110 sm:h-[270px] sm:w-[270px] xl:h-[300px] xl:w-[300px]"
                         />
                       </div>
 
@@ -330,7 +330,7 @@ export default function WhyChooseUs() {
 
                       <span
                         aria-hidden="true"
-                        className="absolute right-6 top-5 text-[13px] font-medium tracking-[0.15em] text-[#8E6B35]/60"
+                        className="absolute right-6 top-5 text-[13px] font-medium tracking-[0.15em] text-primary-dark/60"
                       >
                         {String(index + 1).padStart(2, "0")}
                       </span>
@@ -339,7 +339,7 @@ export default function WhyChooseUs() {
                           MAIN FOREGROUND ICON
                       ========================================== */}
 
-                      <div className="relative mb-6 flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full bg-[#302820] text-[#D4B77D] transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:scale-105 group-hover:bg-[#8E6B35] group-hover:text-white lg:h-[76px] lg:w-[76px]">
+                      <div className="relative mb-6 flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full bg-primary text-white transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:scale-105 group-hover:bg-primary-dark group-hover:text-white lg:h-[76px] lg:w-[76px]">
 
                         <Icon
                           aria-hidden="true"
@@ -353,7 +353,7 @@ export default function WhyChooseUs() {
                           FEATURE TITLE
                       ========================================== */}
 
-                      <h3 className="relative font-serif text-[25px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#302820] lg:text-[28px]">
+                      <h3 className="relative font-serif text-[25px] font-semibold leading-[1.2] tracking-[-0.025em] text-ink lg:text-[28px]">
 
                         {feature.title}
 
@@ -365,14 +365,14 @@ export default function WhyChooseUs() {
 
                       <span
                         aria-hidden="true"
-                        className="relative my-5 h-[2px] w-12 shrink-0 rounded-full bg-[#B89B65] transition-[width] duration-500 group-hover:w-20"
+                        className="relative my-5 h-[2px] w-12 shrink-0 rounded-full bg-primary transition-[width] duration-500 group-hover:w-20"
                       />
 
                       {/* ==========================================
                           FEATURE DESCRIPTION
                       ========================================== */}
 
-                      <p className="relative max-w-[380px] text-[14px] leading-[1.8] text-[#655B50] lg:text-[15px]">
+                      <p className="relative max-w-[380px] text-[14px] leading-[1.8] text-muted lg:text-[15px]">
 
                         {feature.description}
 
@@ -398,7 +398,7 @@ export default function WhyChooseUs() {
               type="button"
               onClick={handlePrev}
               aria-label="Previous feature"
-              className="group flex h-11 w-11 items-center justify-center rounded-full border border-[#B89B65]/60 bg-transparent text-[#302820] transition-all duration-300 hover:border-[#302820] hover:bg-[#302820] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8E6B35] sm:h-12 sm:w-12"
+              className="group flex h-11 w-11 items-center justify-center rounded-full border border-primary/60 bg-transparent text-ink transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-dark sm:h-12 sm:w-12"
             >
               <ArrowLeft
                 size={21}
@@ -417,7 +417,7 @@ export default function WhyChooseUs() {
                   ? "Pause automatic sliding"
                   : "Resume automatic sliding"
               }
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#B89B65]/60 text-[#8E6B35] transition-colors duration-300 hover:border-[#302820] hover:bg-[#302820] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8E6B35] sm:h-12 sm:w-12"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-primary/60 text-primary-dark transition-colors duration-300 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-dark sm:h-12 sm:w-12"
             >
               {isPlaying ? (
                 <Pause size={17} strokeWidth={1.8} />
@@ -432,7 +432,7 @@ export default function WhyChooseUs() {
               type="button"
               onClick={handleNext}
               aria-label="Next feature"
-              className="group flex h-11 w-11 items-center justify-center rounded-full border border-[#B89B65]/60 bg-transparent text-[#302820] transition-all duration-300 hover:border-[#302820] hover:bg-[#302820] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8E6B35] sm:h-12 sm:w-12"
+              className="group flex h-11 w-11 items-center justify-center rounded-full border border-primary/60 bg-transparent text-ink transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-dark sm:h-12 sm:w-12"
             >
               <ArrowRight
                 size={21}
@@ -488,7 +488,7 @@ export default function WhyChooseUs() {
           height: 8px;
           margin: 0 3px;
           border-radius: 20px;
-          background: #b89b65;
+          background: var(--color-primary);
           opacity: 0.4;
           transition:
             width 0.4s ease,
@@ -499,7 +499,7 @@ export default function WhyChooseUs() {
         .why-swiper .swiper-pagination-bullet-active {
           width: 28px;
           opacity: 1;
-          background: #8e6b35;
+          background: var(--color-primary-dark);
         }
 
         /* Lowered Center Card — Desktop Only */

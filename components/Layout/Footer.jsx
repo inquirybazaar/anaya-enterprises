@@ -102,7 +102,7 @@ const CONTACT = {
 };
 
 const linkClass =
-  "inline-block max-w-full text-[14px] leading-[1.55] text-[#F7F4EF] underline-offset-4 transition-colors duration-300 hover:text-[#D4B77D] hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B89B65] sm:text-[15px]";
+  "inline-block max-w-full text-[14px] leading-[1.55] text-white underline-offset-4 transition-colors duration-300 hover:text-white hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-[15px]";
 
 // ==========================================
 // FOOTER HEADING
@@ -110,7 +110,7 @@ const linkClass =
 
 function FooterHeading({ children }) {
   return (
-    <h2 className="mb-5 text-[12px] font-bold uppercase tracking-[0.18em] text-[#D4B77D] sm:mb-6 sm:text-[13px]">
+    <h2 className="mb-5 text-[12px] font-bold uppercase tracking-[0.18em] text-white sm:mb-6 sm:text-[13px]">
       {children}
     </h2>
   );
@@ -220,7 +220,7 @@ export default function Footer({
     <footer
       ref={footerRef}
       aria-label="Website footer"
-      className="relative isolate flex min-h-[580px] flex-col overflow-hidden bg-[#302820] py-16 text-[#F7F4EF] sm:min-h-[640px] sm:py-12   "
+      className="relative isolate flex min-h-[580px] flex-col overflow-hidden bg-primary py-16 text-white sm:min-h-[640px] sm:py-12   "
     >
 
       {/* ==========================================
@@ -269,7 +269,7 @@ export default function Footer({
 
           <nav
             aria-label="Product categories"
-            className="footer-column min-w-0 xl:border-l xl:border-[#B89B65]/35 xl:px-7"
+            className="footer-column min-w-0 xl:border-l xl:border-white/35 xl:px-7"
           >
             <FooterHeading>
               Categories
@@ -312,7 +312,7 @@ export default function Footer({
 
           {/* COLUMN 3 — CONTACT DETAILS */}
 
-          <div className="footer-column min-w-0 xl:border-l xl:border-[#B89B65]/35 xl:px-7">
+          <div className="footer-column min-w-0 xl:border-l xl:border-white/35 xl:px-7">
 
             <FooterHeading>
               Contact Details
@@ -322,7 +322,7 @@ export default function Footer({
 
               {/* Address */}
 
-              <div className="text-[14px] leading-[1.65] text-[#F7F4EF] sm:text-[15px]">
+              <div className="text-[14px] leading-[1.65] text-white sm:text-[15px]">
 
                 {CONTACT.address.map((line) => (
                   <p key={line}>{line}</p>
@@ -370,7 +370,7 @@ export default function Footer({
           <FooterLinks
             heading="Policies"
             links={POLICIES}
-            className="xl:border-l xl:border-[#B89B65]/35 xl:pl-7"
+            className="xl:border-l xl:border-white/35 xl:pl-7"
           />
 
         </div>
@@ -383,14 +383,14 @@ export default function Footer({
 
           <div
             aria-hidden="true"
-            className="footer-divider h-px w-full bg-[#B89B65]/80"
+            className="footer-divider h-px w-full bg-white/80"
           />
 
           {/* ==========================================
               COPYRIGHT AND WEBSITE CREDIT
           ========================================== */}
 
-          <div className="footer-bottom flex flex-col gap-2 pt-5 text-[12px] leading-[1.65] text-[#EDE5D8] sm:text-[13px] lg:flex-row lg:items-center lg:justify-between">
+          <div className="footer-bottom flex flex-col gap-2 pt-5 text-[12px] leading-[1.65] text-white sm:text-[13px] lg:flex-row lg:items-center lg:justify-between">
 
             <p>
               Copyright © {copyrightYear} Aanya Enterprises.
@@ -404,7 +404,7 @@ export default function Footer({
                 href={marketplaceHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline-offset-4 transition-colors duration-300 hover:text-[#D4B77D] hover:underline"
+                className="underline-offset-4 transition-colors duration-300 hover:text-white hover:underline"
               >
                 B2B Marketplace
               </a>

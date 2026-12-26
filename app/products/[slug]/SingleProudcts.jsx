@@ -96,7 +96,7 @@ const CONTACT = {
 const INITIAL_FORM = { name: "", phone: "", email: "", message: "" };
 
 const inputClass =
-  "w-full rounded-lg border border-[#D9CFC0] bg-white px-4 py-3 text-[14px] text-[#302820] outline-none transition-[border-color,box-shadow] placeholder:text-[#93897D] focus:border-[#B89B65] focus:ring-2 focus:ring-[#B89B65]/25 disabled:cursor-not-allowed disabled:opacity-70";
+  "w-full rounded-lg border border-tint bg-white px-4 py-3 text-[14px] text-ink outline-none transition-[border-color,box-shadow] placeholder:text-subtle focus:border-primary focus:ring-2 focus:ring-primary/25 disabled:cursor-not-allowed disabled:opacity-70";
 
 function normalizeImages(images, title) {
   if (!Array.isArray(images)) return [];
@@ -119,11 +119,11 @@ function SectionHeading({ children, id, light = false }) {
     <div>
       <h2
         id={id}
-        className={`text-[clamp(24px,2.7vw,34px)] font-bold leading-tight tracking-[-0.035em] ${light ? "text-[#F7F4EF]" : "text-[#302820]"}`}
+        className={`text-[clamp(24px,2.7vw,34px)] font-bold leading-tight tracking-[-0.035em] ${light ? "text-white" : "text-ink"}`}
       >
         {children}
       </h2>
-      <div aria-hidden="true" className="mt-3 h-[3px] w-12 rounded-full bg-[#B89B65]" />
+      <div aria-hidden="true" className={`mt-3 h-[3px] w-12 rounded-full ${light ? "bg-white" : "bg-primary"}`} />
     </div>
   );
 }
@@ -132,11 +132,11 @@ function FeatureTable({ rows, caption, compact = false }) {
   if (!rows?.length) return null;
 
   return (
-    <div className="overflow-hidden rounded-lg border border-[#D9C9AD]">
+    <div className="overflow-hidden rounded-lg border border-tint">
       <table className="w-full table-fixed border-collapse text-left text-[13px] leading-relaxed sm:text-[14px]">
         <caption className="sr-only">{caption}</caption>
         {compact ? (
-          <thead className="bg-[#302820] text-white">
+          <thead className="bg-primary text-white">
             <tr>
               <th colSpan={2} className="px-3 py-2.5 font-bold">
                 {caption}
@@ -144,7 +144,7 @@ function FeatureTable({ rows, caption, compact = false }) {
             </tr>
           </thead>
         ) : (
-          <thead className="bg-[#302820] text-white">
+          <thead className="bg-primary text-white">
             <tr>
               <th scope="col" className="w-[42%] border-r border-white/20 px-4 py-3 font-semibold">
                 Feature
@@ -157,15 +157,15 @@ function FeatureTable({ rows, caption, compact = false }) {
           {rows.map(({ label, value }, index) => (
             <tr
               key={`${label}-${index}`}
-              className="border-t border-[#D9C9AD]/70 even:bg-[#EDE5D8]/70 odd:bg-white"
+              className="border-t border-tint/70 even:bg-soft/70 odd:bg-white"
             >
               <th
                 scope="row"
-                className={`w-[42%] break-words border-r border-[#D9C9AD]/70 text-left font-semibold text-[#302820] ${compact ? "px-3 py-2" : "px-4 py-3"}`}
+                className={`w-[42%] break-words border-r border-tint/70 text-left font-semibold text-ink ${compact ? "px-3 py-2" : "px-4 py-3"}`}
               >
                 {label}
               </th>
-              <td className={`break-words text-[#655B50] ${compact ? "px-3 py-2" : "px-4 py-3"}`}>
+              <td className={`break-words text-muted ${compact ? "px-3 py-2" : "px-4 py-3"}`}>
                 {value}
               </td>
             </tr>
@@ -214,34 +214,34 @@ function ProductHero({ product, images, quoteHref, contactHref }) {
 
   return (
     <>
-      <nav aria-label="Breadcrumb" className="product-breadcrumb mb-5 flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#655B50] sm:text-sm">
-        <Link href="/" className="hover:text-[#302820]">Home</Link>
+      <nav aria-label="Breadcrumb" className="product-breadcrumb mb-5 flex flex-wrap items-center gap-2 text-[13px] font-medium text-muted sm:text-sm">
+        <Link href="/" className="hover:text-ink">Home</Link>
         <span aria-hidden="true">/</span>
-        <Link href="/products" className="hover:text-[#302820]">Products</Link>
+        <Link href="/products" className="hover:text-ink">Products</Link>
         <span aria-hidden="true">/</span>
-        <span aria-current="page" className="font-semibold text-[#927342]">
+        <span aria-current="page" className="font-semibold text-primary-dark">
           {product.title}
         </span>
       </nav>
 
       <section
         aria-labelledby="product-title"
-        className="product-hero grid items-center gap-7 rounded-[24px] border border-[#EDE5D8] bg-[#F7F4EF] p-5 sm:p-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.05fr)_minmax(0,0.9fr)] lg:gap-6 xl:p-10"
+        className="product-hero grid items-center gap-7 rounded-[24px] border border-soft bg-surface p-5 sm:p-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.05fr)_minmax(0,0.9fr)] lg:gap-6 xl:p-10"
       >
         {/* LEFT — title, description and CTA buttons */}
         <div className="product-hero-copy min-w-0">
           <div className="overflow-hidden pb-1">
             <h1
               id="product-title"
-              className="product-hero-title text-[clamp(34px,3.9vw,58px)] font-bold leading-[1.07] tracking-[-0.055em] text-[#302820]"
+              className="product-hero-title text-[clamp(34px,3.9vw,58px)] font-bold leading-[1.07] tracking-[-0.055em] text-ink"
             >
               {product.title}
             </h1>
           </div>
-          <div aria-hidden="true" className="mt-4 h-[3px] w-12 rounded-full bg-[#B89B65]" />
+          <div aria-hidden="true" className="mt-4 h-[3px] w-12 rounded-full bg-primary" />
 
           {product.description && (
-            <p className="product-hero-description mt-5 text-[15px] leading-[1.8] text-[#655B50] lg:text-[15px] xl:text-base">
+            <p className="product-hero-description mt-5 text-[15px] leading-[1.8] text-muted lg:text-[15px] xl:text-base">
               {product.description}
             </p>
           )}
@@ -249,14 +249,14 @@ function ProductHero({ product, images, quoteHref, contactHref }) {
           <div className="product-hero-buttons mt-7 flex flex-wrap items-center gap-3">
             <Link
               href={quoteHref}
-              className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#B89B65] px-5 py-3 text-sm font-bold text-[#302820] transition-colors hover:bg-[#D4B77D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#927342]"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary-dark"
             >
               Get a Quote
               <ArrowRight size={18} aria-hidden="true" className="transition-transform motion-safe:group-hover:translate-x-1" />
             </Link>
             <Link
               href={contactHref}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-[#302820] px-5 py-3 text-sm font-semibold text-[#302820] transition-colors hover:bg-[#302820] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#927342]"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-primary px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary-dark"
             >
               Contact Us
             </Link>
@@ -283,7 +283,7 @@ function ProductHero({ product, images, quoteHref, contactHref }) {
                 />
               </div>
             ) : (
-              <div className="grid h-full place-items-center text-sm text-[#655B50]">
+              <div className="grid h-full place-items-center text-sm text-muted">
                 Product image unavailable
               </div>
             )}
@@ -302,10 +302,10 @@ function ProductHero({ product, images, quoteHref, contactHref }) {
                   aria-pressed={activeIndex === index}
                   aria-controls="product-gallery-image"
                   onClick={() => setSelection({ key: productKey, index })}
-                  className={`group relative aspect-square min-w-0 overflow-hidden rounded-[10px] border-2 bg-[#EDE5D8]/65 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#927342] lg:aspect-[4/3] ${
+                  className={`group relative aspect-square min-w-0 overflow-hidden rounded-[10px] border-2 bg-soft/65 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark lg:aspect-[4/3] ${
                     activeIndex === index
-                      ? "border-[#B89B65]"
-                      : "border-transparent hover:border-[#B89B65]/60"
+                      ? "border-primary"
+                      : "border-transparent hover:border-primary/60"
                   }`}
                 >
                   <Image
@@ -334,10 +334,10 @@ function ProductInformation({ product }) {
   return (
     <div className="mt-7 grid min-w-0 items-stretch gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
       {/* Product Overview and Key Features */}
-      <section aria-labelledby="overview-heading" data-reveal className="min-w-0 rounded-[22px] border border-[#EDE5D8] bg-[#F7F4EF] p-6 sm:p-8">
+      <section aria-labelledby="overview-heading" data-reveal className="min-w-0 rounded-[22px] border border-soft bg-surface p-6 sm:p-8">
         <SectionHeading id="overview-heading">Product Overview</SectionHeading>
         {product.overview && (
-          <p className="mt-4 text-[15px] leading-[1.8] text-[#655B50]">
+          <p className="mt-4 text-[15px] leading-[1.8] text-muted">
             {product.overview}
           </p>
         )}
@@ -355,23 +355,23 @@ function ProductInformation({ product }) {
         <section
           aria-labelledby="why-choose-heading"
           data-reveal
-          className="flex min-w-0 flex-col rounded-[22px] bg-[#302820] p-6 text-[#F7F4EF] sm:p-8"
+          className="flex min-w-0 flex-col rounded-[22px] bg-primary p-6 text-white sm:p-8"
         >
           <SectionHeading id="why-choose-heading" light>
             Why Choose Aanya Enterprises?
           </SectionHeading>
 
-          <ul className="mt-4 flex flex-1 flex-col justify-evenly divide-y divide-[#B89B65]/35">
+          <ul className="mt-4 flex flex-1 flex-col justify-evenly divide-y divide-white/35">
             {reasons.map((item, index) => {
               const Icon = ICONS[item.icon] || Check;
               return (
                 <li key={`${item.title}-${index}`} className="flex flex-1 items-center gap-4 py-5">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#B89B65] text-[#302820] sm:h-14 sm:w-14">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white text-primary-dark sm:h-14 sm:w-14">
                     <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <h3 className="text-[17px] font-bold leading-tight text-white sm:text-lg">{item.title}</h3>
-                    <p className="mt-1 text-sm leading-[1.6] text-[#EDE5D8]">{item.description}</p>
+                    <p className="mt-1 text-sm leading-[1.6] text-white">{item.description}</p>
                   </div>
                 </li>
               );
@@ -387,19 +387,19 @@ function Applications({ applications }) {
   if (!applications?.length) return null;
 
   return (
-    <section aria-labelledby="applications-heading" data-reveal className="mt-7 rounded-[20px] border border-[#EDE5D8] bg-white p-6 sm:p-8">
+    <section aria-labelledby="applications-heading" data-reveal className="mt-7 rounded-[20px] border border-soft bg-white p-6 sm:p-8">
       <SectionHeading id="applications-heading">Applications</SectionHeading>
       <ul className="mt-4 grid grid-cols-1 gap-x-8 sm:grid-cols-2">
         {applications.map((item, index) => (
           <li
             key={`${item.name}-${index}`}
-            className="flex min-w-0 items-start gap-3 border-b border-[#EDE5D8] py-4 text-[15px] leading-[1.65] text-[#655B50]"
+            className="flex min-w-0 items-start gap-3 border-b border-soft py-4 text-[15px] leading-[1.65] text-muted"
           >
-            <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#B89B65] text-[#302820]">
+            <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary text-white">
               <Check size={15} strokeWidth={2.5} aria-hidden="true" />
             </span>
             <p>
-              <strong className="font-bold text-[#302820]">{item.name}</strong>
+              <strong className="font-bold text-ink">{item.name}</strong>
               {item.description ? <> — {item.description}</> : null}
             </p>
           </li>
@@ -478,28 +478,28 @@ function ProductEnquiry({ product, images, endpoint, enquiryId }) {
       className="mt-7 grid scroll-mt-28 items-stretch gap-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]"
     >
       {/* Contact information + product image */}
-      <aside data-reveal className="relative isolate grid min-w-0 grid-cols-1 items-start overflow-hidden rounded-[22px] bg-[#302820] p-6 text-[#F7F4EF] sm:grid-cols-[minmax(0,1fr)_minmax(0,0.65fr)] sm:gap-3 sm:p-8">
+      <aside data-reveal className="relative isolate grid min-w-0 grid-cols-1 items-start overflow-hidden rounded-[22px] bg-primary p-6 text-white sm:grid-cols-[minmax(0,1fr)_minmax(0,0.65fr)] sm:gap-3 sm:p-8">
         <div className="min-w-0">
           <SectionHeading light>Need the right grade?</SectionHeading>
-          <p className="mt-4 text-[15px] leading-[1.75] text-[#EDE5D8]">
+          <p className="mt-4 text-[15px] leading-[1.75] text-white">
             Get in touch with our team for grade selection, product information and supply support.
           </p>
 
           <div className="mt-6 space-y-4 text-sm sm:text-[15px]">
             <a
               href={`mailto:${CONTACT.email}`}
-              className="flex min-w-0 items-center gap-3 text-[#F7F4EF] underline-offset-4 hover:underline"
+              className="flex min-w-0 items-center gap-3 text-white underline-offset-4 hover:underline"
             >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#B89B65] text-[#302820]">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white text-primary-dark">
                 <Mail size={17} aria-hidden="true" />
               </span>
               <span className="[overflow-wrap:anywhere]">{CONTACT.email}</span>
             </a>
             <a
               href={CONTACT.phoneHref}
-              className="flex min-w-0 items-center gap-3 text-[#F7F4EF] underline-offset-4 hover:underline"
+              className="flex min-w-0 items-center gap-3 text-white underline-offset-4 hover:underline"
             >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#B89B65] text-[#302820]">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white text-primary-dark">
                 <Phone size={17} aria-hidden="true" />
               </span>
               {CONTACT.phone}
@@ -522,13 +522,13 @@ function ProductEnquiry({ product, images, endpoint, enquiryId }) {
       </aside>
 
       {/* Product-specific enquiry form */}
-      <div data-reveal className="min-w-0 rounded-[22px] border border-[#EDE5D8] bg-white p-6 sm:p-8">
+      <div data-reveal className="min-w-0 rounded-[22px] border border-soft bg-white p-6 sm:p-8">
         <SectionHeading id="product-enquiry-heading">Send a product enquiry</SectionHeading>
 
         <form onSubmit={submitEnquiry} aria-busy={loading} className="mt-5">
           <fieldset disabled={loading} className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor={`${formId}-name`} className="mb-2 block text-sm font-semibold text-[#302820]">Name *</label>
+              <label htmlFor={`${formId}-name`} className="mb-2 block text-sm font-semibold text-ink">Name *</label>
               <input
                 id={`${formId}-name`}
                 name="name"
@@ -544,7 +544,7 @@ function ProductEnquiry({ product, images, endpoint, enquiryId }) {
             </div>
 
             <div>
-              <label htmlFor={`${formId}-phone`} className="mb-2 block text-sm font-semibold text-[#302820]">Phone *</label>
+              <label htmlFor={`${formId}-phone`} className="mb-2 block text-sm font-semibold text-ink">Phone *</label>
               <input
                 id={`${formId}-phone`}
                 name="phone"
@@ -561,7 +561,7 @@ function ProductEnquiry({ product, images, endpoint, enquiryId }) {
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor={`${formId}-email`} className="mb-2 block text-sm font-semibold text-[#302820]">Email *</label>
+              <label htmlFor={`${formId}-email`} className="mb-2 block text-sm font-semibold text-ink">Email *</label>
               <input
                 id={`${formId}-email`}
                 name="email"
@@ -577,7 +577,7 @@ function ProductEnquiry({ product, images, endpoint, enquiryId }) {
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor={`${formId}-message`} className="mb-2 block text-sm font-semibold text-[#302820]">Message *</label>
+              <label htmlFor={`${formId}-message`} className="mb-2 block text-sm font-semibold text-ink">Message *</label>
               <textarea
                 id={`${formId}-message`}
                 name="message"
@@ -595,7 +595,7 @@ function ProductEnquiry({ product, images, endpoint, enquiryId }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#B89B65] px-6 py-3 text-sm font-bold text-[#302820] transition-colors hover:bg-[#302820] hover:text-white disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#927342]"
+                className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-dark hover:text-white disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark"
               >
                 {loading ? "Sending..." : "Send Enquiry"}
                 {loading ? (
@@ -667,7 +667,7 @@ export default function SingleProductPage({
   }, [productKey]);
 
   return (
-    <main ref={pageRef} className="bg-white text-[#302820]">
+    <main ref={pageRef} className="bg-white text-ink">
       <div className="mx-auto max-w-[1500px]  px-4 py-7 sm:px-[4%] sm:pt-30">
         <ProductHero
           product={product}

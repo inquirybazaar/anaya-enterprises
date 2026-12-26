@@ -90,9 +90,9 @@ export default function AboutCTA({
     <section
       ref={sectionRef}
       aria-labelledby={headingId}
-      className="bg-[#F7F4EF] px-4 py-10 sm:px-8 sm:py-14"
+      className="bg-white px-4 py-10 sm:px-8 sm:py-14"
     >
-      <div className="relative isolate mx-auto grid max-w-[1440px] items-stretch overflow-hidden rounded-[20px] bg-[#302820] text-[#F7F4EF] lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)]">
+      <div className="relative isolate mx-auto grid max-w-[1440px] items-stretch overflow-hidden rounded-[20px] bg-primary text-white lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)]">
 
         {/* ================= BACKGROUND GRID ================= */}
 
@@ -103,12 +103,12 @@ export default function AboutCTA({
             backgroundImage: `
               linear-gradient(
                 to right,
-                rgba(247,244,239,0.055) 1px,
+                rgba(255,255,255,0.055) 1px,
                 transparent 1px
               ),
               linear-gradient(
                 to bottom,
-                rgba(247,244,239,0.055) 1px,
+                rgba(255,255,255,0.055) 1px,
                 transparent 1px
               )
             `,
@@ -133,7 +133,7 @@ export default function AboutCTA({
             </span>
 
             <span className="block overflow-hidden pb-[0.08em]">
-              <span className="about-cta-line block text-[#D4B77D]">
+              <span className="about-cta-line block text-white">
                 for your business?
               </span>
             </span>
@@ -141,7 +141,7 @@ export default function AboutCTA({
 
           {/* Description */}
 
-          <p className="about-cta-copy mt-4 max-w-[540px] text-[15px] leading-[1.7] text-[#EDE5D8] sm:text-[17px]">
+          <p className="about-cta-copy mt-4 max-w-[540px] text-[15px] leading-[1.7] text-white sm:text-[17px]">
             Share your requirements and let us help you find
             suitable industrial chemicals.
           </p>
@@ -150,7 +150,7 @@ export default function AboutCTA({
 
           <Link
             href={href}
-            className="about-cta-button group mt-7 inline-flex items-center justify-center gap-4 rounded-full bg-[#D4B77D] px-7 py-3.5 text-sm font-bold text-[#302820] transition-colors duration-300 hover:bg-[#E5CB98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4B77D] sm:px-8 sm:py-4 sm:text-[15px]"
+            className="about-cta-button group mt-7 inline-flex items-center justify-center gap-4 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-primary-dark transition-colors duration-300 hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-8 sm:py-4 sm:text-[15px]"
           >
             {buttonText}
 

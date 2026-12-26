@@ -233,7 +233,7 @@ export default function CompanyStats() {
     <section
       ref={sectionRef}
       aria-labelledby="company-stats-heading"
-      className="relative overflow-hidden bg-[#F7F4EF] py-12 sm:py-16 "
+      className="relative overflow-hidden bg-white py-12 sm:py-16 "
     >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-8 lg:px-12 xl:px-16">
 
@@ -243,7 +243,7 @@ export default function CompanyStats() {
 
         <div
           ref={bannerRef}
-          className="relative isolate overflow-hidden rounded-[24px] bg-[#302820] px-5 pb-[110px] pt-10 text-center sm:rounded-[30px] sm:px-8 sm:pb-[125px] sm:pt-12 lg:rounded-[36px] lg:pb-[130px] lg:pt-12"
+          className="relative isolate overflow-hidden rounded-[24px] bg-primary px-5 pb-[110px] pt-10 text-center sm:rounded-[30px] sm:px-8 sm:pb-[125px] sm:pt-12 lg:rounded-[36px] lg:pb-[130px] lg:pt-12"
         >
 
           {/* Industrial Factory Background */}
@@ -263,9 +263,9 @@ export default function CompanyStats() {
 
             {/* Blend Image With Espresso Background */}
 
-            <div className="absolute inset-0 bg-gradient-to-r from-[#302820] via-[#302820]/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/40 to-transparent" />
 
-            <div className="absolute inset-0 bg-gradient-to-t from-[#302820] via-transparent to-[#302820]/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-primary/10" />
           </div>
 
           {/* =====================================
@@ -274,13 +274,13 @@ export default function CompanyStats() {
 
           <div className="mb-4 flex items-center justify-center gap-3 sm:gap-5">
 
-            <span className="stats-gold-line h-[2px] w-8 origin-right bg-[#B89B65] sm:w-16 lg:w-20" />
+            <span className="stats-gold-line h-[2px] w-8 origin-right bg-white sm:w-16 lg:w-20" />
 
-            <span className="stats-eyebrow text-[13px] font-semibold tracking-[0.04em] text-[#D4B77D] sm:text-[17px] lg:text-[20px]">
+            <span className="stats-eyebrow text-[13px] font-semibold tracking-[0.04em] text-white sm:text-[17px] lg:text-[20px]">
               Our Statistics
             </span>
 
-            <span className="stats-gold-line h-[2px] w-8 origin-left bg-[#B89B65] sm:w-16 lg:w-20" />
+            <span className="stats-gold-line h-[2px] w-8 origin-left bg-white sm:w-16 lg:w-20" />
 
           </div>
 
@@ -291,7 +291,7 @@ export default function CompanyStats() {
           <div className="overflow-hidden pb-2">
             <h2
               id="company-stats-heading"
-              className="stats-heading font-serif text-[32px] font-semibold leading-[1.15] tracking-[-0.035em] text-[#F7F4EF] sm:text-[42px] lg:text-[52px] xl:text-[58px]"
+              className="stats-heading font-serif text-[32px] font-semibold leading-[1.15] tracking-[-0.035em] text-white sm:text-[42px] lg:text-[52px] xl:text-[58px]"
             >
               Our Company in Numbers
             </h2>
@@ -299,7 +299,7 @@ export default function CompanyStats() {
 
           {/* Description */}
 
-          <p className="stats-description mx-auto mt-3 max-w-[850px] text-[14px] leading-relaxed text-[#EDE5D8] sm:text-[16px] lg:text-[18px]">
+          <p className="stats-description mx-auto mt-3 max-w-[850px] text-[14px] leading-relaxed text-white sm:text-[16px] lg:text-[18px]">
             A glimpse of our growth, capability and the
             trust our clients place in us.
           </p>
@@ -322,12 +322,12 @@ export default function CompanyStats() {
               <article
                 key={stat.label}
                 aria-label={`${stat.value}${stat.suffix} ${stat.label}`}
-                className="stats-card group relative flex min-h-[165px] flex-col items-center justify-center overflow-hidden rounded-[20px] border border-[#E4DDD3]/70 bg-[#FAF7F1] px-3 py-6 text-center shadow-[0_15px_35px_-12px_rgba(142,107,53,0.22)] transition-[background-color,border-color,box-shadow] duration-500 hover:border-[#B89B65]/60 hover:bg-white hover:shadow-[0_20px_45px_-12px_rgba(48,40,32,0.20)] sm:min-h-[200px] sm:rounded-[26px] sm:px-5 sm:py-5 lg:min-h-[220px] lg:rounded-[28px]"
+                className="stats-card group relative flex min-h-[165px] flex-col items-center justify-center overflow-hidden rounded-[20px] border border-tint/70 bg-surface px-3 py-6 text-center shadow-[0_15px_35px_-12px_rgba(0,150,255,0.22)] transition-[background-color,border-color,box-shadow] duration-500 hover:border-primary/60 hover:bg-white hover:shadow-[0_20px_45px_-12px_rgba(11,42,66,0.20)] sm:min-h-[200px] sm:rounded-[26px] sm:px-5 sm:py-5 lg:min-h-[220px] lg:rounded-[28px]"
               >
 
                 {/* Gold Icon */}
 
-                <div className="stats-icon mb-4 text-[#B89B65] sm:mb-5">
+                <div className="stats-icon mb-4 text-primary sm:mb-5">
 
                   <Icon
                     aria-hidden="true"
@@ -341,7 +341,7 @@ export default function CompanyStats() {
 
                 <div
                   aria-hidden="true"
-                  className="flex items-baseline justify-center text-[38px] font-bold leading-none tracking-[-0.045em] text-[#302820] sm:text-[48px]  "
+                  className="flex items-baseline justify-center text-[38px] font-bold leading-none tracking-[-0.045em] text-ink sm:text-[48px]  "
                 >
 
                   <span
@@ -357,7 +357,7 @@ export default function CompanyStats() {
 
                 {/* Statistic Label */}
 
-                <p className="stats-label mt-3 text-[13px] font-medium leading-snug text-[#4A423A] sm:text-[16px] lg:text-[18px] xl:text-[20px]">
+                <p className="stats-label mt-3 text-[13px] font-medium leading-snug text-muted sm:text-[16px] lg:text-[18px] xl:text-[20px]">
                   {stat.label}
                 </p>
 

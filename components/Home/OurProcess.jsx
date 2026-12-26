@@ -165,23 +165,23 @@ export default function OurProcess() {
 
             <div className="mb-3 flex items-center justify-center gap-2.5">
 
-              <span className="h-px w-7 bg-[#B89B65]" />
+              <span className="h-px w-7 bg-primary" />
 
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#8B7245]">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary-dark">
                 Our Process
               </span>
 
-              <span className="h-px w-7 bg-[#B89B65]" />
+              <span className="h-px w-7 bg-primary" />
 
             </div>
 
             <h2
               id={headingId}
-              className="text-[clamp(32px,3.5vw,48px)] font-bold leading-[1.08] tracking-[-0.045em] text-[#302820]"
+              className="text-[clamp(32px,3.5vw,48px)] font-bold leading-[1.08] tracking-[-0.045em] text-ink"
             >
               From Requirement
 
-              <span className="block text-[#9B804D]">
+              <span className="block text-primary">
                 to Delivery
               </span>
             </h2>
@@ -219,7 +219,7 @@ export default function OurProcess() {
             <path
               d={CURVE}
               fill="none"
-              stroke="#B89B65"
+              stroke="var(--color-primary)"
               strokeWidth="1.6"
               strokeDasharray="5 6"
               strokeLinecap="round"
@@ -247,13 +247,13 @@ export default function OurProcess() {
                   {/* Golden connector point */}
                   <span
                     aria-hidden="true"
-                    className="process-dot relative mx-auto mb-6 hidden h-3.5 w-3.5 rounded-full border-[3px] border-white bg-[#B89B65] ring-1 ring-[#B89B65] lg:block"
+                    className="process-dot relative mx-auto mb-6 hidden h-3.5 w-3.5 rounded-full border-[3px] border-white bg-primary ring-1 ring-primary lg:block"
                   />
 
-                  <div className="process-step-content group grid grid-cols-[86px_minmax(0,1fr)] items-start gap-5 rounded-2xl border border-[#EDE5D8] p-4 sm:grid-cols-[104px_minmax(0,1fr)] sm:p-5 lg:flex lg:flex-col lg:items-center lg:gap-5 lg:rounded-none lg:border-0 lg:p-0 lg:text-center">
+                  <div className="process-step-content group grid grid-cols-[86px_minmax(0,1fr)] items-start gap-5 rounded-2xl border border-soft p-4 sm:grid-cols-[104px_minmax(0,1fr)] sm:p-5 lg:flex lg:flex-col lg:items-center lg:gap-5 lg:rounded-none lg:border-0 lg:p-0 lg:text-center">
 
                     {/* Icon box */}
-                    <div className="flex h-[86px] w-[86px] shrink-0 items-center justify-center rounded-xl border border-[#D9C9AD] bg-[#F7F4EF] text-[#9B804D] shadow-[3px_4px_0_#EDE5D8] transition-all duration-300 group-hover:border-[#B89B65] group-hover:bg-[#EDE5D8] motion-safe:group-hover:-translate-y-1 sm:h-[100px] sm:w-[104px] lg:h-[116px] lg:w-[132px]">
+                    <div className="flex h-[86px] w-[86px] shrink-0 items-center justify-center rounded-xl border border-tint bg-surface text-primary shadow-[3px_4px_0_var(--color-soft)] transition-all duration-300 group-hover:border-primary group-hover:bg-soft motion-safe:group-hover:-translate-y-1 sm:h-[100px] sm:w-[104px] lg:h-[116px] lg:w-[132px]">
 
                       <Icon
                         aria-hidden="true"
@@ -268,17 +268,17 @@ export default function OurProcess() {
 
                       <div className="mb-2 flex items-baseline gap-2 lg:justify-center">
 
-                        <span className="shrink-0 text-[15px] font-bold text-[#8B7245]">
+                        <span className="shrink-0 text-[15px] font-bold text-primary-dark">
                           {step.number}.
                         </span>
 
-                        <h3 className="text-[17px] font-bold leading-tight tracking-tight text-[#302820] xl:text-[19px]">
+                        <h3 className="text-[17px] font-bold leading-tight tracking-tight text-ink xl:text-[19px]">
                           {step.title}
                         </h3>
 
                       </div>
 
-                      <p className="max-w-[360px] text-[14px] leading-[1.7] text-[#655C51] lg:mx-auto lg:max-w-[240px]">
+                      <p className="max-w-[360px] text-[14px] leading-[1.7] text-muted lg:mx-auto lg:max-w-[240px]">
                         {step.description}
                       </p>
 

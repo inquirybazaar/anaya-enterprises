@@ -51,7 +51,7 @@ const CURVE =
 // Large numerals: solid at the top, fading out behind the title.
 const NUMBER_STYLE = {
   backgroundImage:
-    "linear-gradient(180deg, #B89B65 12%, rgba(184, 155, 101, 0) 86%)",
+    "linear-gradient(180deg, var(--color-primary) 12%, rgba(0,150,255, 0) 86%)",
   WebkitBackgroundClip: "text",
   backgroundClip: "text",
   WebkitTextFillColor: "transparent",
@@ -228,17 +228,17 @@ export default function CurvedProcess({ quoteHref = "/contact" }) {
     <section
       ref={sectionRef}
       aria-labelledby={headingId}
-      className="overflow-hidden bg-[#F7F4EF] py-10 sm:py-16"
+      className="overflow-hidden bg-white py-10 sm:py-16"
     >
-      <div className="mx-auto max-w-full rounded-2xl bg-white  py-14 shadow-[0_20px_60px_-30px_rgba(48,40,32,0.25)]  sm:py-12">
+      <div className="mx-auto max-w-full rounded-2xl bg-white  py-14 shadow-[0_20px_60px_-30px_rgba(11,42,66,0.25)]  sm:py-12">
         <div ref={headerRef} className="mx-auto max-w-[720px] text-center">
-          <p className="process-fade inline-flex rounded-full border-[1.5px] border-[#A98B52] px-4 py-1.5 text-[13px] font-medium text-[#806637]">
+          <p className="process-fade inline-flex rounded-full border-[1.5px] border-primary px-4 py-1.5 text-[13px] font-medium text-primary-dark">
             Our process
           </p>
 
           <h2
             id={headingId}
-            className="mt-5 text-[clamp(32px,3.8vw,50px)] font-medium leading-[1.15] tracking-[-0.025em] text-[#302820]"
+            className="mt-5 text-[clamp(32px,3.8vw,50px)] font-medium leading-[1.15] tracking-[-0.025em] text-ink"
           >
             {HEADING.map((word) => (
               <Fragment key={word}>
@@ -249,7 +249,7 @@ export default function CurvedProcess({ quoteHref = "/contact" }) {
             ))}
           </h2>
 
-          <p className="process-fade mx-auto mt-4 max-w-[460px] text-[15px] leading-relaxed text-[#6B6157] sm:text-[17px]">
+          <p className="process-fade mx-auto mt-4 max-w-[460px] text-[15px] leading-relaxed text-muted sm:text-[17px]">
             Three simple steps to source the right industrial chemicals for your
             business.
           </p>
@@ -257,7 +257,7 @@ export default function CurvedProcess({ quoteHref = "/contact" }) {
           <div className="process-fade mt-7">
             <Link
               href={quoteHref}
-              className="inline-flex items-center justify-center rounded-xl bg-[#8A6E3C] px-9 py-3.5 text-sm font-medium text-white shadow-[0_14px_26px_-10px_rgba(138,110,60,0.65)] transition-colors duration-300 hover:bg-[#302820] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8A6E3C]"
+              className="inline-flex items-center justify-center rounded-xl bg-primary px-9 py-3.5 text-sm font-medium text-white shadow-[0_14px_26px_-10px_rgba(0,150,255,0.65)] transition-colors duration-300 hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
               Get a Quote
             </Link>
@@ -277,21 +277,21 @@ export default function CurvedProcess({ quoteHref = "/contact" }) {
           >
             <path
               d={CURVE}
-              stroke="#F1EADF"
+              stroke="var(--color-soft)"
               strokeWidth="3.5"
               strokeLinecap="round"
             />
             <path
               ref={pathRef}
               d={CURVE}
-              stroke="#A98B52"
+              stroke="var(--color-primary)"
               strokeWidth="3.5"
               strokeLinecap="round"
             />
             {/* Leading dot, visible only while the line is drawing */}
             <g ref={dotRef} className="opacity-0 transition-opacity duration-300">
-              <circle r="13" fill="#A98B52" fillOpacity="0.18" />
-              <circle r="6" fill="#A98B52" />
+              <circle r="13" fill="var(--color-primary)" fillOpacity="0.18" />
+              <circle r="6" fill="var(--color-primary)" />
             </g>
           </svg>
 
@@ -308,9 +308,9 @@ export default function CurvedProcess({ quoteHref = "/contact" }) {
                   {index < STEPS.length - 1 && (
                     <div
                       aria-hidden="true"
-                      className="absolute -bottom-16 left-[27px] top-14 w-[3px] bg-[#F1EADF] xl:hidden"
+                      className="absolute -bottom-16 left-[27px] top-14 w-[3px] bg-soft xl:hidden"
                     >
-                      <div className="process-connector h-full w-full bg-[#A98B52]" />
+                      <div className="process-connector h-full w-full bg-primary" />
                     </div>
                   )}
 
@@ -319,7 +319,7 @@ export default function CurvedProcess({ quoteHref = "/contact" }) {
                   <div
                     className={`relative z-10 shrink-0 xl:absolute xl:-translate-x-1/2 xl:-translate-y-1/2 ${node}`}
                   >
-                    <div className="process-icon grid h-14 w-14 place-items-center rounded-lg bg-white text-[#987C48] shadow-[0_16px_30px_-8px_rgba(184,155,101,0.6),0_2px_8px_rgba(48,40,32,0.06)] transition-colors duration-500 group-data-[pending=true]:text-[#CFC3AE] xl:h-[70px] xl:w-[70px]">
+                    <div className="process-icon grid h-14 w-14 place-items-center rounded-lg bg-white text-primary-dark shadow-[0_16px_30px_-8px_rgba(0,150,255,0.6),0_2px_8px_rgba(11,42,66,0.06)] transition-colors duration-500 group-data-[pending=true]:text-tint xl:h-[70px] xl:w-[70px]">
                       <Icon
                         size={32}
                         strokeWidth={2}
@@ -340,11 +340,11 @@ export default function CurvedProcess({ quoteHref = "/contact" }) {
                       >
                         {number}
                       </span>
-                      <h3 className="process-item relative text-[19px] font-medium leading-snug tracking-[-0.015em] text-[#302820] sm:text-[21px] xl:whitespace-nowrap">
+                      <h3 className="process-item relative text-[19px] font-medium leading-snug tracking-[-0.015em] text-ink sm:text-[21px] xl:whitespace-nowrap">
                         {title}
                       </h3>
                     </div>
-                    <p className="process-item relative mt-3 max-w-[320px] text-[15px] leading-[1.6] text-[#6B6157]">
+                    <p className="process-item relative mt-3 max-w-[320px] text-[15px] leading-[1.6] text-muted">
                       {description}
                     </p>
                   </div>

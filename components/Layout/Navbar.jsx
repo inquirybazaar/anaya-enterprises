@@ -106,14 +106,14 @@ export default function Navbar({
         key={link.href}
         href={link.href}
         aria-current={isActive(pathname, link.href) ? "page" : undefined}
-        className={`group relative whitespace-nowrap py-2 text-sm md:text-lg font-medium transition-colors hover:text-[#8E6B35] ${
-          isActive(pathname, link.href) ? "text-[#8E6B35]" : "text-[#302820]"
+        className={`group relative whitespace-nowrap py-2 text-sm md:text-lg font-medium transition-colors hover:text-primary-dark ${
+          isActive(pathname, link.href) ? "text-primary-dark" : "text-ink"
         }`}
       >
         {link.name}
         <span
           aria-hidden="true"
-          className={`absolute bottom-0 left-0 h-[2px] w-full origin-left bg-[#B89B65] transition-transform duration-300 group-hover:scale-x-100 ${
+          className={`absolute bottom-0 left-0 h-[2px] w-full origin-left bg-primary transition-transform duration-300 group-hover:scale-x-100 ${
             isActive(pathname, link.href) ? "scale-x-100" : "scale-x-0"
           }`}
         />
@@ -127,8 +127,8 @@ export default function Navbar({
         href={link.href}
         aria-current={isActive(pathname, link.href) ? "page" : undefined}
         onClick={() => setMenuOpen(false)}
-        className={`block rounded-xl px-4 py-3 font-medium transition-colors hover:bg-[#EDE5D8] ${
-          isActive(pathname, link.href) ? "bg-[#EDE5D8] text-[#8E6B35]" : "text-[#302820]"
+        className={`block rounded-xl px-4 py-3 font-medium transition-colors hover:bg-soft ${
+          isActive(pathname, link.href) ? "bg-soft text-primary-dark" : "text-ink"
         }`}
       >
         {link.name}
@@ -140,7 +140,7 @@ export default function Navbar({
       className={`z-50 w-full px-2 sm:px-3 lg:px-4 ${
         overlay
           ? "pointer-events-none fixed inset-x-0 top-0 pt-2 sm:pt-3 lg:pt-4"
-          : "sticky top-0 bg-[#F7F4EF] py-3 lg:py-2"
+          : "sticky top-0 bg-white py-3 lg:py-2"
       }`}
     >
       <div className={`mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-[5%] ${
@@ -150,7 +150,7 @@ export default function Navbar({
           <Suspense fallback={null}>
             <CloseOnNavigate onNavigate={setMenuOpen} />
           </Suspense>
-          <div className="flex  items-center justify-between gap-4 rounded-full bg-[#FCFAF6] px-4 py-3 md:py-1 text-[#302820] shadow-[0_8px_30px_rgba(0,0,0,0.08)] sm:px-6 xl:px-8">
+          <div className="flex  items-center justify-between gap-4 rounded-full bg-white px-4 py-3 md:py-1 text-ink shadow-[0_8px_30px_rgba(0,0,0,0.08)] sm:px-6 xl:px-8">
 
             {/* Logo */}
             <Link href="/" aria-label="Aanya Enterprises home" className="relative block h-10 w-[130px] shrink-0 md:h-17 sm:w-[185px]">
@@ -174,7 +174,7 @@ export default function Navbar({
             {/* Desktop CTA */}
             <Link
               href={quoteHref}
-              className="group hidden shrink-0 items-center gap-2 rounded-full bg-[#B89B65] px-5 py-3 text-sm md:text-base font-bold text-[#302820] transition-colors hover:bg-[#D0B983] lg:flex"
+              className="group hidden shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm md:text-base font-bold text-white transition-colors hover:bg-primary-dark lg:flex"
             >
               Get a Quote
               <ArrowUpRight size={16} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -188,7 +188,7 @@ export default function Navbar({
               aria-expanded={menuOpen}
               aria-controls={menuId}
               aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#E4DDD3] text-[#302820] lg:hidden"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-tint text-ink lg:hidden"
             >
               {menuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -200,7 +200,7 @@ export default function Navbar({
             id={menuId}
             hidden={!menuOpen}
             aria-label="Mobile navigation"
-            className="absolute inset-x-0 top-full mt-3 rounded-[20px] border border-[#E4DDD3] bg-[#FCFAF6] p-3 text-[#302820] shadow-xl lg:hidden"
+            className="absolute inset-x-0 top-full mt-3 rounded-[20px] border border-tint bg-white p-3 text-ink shadow-xl lg:hidden"
           >
             <Suspense fallback={renderMobileLinks(null)}>
               <WithPathname>{renderMobileLinks}</WithPathname>
@@ -208,7 +208,7 @@ export default function Navbar({
             <Link
               href={quoteHref}
               onClick={() => setMenuOpen(false)}
-              className="mt-2 flex items-center justify-between rounded-xl bg-[#B89B65] px-4 py-3 font-bold text-[#302820]"
+              className="mt-2 flex items-center justify-between rounded-xl bg-primary px-4 py-3 font-bold text-white"
             >
               Get a Quote <ArrowRight size={18} aria-hidden="true" />
             </Link>
