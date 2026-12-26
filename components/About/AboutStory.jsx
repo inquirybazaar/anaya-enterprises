@@ -93,7 +93,7 @@ export default function AboutStory({
     <section
       ref={sectionRef}
       aria-labelledby={headingId}
-      className="overflow-hidden bg-[#F7F4EF] py-14 sm:py-16 lg:py-20"
+      className="overflow-hidden bg-[#F7F4EF] py-6 sm:py-12"
     >
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-[4%]">
         {/* INTRODUCTION */}

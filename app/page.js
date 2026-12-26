@@ -1,3 +1,4 @@
+import AboutCTA from '@/components/About/AboutCTA'
 import AboutUs2 from '@/components/Home/AboutUs2'
 import CompanyStats from '@/components/Home/CompanyStats'
 import FAQSection from '@/components/Home/FAQSection'
@@ -20,6 +21,7 @@ export default function page() {
     <WhyChooseUs/>
     <IndustriesSection/>
     <OurProcess/>
+     <AboutCTA/>
     <Testimonials/>
     <FAQSection/>
     </>
