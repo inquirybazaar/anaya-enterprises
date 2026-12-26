@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,20 +15,34 @@ const NAV_LINKS = [
   { name: "Contact", href: "/contact" },
 ];
 
+const isActive = (pathname, href) =>
+  href === "/" ? pathname === "/" : pathname === href || pathname?.startsWith(href + "/");
+
+// usePathname() suspends while prerendering routes with unknown params
+// (e.g. /products/[slug]), so only these small components read it, each inside
+// <Suspense>. The rest of the navbar stays in the prerendered HTML.
+function WithPathname({ children }) {
+  return children(usePathname());
+}
+
+function CloseOnNavigate({ onNavigate }) {
+  const pathname = usePathname();
+  useEffect(() => {
+    onNavigate(false);
+  }, [pathname, onNavigate]);
+  return null;
+}
+
 export default function Navbar({
   overlay = false,
   logoSrc = "/Logo.webp",
   quoteHref = "/contact",
 }) {
-  const pathname = usePathname();
   const headerRef = useRef(null);
   const menuRef = useRef(null);
   const menuButtonRef = useRef(null);
   const menuId = useId();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const isActive = (href) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname?.startsWith(href + "/");
 
   // Independent navbar entrance animation.
   useLayoutEffect(() => {
@@ -58,11 +72,6 @@ export default function Navbar({
     return () => mm.revert();
   }, [menuOpen]);
 
-  // Close the mobile menu after navigation.
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
   // Close on Escape, outside click, or desktop resize.
   useEffect(() => {
     if (!menuOpen) return;
@@ -91,6 +100,41 @@ export default function Navbar({
     };
   }, [menuOpen]);
 
+  const renderDesktopLinks = (pathname) =>
+    NAV_LINKS.map((link) => (
+      <Link
+        key={link.href}
+        href={link.href}
+        aria-current={isActive(pathname, link.href) ? "page" : undefined}
+        className={`group relative whitespace-nowrap py-2 text-sm md:text-lg font-medium transition-colors hover:text-[#8E6B35] ${
+          isActive(pathname, link.href) ? "text-[#8E6B35]" : "text-[#302820]"
+        }`}
+      >
+        {link.name}
+        <span
+          aria-hidden="true"
+          className={`absolute bottom-0 left-0 h-[2px] w-full origin-left bg-[#B89B65] transition-transform duration-300 group-hover:scale-x-100 ${
+            isActive(pathname, link.href) ? "scale-x-100" : "scale-x-0"
+          }`}
+        />
+      </Link>
+    ));
+
+  const renderMobileLinks = (pathname) =>
+    NAV_LINKS.map((link) => (
+      <Link
+        key={link.href}
+        href={link.href}
+        aria-current={isActive(pathname, link.href) ? "page" : undefined}
+        onClick={() => setMenuOpen(false)}
+        className={`block rounded-xl px-4 py-3 font-medium transition-colors hover:bg-[#EDE5D8] ${
+          isActive(pathname, link.href) ? "bg-[#EDE5D8] text-[#8E6B35]" : "text-[#302820]"
+        }`}
+      >
+        {link.name}
+      </Link>
+    ));
+
   return (
     <div
       className={`z-50 w-full px-2 sm:px-3 lg:px-4 ${
@@ -103,6 +147,9 @@ export default function Navbar({
         overlay ? "pt-0" : ""
       }`}>
         <header ref={headerRef} className="pointer-events-auto relative">
+          <Suspense fallback={null}>
+            <CloseOnNavigate onNavigate={setMenuOpen} />
+          </Suspense>
           <div className="flex  items-center justify-between gap-4 rounded-full bg-[#FCFAF6] px-4 py-3 md:py-1 text-[#302820] shadow-[0_8px_30px_rgba(0,0,0,0.08)] sm:px-6 xl:px-8">
 
             {/* Logo */}
@@ -119,24 +166,9 @@ export default function Navbar({
 
             {/* Desktop navigation */}
             <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-9">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={isActive(link.href) ? "page" : undefined}
-                  className={`group relative whitespace-nowrap py-2 text-sm md:text-lg font-medium transition-colors hover:text-[#8E6B35] ${
-                    isActive(link.href) ? "text-[#8E6B35]" : "text-[#302820]"
-                  }`}
-                >
-                  {link.name}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute bottom-0 left-0 h-[2px] w-full origin-left bg-[#B89B65] transition-transform duration-300 group-hover:scale-x-100 ${
-                      isActive(link.href) ? "scale-x-100" : "scale-x-0"
-                    }`}
-                  />
-                </Link>
-              ))}
+              <Suspense fallback={renderDesktopLinks(null)}>
+                <WithPathname>{renderDesktopLinks}</WithPathname>
+              </Suspense>
             </nav>
 
             {/* Desktop CTA */}
@@ -170,19 +202,9 @@ export default function Navbar({
             aria-label="Mobile navigation"
             className="absolute inset-x-0 top-full mt-3 rounded-[20px] border border-[#E4DDD3] bg-[#FCFAF6] p-3 text-[#302820] shadow-xl lg:hidden"
           >
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={isActive(link.href) ? "page" : undefined}
-                onClick={() => setMenuOpen(false)}
-                className={`block rounded-xl px-4 py-3 font-medium transition-colors hover:bg-[#EDE5D8] ${
-                  isActive(link.href) ? "bg-[#EDE5D8] text-[#8E6B35]" : "text-[#302820]"
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
+            <Suspense fallback={renderMobileLinks(null)}>
+              <WithPathname>{renderMobileLinks}</WithPathname>
+            </Suspense>
             <Link
               href={quoteHref}
               onClick={() => setMenuOpen(false)}
