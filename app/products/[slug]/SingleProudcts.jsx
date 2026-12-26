@@ -273,6 +273,7 @@ function ProductHero({ product, images, quoteHref, contactHref }) {
             {activeImage ? (
               <div className="gallery-active-image absolute inset-0" key={`${activeIndex}-${activeImage.src}`}>
                 <Image
+                  unoptimized
                   src={activeImage.src}
                   alt={activeImage.alt}
                   fill
@@ -308,6 +309,7 @@ function ProductHero({ product, images, quoteHref, contactHref }) {
                   }`}
                 >
                   <Image
+                    unoptimized
                     src={image.src}
                     alt=""
                     fill
@@ -508,6 +510,7 @@ function ProductEnquiry({ product, images, endpoint, enquiryId }) {
         {images[0] && (
           <div className="relative mt-5 h-[185px] min-w-0 self-end sm:mt-0 sm:h-[235px]">
             <Image
+              unoptimized
               src={images[0].src}
               alt={images[0].alt}
               fill

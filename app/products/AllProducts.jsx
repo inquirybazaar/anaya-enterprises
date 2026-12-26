@@ -174,6 +174,7 @@ function ProductsHero() {
         {/* Combined transparent product image */}
         <div className="hero-product-image relative mx-auto h-[220px] w-full max-w-[740px] sm:h-[280px] lg:h-[330px]">
           <Image
+            unoptimized
             src="/allproducts.webp"
             alt="KRONOS Titanium Dioxide, CALPURE Calcium Carbonate and SILVERSTAR Lithopone"
             fill
@@ -352,6 +353,7 @@ function ProductCard({ product }) {
       {/* Transparent packshot */}
       <div className="relative  h-[235px] w-full sm:h-[250px]">
         <Image
+          unoptimized
           src={product.image}
           alt={product.title}
           fill

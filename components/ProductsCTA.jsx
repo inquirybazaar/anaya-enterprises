@@ -78,6 +78,7 @@ export default function ProductsCTA({
           className="cta-product-image pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[55%] w-full sm:h-[65%]"
         >
           <Image
+            unoptimized
             src={backgroundSrc}
             alt=""
             fill
