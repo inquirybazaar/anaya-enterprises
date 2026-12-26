@@ -150,7 +150,7 @@ function FooterLinks({
 // ==========================================
 
 export default function Footer({
-  // logoSrc = "/Logo.Webp",
+
   copyrightYear = 2025,
   marketplaceHref = "https://inquirybazaar.com",
 }) {
@@ -235,7 +235,7 @@ export default function Footer({
 
           <Image
             unoptimized
-            src={logoSrc}
+            src="/Logo.webp"
             alt=""
             fill
             sizes="(max-width: 639px) 300px, (max-width: 1023px) 480px,  720px"
