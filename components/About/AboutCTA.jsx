@@ -170,6 +170,7 @@ export default function AboutCTA({
           <div className="about-cta-image relative aspect-[1.9] w-full max-w-[600px] overflow-hidden lg:max-w-none">
 
             <Image
+              unoptimized
               src={imageSrc}
               alt="KRONOS titanium dioxide and PANGANG R-298 rutile grade product bags"
               fill

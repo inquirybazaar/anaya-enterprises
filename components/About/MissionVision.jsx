@@ -179,6 +179,7 @@ export default function MissionVision({
 
           <div className="mv-circle relative z-10 mx-auto aspect-square w-[72%] max-w-[380px] overflow-hidden rounded-full border-[3px] border-[#B89B65] bg-[#EDE5D8] lg:w-full">
             <Image
+              unoptimized
               src={missionImage}
               alt="Industrial chemical powder being examined by a gloved technician"
               fill
@@ -222,6 +223,7 @@ export default function MissionVision({
 
           <div className="mv-circle relative z-10 mx-auto aspect-square w-[72%] max-w-[380px] overflow-hidden rounded-full border-[3px] border-[#B89B65] bg-[#EDE5D8] lg:col-start-2 lg:row-start-1 lg:w-full">
             <Image
+              unoptimized
               src={visionImage}
               alt="Organized industrial warehouse with chemical product sacks on pallets"
               fill

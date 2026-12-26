@@ -316,6 +316,7 @@ export default function AnimatedOurStory({
             className="story-main relative z-10 col-span-2 aspect-[4/3] overflow-hidden bg-[#EDE5D8] sm:aspect-[16/9]"
           >
             <Image
+              unoptimized
               src={warehouseImage}
               alt="Industrial chemical materials stored in a warehouse"
               fill
@@ -331,6 +332,7 @@ export default function AnimatedOurStory({
             className="story-side story-left relative aspect-[4/3] overflow-hidden bg-[#EDE5D8]"
           >
             <Image
+              unoptimized
               src={inspectionImage}
               alt="Gloved hand inspecting fine white industrial chemical powder"
               fill
@@ -346,6 +348,7 @@ export default function AnimatedOurStory({
             className="story-side story-right relative aspect-[4/3] overflow-hidden bg-[#EDE5D8]"
           >
             <Image
+              unoptimized
               src={productsImage}
               alt="Selection of industrial chemical products"
               fill
