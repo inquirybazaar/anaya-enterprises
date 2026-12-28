@@ -56,3 +56,8 @@ body {
 h1,h2,h3,h4,h5,h6,p{
   font-family: var(--font-albert-sans), sans-serif;
 }
+
+/* Hide the website menu and footer on admin pages */
+body:has(> [data-admin]:not([style*="none"])) > :is(footer, div:has(header)):not([data-admin]) {
+  display: none;
+}

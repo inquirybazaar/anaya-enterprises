@@ -198,7 +198,7 @@ export default function Testimonials() {
               id="testimonials-heading"
               className="font-serif text-[36px] font-semibold leading-[1.12] tracking-[-0.035em] text-ink sm:text-[46px] lg:text-[48px] xl:text-[60px]"
             >
-              <span className="block overflow-hidden pb-1">
+              <span className="block overflow-hidden ">
                 <span className="testimonial-heading-line block">
                   Trusted by industry
                 </span>

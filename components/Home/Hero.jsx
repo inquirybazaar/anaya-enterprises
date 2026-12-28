@@ -143,9 +143,9 @@ export default function Hero({
     <h1 className="max-w-[780px] text-[clamp(38px,5vw,44px)] font-bold leading-[1.08] tracking-[-0.05em] [text-shadow:0_2px_24px_rgba(0,0,0,0.16)]">
 
       {[
-        "Premium Chemicals.",
-        "Reliable Supply.",
-        "Lasting Partnerships.",
+        "Titanium dioxide and",
+        "industrial chemicals.",
+        "in bulk , across India.",
       ].map((line, index) => (
         <span key={line} className="block overflow-hidden pb-1">
           <span
