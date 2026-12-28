@@ -134,7 +134,7 @@ export default function Hero({
     <div className="hero-eyebrow mb-6 flex items-center gap-3 text-xs font-medium tracking-wide text-white sm:text-sm">
       <span
         aria-hidden="true"
-        className="h-[2px] w-9 bg-primary"
+        className="h-[2px] w-9 bg-gold"
       />
 
       Aanya Enterprises · Industrial Chemical Supplier
@@ -150,7 +150,7 @@ export default function Hero({
         <span key={line} className="block overflow-hidden pb-1">
           <span
             className={`hero-title-line block ${
-              index === 1 ? "text-primary-light" : "text-white"
+              index === 1 ? "text-gold-light" : "text-white"
             }`}
           >
             {line}
@@ -200,7 +200,7 @@ export default function Hero({
             <div className="grid flex-1 grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-4 lg:max-w-[890px] lg:gap-x-8">
               {STATS.map((stat) => (
                 <div key={stat.label} className="hero-stat flex flex-col gap-1 sm:gap-2 lg:flex-row lg:items-center lg:gap-3" aria-label={`${stat.value}+ ${stat.label}`}>
-                  <span aria-hidden="true" className="whitespace-nowrap text-[28px] font-bold leading-none tracking-[-0.04em] text-primary-light tabular-nums sm:text-[34px]">
+                  <span aria-hidden="true" className="whitespace-nowrap text-[28px] font-bold leading-none tracking-[-0.04em] text-gold-light tabular-nums sm:text-[34px]">
                     <span data-counter={stat.value}>{stat.value}</span>+
                   </span>
                   <span className="max-w-[110px] text-xs leading-snug text-white sm:text-sm">{stat.label}</span>

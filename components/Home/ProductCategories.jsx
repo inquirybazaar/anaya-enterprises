@@ -131,11 +131,11 @@ export default function ProductCategories() {
         {/* Section heading */}
         <div className="mx-auto mb-9 max-w-[1300px] text-center lg:mb-12">
           <div className="mb-4 flex items-center justify-center gap-3 sm:gap-5">
-            <span className="pc-line h-[2px] w-8 origin-right bg-primary sm:w-16" />
-            <span className="pc-eyebrow text-sm font-semibold text-primary-dark sm:text-lg">
+            <span className="pc-line h-[2px] w-8 origin-right bg-gold sm:w-16" />
+            <span className="pc-eyebrow text-sm font-semibold text-gold-dark sm:text-lg">
               Our Product Categories
             </span>
-            <span className="pc-line h-[2px] w-8 origin-left bg-primary sm:w-16" />
+            <span className="pc-line h-[2px] w-8 origin-left bg-gold sm:w-16" />
           </div>
           <div className="overflow-hidden pb-2">
             <h2
@@ -143,7 +143,7 @@ export default function ProductCategories() {
               className="pc-heading text-[34px] font-bold leading-[1.12] tracking-[-0.045em] text-ink sm:text-[46px] lg:text-[56px] xl:text-[62px]"
             >
               Wide Range of{" "}
-              <span className="text-primary-dark">Industrial Materials</span>
+              <span className="text-gold">Industrial Materials</span>
             </h2>
           </div>
           <p className="pc-description mx-auto mt-3 max-w-[1000px] text-[15px] leading-relaxed text-muted sm:text-[17px] lg:text-[19px]">
@@ -286,7 +286,7 @@ export default function ProductCategories() {
         }
         .pc-swiper .swiper-pagination-bullet-active {
           width: 28px;
-          background: var(--color-primary);
+          background: var(--color-gold);
         }
         @media (prefers-reduced-motion: reduce) {
           .pc-swiper .swiper-wrapper,

@@ -212,7 +212,7 @@ export default function SingleBlogPage({
               {section.items?.length > 0 && (
 
                 <ul
-                  className={`mt-4 list-disc space-y-3 pl-5 marker:text-[#0096FF] ${paragraphClass}`}
+                  className={`mt-4 list-disc space-y-3 pl-5 marker:text-gold ${paragraphClass}`}
                 >
 
                   {section.items.map((item) => (

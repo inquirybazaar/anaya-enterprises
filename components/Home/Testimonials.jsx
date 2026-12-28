@@ -182,13 +182,13 @@ export default function Testimonials() {
 
             <div className="mb-5 flex items-center gap-3">
 
-              <span className="testimonial-line h-[2px] w-10 origin-right bg-primary sm:w-14" />
+              <span className="testimonial-line h-[2px] w-10 origin-right bg-gold sm:w-14" />
 
-              <span className="testimonial-eyebrow text-sm font-semibold tracking-wide text-primary-dark sm:text-lg">
+              <span className="testimonial-eyebrow text-sm font-semibold tracking-wide text-gold-dark sm:text-lg">
                 Testimonials
               </span>
 
-              <span className="testimonial-line h-[2px] w-10 origin-left bg-primary sm:w-14" />
+              <span className="testimonial-line h-[2px] w-10 origin-left bg-gold sm:w-14" />
 
             </div>
 
@@ -264,7 +264,7 @@ export default function Testimonials() {
                         strokeWidth={1.3}
                         className={`h-[19px] w-[19px] ${
                           index < item.rating
-                            ? "fill-primary text-primary"
+                            ? "fill-gold text-gold"
                             : "fill-transparent text-tint"
                         }`}
                       />

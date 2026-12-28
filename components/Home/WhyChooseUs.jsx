@@ -216,13 +216,13 @@ export default function WhyChooseUs() {
 
           <div className="mb-4 flex items-center justify-center gap-4">
 
-            <span className="why-heading-line h-[2px] w-10 origin-right bg-primary sm:w-14" />
+            <span className="why-heading-line h-[2px] w-10 origin-right bg-gold sm:w-14" />
 
-            <span className="why-eyebrow-text text-[11px] font-semibold uppercase tracking-[0.22em] text-primary-dark sm:text-[13px]">
+            <span className="why-eyebrow-text text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark sm:text-[13px]">
               Our Strengths
             </span>
 
-            <span className="why-heading-line h-[2px] w-10 origin-left bg-primary sm:w-14" />
+            <span className="why-heading-line h-[2px] w-10 origin-left bg-gold sm:w-14" />
 
           </div>
 
@@ -365,7 +365,7 @@ export default function WhyChooseUs() {
 
                       <span
                         aria-hidden="true"
-                        className="relative my-5 h-[2px] w-12 shrink-0 rounded-full bg-primary transition-[width] duration-500 group-hover:w-20"
+                        className="relative my-5 h-[2px] w-12 shrink-0 rounded-full bg-gold transition-[width] duration-500 group-hover:w-20"
                       />
 
                       {/* ==========================================
@@ -488,7 +488,7 @@ export default function WhyChooseUs() {
           height: 8px;
           margin: 0 3px;
           border-radius: 20px;
-          background: var(--color-primary);
+          background: var(--color-gold);
           opacity: 0.4;
           transition:
             width 0.4s ease,
@@ -499,7 +499,7 @@ export default function WhyChooseUs() {
         .why-swiper .swiper-pagination-bullet-active {
           width: 28px;
           opacity: 1;
-          background: var(--color-primary-dark);
+          background: var(--color-gold);
         }
 
         /* Lowered Center Card — Desktop Only */

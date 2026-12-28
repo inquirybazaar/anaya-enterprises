@@ -10,6 +10,13 @@
   --color-primary: #0096ff;
   --color-primary-dark: #0078cc;
   --color-primary-light: #8fd0ff;
+
+  /* Logo gold: accent colour. Use -dark for small text, -light on dark images */
+  --color-gold: #b17f1c;
+  --color-gold-dark: #8a6112;
+  --color-gold-light: #ecc469;
+  --color-gold-soft: #fbf4e4;
+
   --color-ink: #0b2a42;
   --color-muted: #48606f;
   --color-subtle: #64798a;

@@ -165,13 +165,13 @@ export default function OurProcess() {
 
             <div className="mb-3 flex items-center justify-center gap-2.5">
 
-              <span className="h-px w-7 bg-primary" />
+              <span className="h-px w-7 bg-gold" />
 
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary-dark">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">
                 Our Process
               </span>
 
-              <span className="h-px w-7 bg-primary" />
+              <span className="h-px w-7 bg-gold" />
 
             </div>
 
@@ -181,7 +181,7 @@ export default function OurProcess() {
             >
               From Requirement
 
-              <span className="block text-primary">
+              <span className="block text-gold">
                 to Delivery
               </span>
             </h2>

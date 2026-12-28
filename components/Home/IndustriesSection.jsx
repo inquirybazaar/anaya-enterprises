@@ -570,7 +570,7 @@ export default function IndustriesSection() {
         }
 
         .industries-swiper .swiper-scrollbar-drag {
-          background: var(--color-primary-dark);
+          background: var(--color-gold);
           border-radius: 30px;
           cursor: grab;
         }

@@ -90,7 +90,7 @@ function FeaturedBlog({ post }) {
     <div className="blog-feature-content mb-4 flex items-center gap-3">
       <span
         aria-hidden="true"
-        className="h-[3px] w-8 bg-[#0096FF]"
+        className="h-[3px] w-8 bg-gold"
       />
 
       <p className="text-xs font-bold uppercase tracking-[0.15em] text-white">

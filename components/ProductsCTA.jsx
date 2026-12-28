@@ -103,7 +103,7 @@ export default function ProductsCTA({
           <span className="block overflow-hidden pb-[0.08em]">
             <span className="cta-line block">
               Let’s find the{" "}
-              <span className="text-primary">right material</span>
+              <span className="text-gold">right material</span>
             </span>
           </span>
           <span className="block overflow-hidden pb-[0.08em]">

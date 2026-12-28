@@ -106,14 +106,14 @@ export default function Navbar({
         key={link.href}
         href={link.href}
         aria-current={isActive(pathname, link.href) ? "page" : undefined}
-        className={`group relative whitespace-nowrap py-2 text-sm md:text-lg font-medium transition-colors hover:text-primary-dark ${
-          isActive(pathname, link.href) ? "text-primary-dark" : "text-ink"
+        className={`group relative whitespace-nowrap py-2 text-sm md:text-lg font-medium transition-colors hover:text-gold-dark ${
+          isActive(pathname, link.href) ? "text-gold-dark" : "text-ink"
         }`}
       >
         {link.name}
         <span
           aria-hidden="true"
-          className={`absolute bottom-0 left-0 h-[2px] w-full origin-left bg-primary transition-transform duration-300 group-hover:scale-x-100 ${
+          className={`absolute bottom-0 left-0 h-[2px] w-full origin-left bg-gold transition-transform duration-300 group-hover:scale-x-100 ${
             isActive(pathname, link.href) ? "scale-x-100" : "scale-x-0"
           }`}
         />
@@ -128,7 +128,7 @@ export default function Navbar({
         aria-current={isActive(pathname, link.href) ? "page" : undefined}
         onClick={() => setMenuOpen(false)}
         className={`block rounded-xl px-4 py-3 font-medium transition-colors hover:bg-soft ${
-          isActive(pathname, link.href) ? "bg-soft text-primary-dark" : "text-ink"
+          isActive(pathname, link.href) ? "bg-gold-soft text-gold-dark" : "text-ink"
         }`}
       >
         {link.name}

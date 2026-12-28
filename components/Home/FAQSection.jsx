@@ -135,8 +135,8 @@ export default function FAQSection({
         <div className="mb-8 grid items-end gap-4 lg:mb-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
           <div>
             <div className="mb-3 flex items-center gap-3">
-              <span aria-hidden="true" className="faq-eyebrow-line h-[3px] w-9 origin-left rounded-full bg-primary sm:w-14" />
-              <span className="faq-eyebrow-text text-[13px] font-semibold text-primary-dark sm:text-[16px]">
+              <span aria-hidden="true" className="faq-eyebrow-line h-[3px] w-9 origin-left rounded-full bg-gold sm:w-14" />
+              <span className="faq-eyebrow-text text-[13px] font-semibold text-gold-dark sm:text-[16px]">
                 Frequently Asked Questions
               </span>
             </div>

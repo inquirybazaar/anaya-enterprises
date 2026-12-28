@@ -327,7 +327,7 @@ export default function CompanyStats() {
 
                 {/* Gold Icon */}
 
-                <div className="stats-icon mb-4 text-primary sm:mb-5">
+                <div className="stats-icon mb-4 text-gold sm:mb-5">
 
                   <Icon
                     aria-hidden="true"
