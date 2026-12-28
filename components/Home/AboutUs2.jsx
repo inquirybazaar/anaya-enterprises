@@ -672,7 +672,7 @@ export default function AboutUs2() {
 
               <Link
                 href="/about"
-                className="group relative inline-flex items-center justify-center gap-4 overflow-hidden rounded-[13px] bg-primary px-6 py-3.5 text-[15px] font-bold text-white transition-all duration-500 hover:-translate-y-1 hover:bg-primary-dark hover:text-white hover:shadow-[0_12px_30px_rgba(11,42,66,0.18)] sm:px-7 sm:py-4 xl:text-[18px]"
+                className="group relative inline-flex items-center justify-center gap-4 overflow-hidden rounded-[13px] bg-gold px-6 py-3.5 text-[15px] font-bold text-white transition-all duration-500 hover:-translate-y-1 hover:bg-primary-dark hover:text-white hover:shadow-[0_12px_30px_rgba(11,42,66,0.18)] sm:px-7 sm:py-4 xl:text-[18px]"
               >
                 {/* Animated Shine */}
 

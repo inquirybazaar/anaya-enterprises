@@ -92,11 +92,11 @@ export default function AboutCTA({
       aria-labelledby={headingId}
       className="bg-white px-4 py-10 sm:px-8 sm:py-14"
     >
-      <div className="relative isolate mx-auto grid max-w-[1440px] items-stretch overflow-hidden rounded-[20px] bg-primary text-white lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)]">
+      <div className="relative isolate mx-auto grid max-w-[1440px] items-stretch overflow-hidden rounded-[20px] bg-[#102f49] text-white lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)]">
 
         {/* ================= BACKGROUND GRID ================= */}
 
-        <div
+        {/* <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 opacity-80"
           style={{
@@ -114,7 +114,7 @@ export default function AboutCTA({
             `,
             backgroundSize: "76px 76px",
           }}
-        />
+        /> */}
 
         {/* ================= LEFT CONTENT ================= */}
 
@@ -150,7 +150,7 @@ export default function AboutCTA({
 
           <Link
             href={href}
-            className="about-cta-button group mt-7 inline-flex items-center justify-center gap-4 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-primary-dark transition-colors duration-300 hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-8 sm:py-4 sm:text-[15px]"
+            className="about-cta-button group mt-7 inline-flex items-center justify-center gap-4 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-black transition-colors duration-300 hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-8 sm:py-4 sm:text-[15px]"
           >
             {buttonText}
 

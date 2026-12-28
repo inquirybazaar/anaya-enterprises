@@ -339,7 +339,7 @@ export default function WhyChooseUs() {
                           MAIN FOREGROUND ICON
                       ========================================== */}
 
-                      <div className="relative mb-6 flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full bg-primary text-white transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:scale-105 group-hover:bg-primary-dark group-hover:text-white lg:h-[76px] lg:w-[76px]">
+                      <div className="relative mb-6 flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full bg-gold text-white transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:scale-105 group-hover:bg-primary-dark group-hover:text-white lg:h-[76px] lg:w-[76px]">
 
                         <Icon
                           aria-hidden="true"

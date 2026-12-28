@@ -174,7 +174,7 @@ export default function Navbar({
             {/* Desktop CTA */}
             <Link
               href={quoteHref}
-              className="group hidden shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm md:text-base font-bold text-white transition-colors hover:bg-primary-dark lg:flex"
+              className="group hidden shrink-0 items-center gap-2 rounded-full bg-gold px-5 py-3 text-sm md:text-base font-bold text-white transition-colors hover:bg-primary-dark lg:flex"
             >
               Get a Quote
               <ArrowUpRight size={16} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

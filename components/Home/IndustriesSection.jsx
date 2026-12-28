@@ -244,7 +244,7 @@ export default function IndustriesSection() {
 
           <div className="max-w-[390px]">
 
-            <div className="industry-intro-icon mb-5 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-primary text-white sm:h-[56px] sm:w-[56px]">
+            <div className="industry-intro-icon mb-5 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-gold text-white sm:h-[56px] sm:w-[56px]">
 
               <Factory
                 size={26}

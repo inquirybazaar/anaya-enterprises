@@ -167,7 +167,7 @@ export default function FAQSection({
                   key={faq.question}
                   className={`faq-item overflow-hidden rounded-[15px] transition-colors duration-300 sm:rounded-[18px] ${
                     isOpen
-                      ? "bg-primary text-white"
+                      ? "bg-gold/80 text-white"
                       : "bg-surface text-ink hover:bg-white"
                   }`}
                 >
@@ -231,13 +231,13 @@ export default function FAQSection({
                 className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transition-none"
               />
             </div>
-            <div className="faq-contact flex flex-wrap items-center justify-between gap-4 bg-primary px-4 py-4 sm:px-6 sm:py-5">
+            <div className="faq-contact flex flex-wrap items-center justify-between gap-4 bg-gold px-4 py-4 sm:px-6 sm:py-5">
               <p className="text-[17px] font-semibold leading-tight text-white sm:text-[20px]">
                 Need more information?
               </p>
               <Link
                 href={contactHref}
-                className="group inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-4 py-3 text-sm font-bold text-primary-dark transition-colors hover:bg-primary-dark sm:px-5 sm:text-[15px]"
+                className="group inline-flex shrink-0 items-center gap-2 rounded-lg bg-gold px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-dark sm:px-5 sm:text-[15px]"
               >
                 Contact Us
                 <ArrowUpRight aria-hidden="true" size={17} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

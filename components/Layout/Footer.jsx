@@ -217,14 +217,14 @@ export default function Footer({
           <h2 className="max-w-[580px] text-[clamp(23px,2.7vw,36px)] font-semibold leading-[1.18] tracking-[-0.035em]">
             Need the right materials
 
-            <span className="block text-[#B8E3FF]">
+            <span className="block text-primary">
               for your business?
             </span>
           </h2>
 
           <Link
             href={quoteHref}
-            className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#0096FF] px-6 py-3 text-sm font-semibold text-[#fff] transition-colors duration-300 hover:bg-[#B8E3FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-[#fff] transition-colors duration-300 hover:bg-[#B8E3FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             Get a Quote
 
