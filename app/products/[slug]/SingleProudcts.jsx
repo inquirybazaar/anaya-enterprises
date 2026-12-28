@@ -249,14 +249,14 @@ function ProductHero({ product, images, quoteHref, contactHref }) {
           <div className="product-hero-buttons mt-7 flex flex-wrap items-center gap-3">
             <Link
               href={quoteHref}
-              className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary-dark"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-gold px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary-dark"
             >
               Get a Quote
               <ArrowRight size={18} aria-hidden="true" className="transition-transform motion-safe:group-hover:translate-x-1" />
             </Link>
             <Link
               href={contactHref}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-primary px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary-dark"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-gold px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-gold hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary-dark"
             >
               Contact Us
             </Link>
