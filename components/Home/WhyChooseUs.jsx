@@ -159,6 +159,18 @@ export default function WhyChooseUs() {
             },
             "-=0.5"
           );
+
+        // Decorative Line Drawing
+        gsap.from(".why-decoration-path", {
+          strokeDashoffset: 1800,
+          duration: 2.5,
+          ease: "power2.inOut",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 85%",
+            once: true,
+          },
+        });
       },
       sectionRef
     );
@@ -202,8 +214,33 @@ export default function WhyChooseUs() {
     <section
       ref={sectionRef}
       aria-labelledby="why-choose-heading"
-      className="relative overflow-hidden bg-white py-6 sm:py-12"
+      className="relative isolate overflow-hidden bg-white py-6 sm:py-12"
     >
+      {/* ==========================================
+          DECORATIVE BACKGROUND LINE
+      ========================================== */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-12 -top-12 -z-10 hidden h-[440px] w-[550px] overflow-hidden lg:block"
+      >
+        <svg
+          viewBox="0 0 550 440"
+          fill="none"
+          className="h-full w-full"
+        >
+          <path
+            className="why-decoration-path"
+            d="M30 -30C230 75 470 320 430 480C390 610 130 150 210 160C310 135 530 340 570 450"
+            stroke="var(--color-primary)"
+            strokeWidth="1.6"
+            strokeDasharray="1800"
+            strokeDashoffset="0"
+            opacity="0.45"
+          />
+        </svg>
+      </div>
+
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
 
         {/* ==========================================
