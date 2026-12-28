@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 // Use the transparent PNG/WebP product cutouts already in your website.
 const PRODUCTS = [
     { id: "wax", name: "Wax", image: "/categories/wax.png", href: "/products/wax" },
-    { id: "titanium-dioxide", name: "Titanium Dioxide", image: "/categories/titanium.png", href: "/products/titanium-dioxide", featured: true },
+    { id: "titanium-dioxide", name: "Titanium Dioxide", image: "/categories/titanium.png", href: "/products/titanium-dioxide", },
     { id: "lithopone", name: "Lithopone", image: "/categories/lithopone.png", href: "/products/lithopone" },
     { id: "optical-brightener", name: "Optical Brightener", image: "/categories/ob.png", href: "/products/optical-brightener" },
     { id: "calcium-carbonate", name: "Calcium Carbonate", image: "/categories/calcium.png", href: "/products/calcium-carbonate" },
@@ -34,7 +34,7 @@ function ProductCard({ product, index, total }) {
         <article data-product-card data-row={Math.floor(index / 3)} className={`relative min-w-0 snap-start lg:col-span-2 ${placement}`}>
             <Link
                 href={product.href}
-                className={`group relative isolate flex h-full flex-col overflow-hidden rounded-[22px] border p-5 sm:p-6  transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#006EBB] ${product.featured ? "border-[#A7D9FA] bg-[#D9EFFF] hover:bg-[#C9E8FF]" : "border-transparent bg-[#F1F8FC] hover:border-[#B9DFF8] hover:bg-[#EAF6FF]"}`}
+                className={`group relative isolate flex h-[500px] flex-col overflow-hidden rounded-[22px] border p-5 sm:p-6  transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#006EBB] ${product.featured ? "border-[#A7D9FA] bg-[#D9EFFF] hover:bg-[#C9E8FF]" : "border-transparent bg-[#F1F8FC] hover:border-[#B9DFF8] hover:bg-[#EAF6FF]"}`}
             >
                 {/* Curved blue background belongs to the card, not the image. */}
                 <div aria-hidden="true" className={`pointer-events-none absolute -bottom-[40%] -left-[40%] -z-10 h-[74%] w-[190%] -rotate-12 rounded-[50%] ${product.featured ? "bg-[#BDE4FF]" : "bg-[#D2EBFC]"}`} />
@@ -144,7 +144,7 @@ export default function CenterOutProducts({ products = PRODUCTS, limit }) {
                         const tl = card && animationsRef.current.get(Number(card.dataset.row));
                         if (tl && tl.progress() < 1) tl.progress(1);
                     }}
-                    className="relative grid auto-cols-[minmax(168px,70%)] grid-flow-col gap-4 overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory pb-4 [scrollbar-width:thin] sm:auto-cols-[44%] lg:auto-cols-auto lg:grid-flow-row lg:grid-cols-6 lg:gap-5 lg:overflow-visible lg:pb-0 lg:snap-none"
+                    className="relative grid auto-cols-[minmax(168px,50%)] grid-flow-col gap-4 overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory pb-4 [scrollbar-width:thin] sm:auto-cols-[44%] lg:auto-cols-auto lg:grid-flow-row lg:grid-cols-6 lg:gap-5 lg:overflow-visible lg:pb-0 lg:snap-none"
                 >
                     {visibleProducts.map((product, index) => (
                         <ProductCard key={product.id} product={product} index={index} total={visibleProducts.length} />
