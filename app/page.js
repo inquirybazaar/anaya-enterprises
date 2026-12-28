@@ -7,6 +7,7 @@ import IndustriesSection from '@/components/Home/IndustriesSection'
 import OurProcess from '@/components/Home/OurProcess'
 import ProductCategories from '@/components/Home/ProductCategories'
 import Testimonials from '@/components/Home/Testimonials'
+import TitaniumComparisonWithImages from '@/components/Home/TitaniumComparisonWithImages'
 import WhyChooseUs from '@/components/Home/WhyChooseUs'
 import React from 'react'
 
@@ -19,6 +20,7 @@ export default function page() {
     <CompanyStats/>
     <AboutUs2/>
     <WhyChooseUs/>
+    <TitaniumComparisonWithImages/>
     <IndustriesSection/>
     <OurProcess/>
      <AboutCTA/>
