@@ -232,7 +232,7 @@ export default function CurvedProcess({ quoteHref = "/contact" }) {
     >
       <div className="mx-auto max-w-full rounded-2xl bg-white  py-14 shadow-[0_20px_60px_-30px_rgba(11,42,66,0.25)]  sm:py-12">
         <div ref={headerRef} className="mx-auto max-w-[720px] text-center">
-          <p className="process-fade inline-flex rounded-full border-[1.5px] border-primary px-4 py-1.5 text-[13px] font-medium text-primary-dark">
+          <p className="process-fade inline-flex rounded-full border-[1.5px] border-gold px-4 py-1.5 text-[13px] font-medium text-gold-dark">
             Our process
           </p>
 

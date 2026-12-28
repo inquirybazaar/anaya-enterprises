@@ -99,7 +99,7 @@ export default function AboutStory({
         {/* INTRODUCTION */}
         <div className="about-intro grid items-center gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-12">
           <div className="min-w-0">
-            <p className="about-intro-label mb-4 text-xs font-bold uppercase tracking-[0.21em] text-primary-dark sm:text-sm">
+            <p className="about-intro-label mb-4 text-xs font-bold uppercase tracking-[0.21em] text-gold-dark sm:text-sm">
               Aanya Enterprises
             </p>
 
@@ -114,7 +114,7 @@ export default function AboutStory({
               </span>
 
               <span className="block overflow-hidden pb-1">
-                <span className="about-intro-line block text-primary">
+                <span className="about-intro-line block text-gold">
                   with the right materials.
                 </span>
               </span>

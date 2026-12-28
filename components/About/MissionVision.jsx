@@ -171,13 +171,13 @@ export default function MissionVision({
 
             <div
               aria-hidden="true"
-              className="mv-gold-line mt-5 h-[4px] w-24 bg-primary sm:mt-7 sm:w-32"
+              className="mv-gold-line mt-5 h-[4px] w-24 bg-gold sm:mt-7 sm:w-32"
             />
           </div>
 
           {/* Mission circular image */}
 
-          <div className="mv-circle relative z-10 mx-auto aspect-square w-[72%] max-w-[380px] overflow-hidden rounded-full border-[3px] border-primary bg-soft lg:w-full">
+          <div className="mv-circle relative z-10 mx-auto aspect-square w-[72%] max-w-[380px] overflow-hidden rounded-full border-[3px] border-gold bg-soft lg:w-full">
             <Image
               unoptimized
               src={missionImage}
@@ -221,7 +221,7 @@ export default function MissionVision({
 
           {/* Vision circular image */}
 
-          <div className="mv-circle relative z-10 mx-auto aspect-square w-[72%] max-w-[380px] overflow-hidden rounded-full border-[3px] border-primary bg-soft lg:col-start-2 lg:row-start-1 lg:w-full">
+          <div className="mv-circle relative z-10 mx-auto aspect-square w-[72%] max-w-[380px] overflow-hidden rounded-full border-[3px] border-gold bg-soft lg:col-start-2 lg:row-start-1 lg:w-full">
             <Image
               unoptimized
               src={visionImage}

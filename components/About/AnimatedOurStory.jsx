@@ -289,7 +289,7 @@ export default function AnimatedOurStory({
           ref={headingRef}
           className="story-heading relative mx-auto max-w-[1100px] px-5 pb-6 pt-8 text-center sm:px-8 sm:pt-10"
         >
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary-dark">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">
             Aanya Enterprises
           </p>
 
@@ -299,7 +299,7 @@ export default function AnimatedOurStory({
           >
             Connecting industries
 
-            <span className="mt-1 block text-primary">
+            <span className="mt-1 block text-gold">
               with the right materials.
             </span>
           </h2>
@@ -369,10 +369,10 @@ export default function AnimatedOurStory({
         <div className="mb-6 flex items-center gap-4">
           <span
             aria-hidden="true"
-            className="h-[2px] w-12 bg-primary"
+            className="h-[2px] w-12 bg-gold"
           />
 
-          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-dark">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">
             Our Story
           </h3>
         </div>

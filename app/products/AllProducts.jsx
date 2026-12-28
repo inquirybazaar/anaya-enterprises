@@ -152,7 +152,7 @@ function ProductsHero() {
               Home
             </Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page" className="text-primary-dark">
+            <span aria-current="page" className="text-gold-dark">
               Products
             </span>
           </nav>

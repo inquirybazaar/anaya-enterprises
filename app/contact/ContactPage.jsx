@@ -72,7 +72,7 @@ function SectionHeading({ children, id }) {
     >
       <span
         aria-hidden="true"
-        className="h-7 w-[5px] shrink-0 rounded-sm bg-primary"
+        className="h-7 w-[5px] shrink-0 rounded-sm bg-gold"
       />
       {children}
     </h2>
@@ -114,7 +114,7 @@ function ContactHero() {
             Home
           </Link>
           <span aria-hidden="true">/</span>
-          <span aria-current="page" className="text-primary-dark">Contact</span>
+          <span aria-current="page" className="text-gold-dark">Contact</span>
         </nav>
 
         <div className="mt-5 overflow-hidden pb-2">
@@ -126,7 +126,7 @@ function ContactHero() {
           </h1>
         </div>
 
-        <div aria-hidden="true" className="contact-hero-line mx-auto mt-3 h-[4px] w-14 rounded-full bg-primary" />
+        <div aria-hidden="true" className="contact-hero-line mx-auto mt-3 h-[4px] w-14 rounded-full bg-gold" />
 
         <p className="contact-hero-copy mx-auto mt-5 max-w-[670px] text-[15px] leading-[1.7] text-muted sm:text-[18px]">
           Get in touch with us for product enquiries and supply requirements.

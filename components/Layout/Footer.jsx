@@ -231,7 +231,7 @@ export default function Footer({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 flex select-none items-center justify-center overflow-hidden"
       >
-        <div className="relative h-[300px] w-[300px] shrink-0 opacity-[0.17] sm:h-[480px] sm:w-[480px] lg:h-[620px] lg:w-[620px] lg:opacity-[0.22] ">
+        <div className="relative h-[300px] w-[300px] shrink-0 opacity-[0.17] sm:h-[480px] sm:w-[480px] lg:h-[620px] lg:w-[620px] lg:opacity-[0.52] ">
 
           <Image
             unoptimized

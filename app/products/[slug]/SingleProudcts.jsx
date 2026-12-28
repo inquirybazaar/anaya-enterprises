@@ -123,7 +123,7 @@ function SectionHeading({ children, id, light = false }) {
       >
         {children}
       </h2>
-      <div aria-hidden="true" className={`mt-3 h-[3px] w-12 rounded-full ${light ? "bg-white" : "bg-primary"}`} />
+      <div aria-hidden="true" className={`mt-3 h-[3px] w-12 rounded-full ${light ? "bg-white" : "bg-gold"}`} />
     </div>
   );
 }
@@ -219,7 +219,7 @@ function ProductHero({ product, images, quoteHref, contactHref }) {
         <span aria-hidden="true">/</span>
         <Link href="/products" className="hover:text-ink">Products</Link>
         <span aria-hidden="true">/</span>
-        <span aria-current="page" className="font-semibold text-primary-dark">
+        <span aria-current="page" className="font-semibold text-gold-dark">
           {product.title}
         </span>
       </nav>
@@ -238,7 +238,7 @@ function ProductHero({ product, images, quoteHref, contactHref }) {
               {product.title}
             </h1>
           </div>
-          <div aria-hidden="true" className="mt-4 h-[3px] w-12 rounded-full bg-primary" />
+          <div aria-hidden="true" className="mt-4 h-[3px] w-12 rounded-full bg-gold" />
 
           {product.description && (
             <p className="product-hero-description mt-5 text-[15px] leading-[1.8] text-muted lg:text-[15px] xl:text-base">

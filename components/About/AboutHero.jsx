@@ -128,7 +128,7 @@ export default function AboutHero({
 
             <div
               aria-hidden="true"
-              className="about-hero-line mt-0 h-1 w-20 bg-primary sm:w-28"
+              className="about-hero-line mt-0 h-1 w-20 bg-gold sm:w-28"
             />
 
           </div>

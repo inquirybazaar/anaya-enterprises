@@ -442,7 +442,7 @@ export default function AboutUs2() {
 
           <div className="absolute bottom-10 right-40 flex w-[590px] flex-col items-end text-right">
 
-  <span className=" lora text-[90px] font-bold leading-[0.85] tracking-[-0.07em] text-primary">
+  <span className=" lora text-[90px] font-bold leading-[0.85] tracking-[-0.07em] text-gold">
     No.1
   </span>
 
@@ -450,7 +450,7 @@ export default function AboutUs2() {
     Supplier
   </span>
 
-  <span className="my-3 text-[13px] font-semibold uppercase tracking-[0.3em] text-primary-dark">
+  <span className="my-3 text-[13px] font-semibold uppercase tracking-[0.3em] text-gold-dark">
     Of Industrial Chemicals
   </span>
 
@@ -511,9 +511,9 @@ export default function AboutUs2() {
         >
           <div className="mb-4 flex items-center gap-4">
 
-            <span className="about-intro-line h-[4px] w-10 shrink-0 rounded-full bg-primary sm:w-[58px]" />
+            <span className="about-intro-line h-[4px] w-10 shrink-0 rounded-full bg-gold sm:w-[58px]" />
 
-            <span className="about-intro-label text-[12px] font-bold uppercase tracking-[0.24em] text-primary-dark sm:text-[15px]">
+            <span className="about-intro-label text-[12px] font-bold uppercase tracking-[0.24em] text-gold-dark sm:text-[15px]">
               Aanya Enterprises
             </span>
 
