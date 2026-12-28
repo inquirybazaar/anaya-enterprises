@@ -197,6 +197,7 @@ function GradePanel({
           <Image
             src={image}
             alt={imageAlt}
+            unoptimized
             fill
             sizes="(max-width: 639px) 96px, (max-width: 1023px) 195px, 190px"
             className="object-cover drop-shadow-[0_10px_10px_rgba(0,0,0,0.17)]"

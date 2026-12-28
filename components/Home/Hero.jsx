@@ -140,7 +140,7 @@ export default function Hero({
       Aanya Enterprises · Industrial Chemical Supplier
     </div>
 
-    <h1 className="max-w-[780px] text-[clamp(38px,5vw,44px)] font-bold leading-[1.08] tracking-[-0.05em] [text-shadow:0_2px_24px_rgba(0,0,0,0.16)]">
+    <h1 className="max-w-[780px] text-[clamp(38px,5vw,54px)] font-bold leading-[1.08] tracking-[-0.05em] [text-shadow:0_2px_24px_rgba(0,0,0,0.16)]">
 
       {[
         "Titanium dioxide and",

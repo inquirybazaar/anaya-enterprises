@@ -132,6 +132,7 @@ function FeaturedBlog({ post }) {
         src="/blogs.webp"
         alt="Industrial chemical bags stacked on a wooden pallet"
         fill
+        unoptimized
         priority
         sizes="(max-width: 1023px) 1500vw, 45vw"
         className="blog-feature-image object-contain object-bottom"

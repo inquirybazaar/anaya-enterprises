@@ -97,41 +97,77 @@ function ContactHero() {
   return (
     <section
       aria-labelledby="contact-page-heading"
-      className="relative isolate overflow-hidden bg-white px-5 py-14 text-center sm:px-8 sm:pt-30"
-    >
-      {/* Subtle line decoration, no background assets needed */}
-      <div aria-hidden="true" className="pointer-events-none absolute -left-[220px] -top-[265px] -z-10 hidden h-[440px] w-[440px] rounded-full border border-primary/35 sm:block" />
-      <div aria-hidden="true" className="pointer-events-none absolute -left-[194px] -top-[275px] -z-10 hidden h-[440px] w-[440px] rounded-full border border-primary/25 sm:block" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-[310px] -right-[210px] -z-10 hidden h-[440px] w-[440px] rounded-full border border-primary/35 sm:block" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-[295px] -right-[240px] -z-10 hidden h-[440px] w-[440px] rounded-full border border-primary/25 sm:block" />
+      className="
+        relative isolate flex min-h-[280px]
+        flex-col items-center justify-center
+        overflow-hidden bg-[#F5FAFF]
+        px-5 py-14 text-center
 
-      <div className="mx-auto max-w-[1000px]">
+        sm:px-8 sm:py-16
+
+        lg:min-h-[400px]
+        lg:bg-[url('/contact.webp')]
+        lg:bg-cover
+        lg:bg-center
+        lg:bg-no-repeat
+      "
+    >
+
+      {/* ================= HERO CONTENT ================= */}
+
+      <div className="relative z-10 mx-auto w-full max-w-[670px] pt-20 lg:max-w-[40%]">
+
+        {/* ================= BREADCRUMB ================= */}
+
         <nav
           aria-label="Breadcrumb"
           className="contact-hero-breadcrumb flex items-center justify-center gap-2 text-sm font-medium text-muted"
         >
-          <Link href="/" className="transition-colors hover:text-ink">
+          <Link
+            href="/"
+            className="transition-colors duration-300 hover:text-primary"
+          >
             Home
           </Link>
+
           <span aria-hidden="true">/</span>
-          <span aria-current="page" className="text-gold-dark">Contact</span>
+
+          <span
+            aria-current="page"
+            className="font-semibold text-primary"
+          >
+            Contact
+          </span>
         </nav>
 
+        {/* ================= MAIN HEADING ================= */}
+
         <div className="mt-5 overflow-hidden pb-2">
+
           <h1
             id="contact-page-heading"
-            className="contact-hero-title text-[clamp(46px,6vw,76px)] font-bold leading-[1.06] tracking-[-0.055em] text-ink"
+            className="contact-hero-title text-[clamp(42px,5.2vw,76px)] font-bold leading-[1.06] tracking-[-0.055em] text-ink"
           >
             Contact Us
           </h1>
+
         </div>
 
-        <div aria-hidden="true" className="contact-hero-line mx-auto mt-3 h-[4px] w-14 rounded-full bg-gold" />
+        {/* ================= BLUE LINE ================= */}
 
-        <p className="contact-hero-copy mx-auto mt-5 max-w-[670px] text-[15px] leading-[1.7] text-muted sm:text-[18px]">
+        <div
+          aria-hidden="true"
+          className="contact-hero-line mx-auto mt-3 h-[4px] w-14 rounded-full bg-primary"
+        />
+
+        {/* ================= DESCRIPTION ================= */}
+
+        <p className="contact-hero-copy mx-auto mt-5 max-w-[520px] text-[15px] leading-[1.7] text-muted sm:text-[17px]">
           Get in touch with us for product enquiries and supply requirements.
         </p>
+
       </div>
+
     </section>
   );
 }
