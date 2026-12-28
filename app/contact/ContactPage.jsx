@@ -331,7 +331,7 @@ function EnquiryForm({ endpoint }) {
 
 function EnquiryCard() {
   return (
-    <aside className="contact-enquiry-card flex min-w-0 flex-col justify-center rounded-[22px] bg-primary p-7 text-white sm:p-9">
+    <aside className="contact-enquiry-card flex min-w-0 flex-col justify-center rounded-[22px] bg-[#b17f1c] p-7 text-white sm:p-9">
       <Headset
         size={56}
         strokeWidth={1.45}
@@ -349,7 +349,7 @@ function EnquiryCard() {
 
       <a
         href={CONTACT.phones[0].href}
-        className="group mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3.5 text-base font-bold text-primary-dark transition-colors hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        className="group mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3.5 text-base font-bold text-black transition-colors hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
       >
         <Phone size={19} aria-hidden="true" className="transition-transform motion-safe:group-hover:-rotate-12" />
         Call Us

@@ -243,7 +243,7 @@ export default function CompanyStats() {
 
         <div
           ref={bannerRef}
-          className="relative isolate overflow-hidden rounded-[24px] bg-primary px-5 pb-[110px] pt-10 text-center sm:rounded-[30px] sm:px-8 sm:pb-[125px] sm:pt-12 lg:rounded-[36px] lg:pb-[130px] lg:pt-12"
+          className="relative isolate overflow-hidden rounded-[24px] bg-[#b17f1c] px-5 pb-[110px] pt-10 text-center sm:rounded-[30px] sm:px-8 sm:pb-[125px] sm:pt-12 lg:rounded-[36px] lg:pb-[130px] lg:pt-12"
         >
 
           {/* Industrial Factory Background */}
@@ -263,9 +263,9 @@ export default function CompanyStats() {
 
             {/* Blend Image With Espresso Background */}
 
-            <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#b17f1c] via-[#b17f1c]/40 to-transparent" />
 
-            <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-primary/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#b17f1c] via-transparent to-primary/10" />
           </div>
 
           {/* =====================================
@@ -327,7 +327,7 @@ export default function CompanyStats() {
 
                 {/* Gold Icon */}
 
-                <div className="stats-icon mb-4 text-gold sm:mb-5">
+                <div className="stats-icon mb-4 text-primary sm:mb-5">
 
                   <Icon
                     aria-hidden="true"

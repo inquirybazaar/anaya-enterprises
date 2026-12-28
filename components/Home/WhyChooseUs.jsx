@@ -320,7 +320,7 @@ export default function WhyChooseUs() {
                       >
                         <Icon
                           strokeWidth={0.8}
-                          className="h-[240px] w-[240px] shrink-0 text-primary/15 transition-transform duration-1000 ease-out group-hover:rotate-6 group-hover:scale-110 sm:h-[270px] sm:w-[270px] xl:h-[300px] xl:w-[300px]"
+                          className="h-[240px] w-[240px] shrink-0 text-[#b17f1c]/15 transition-transform duration-1000 ease-out group-hover:rotate-6 group-hover:scale-110 sm:h-[270px] sm:w-[270px] xl:h-[300px] xl:w-[300px]"
                         />
                       </div>
 

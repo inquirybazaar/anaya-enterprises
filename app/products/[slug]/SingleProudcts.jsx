@@ -355,7 +355,7 @@ function ProductInformation({ product }) {
         <section
           aria-labelledby="why-choose-heading"
           data-reveal
-          className="flex min-w-0 flex-col rounded-[22px] bg-primary p-6 text-white sm:p-8"
+          className="flex min-w-0 flex-col rounded-[22px] bg-[#b17f1c] p-6 text-white sm:p-8"
         >
           <SectionHeading id="why-choose-heading" light>
             Why Choose Aanya Enterprises?
@@ -366,7 +366,7 @@ function ProductInformation({ product }) {
               const Icon = ICONS[item.icon] || Check;
               return (
                 <li key={`${item.title}-${index}`} className="flex flex-1 items-center gap-4 py-5">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white text-primary-dark sm:h-14 sm:w-14">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white text-black sm:h-14 sm:w-14">
                     <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -478,7 +478,7 @@ function ProductEnquiry({ product, images, endpoint, enquiryId }) {
       className="mt-7 grid scroll-mt-28 items-stretch gap-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]"
     >
       {/* Contact information + product image */}
-      <aside data-reveal className="relative isolate grid min-w-0 grid-cols-1 items-start overflow-hidden rounded-[22px] bg-primary p-6 text-white sm:grid-cols-[minmax(0,1fr)_minmax(0,0.65fr)] sm:gap-3 sm:p-8">
+      <aside data-reveal className="relative isolate grid min-w-0 grid-cols-1 items-start overflow-hidden rounded-[22px] bg-[#b17f1c] p-6 text-white sm:grid-cols-[minmax(0,1fr)_minmax(0,0.65fr)] sm:gap-3 sm:p-8">
         <div className="min-w-0">
           <SectionHeading light>Need the right grade?</SectionHeading>
           <p className="mt-4 text-[15px] leading-[1.75] text-white">
@@ -490,7 +490,7 @@ function ProductEnquiry({ product, images, endpoint, enquiryId }) {
               href={`mailto:${CONTACT.email}`}
               className="flex min-w-0 items-center gap-3 text-white underline-offset-4 hover:underline"
             >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white text-primary-dark">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white text-black">
                 <Mail size={17} aria-hidden="true" />
               </span>
               <span className="[overflow-wrap:anywhere]">{CONTACT.email}</span>
@@ -499,7 +499,7 @@ function ProductEnquiry({ product, images, endpoint, enquiryId }) {
               href={CONTACT.phoneHref}
               className="flex min-w-0 items-center gap-3 text-white underline-offset-4 hover:underline"
             >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white text-primary-dark">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white text-black">
                 <Phone size={17} aria-hidden="true" />
               </span>
               {CONTACT.phone}

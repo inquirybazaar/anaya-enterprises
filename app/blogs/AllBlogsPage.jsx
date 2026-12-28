@@ -109,7 +109,7 @@ function FeaturedBlog({ post }) {
     <Link
       href={getPostHref(post)}
       aria-label={`Read article: ${post.title}`}
-      className="blog-feature-content group mt-6 inline-flex w-fit items-center gap-3 rounded-lg bg-[#0096FF] px-5 py-3.5 text-sm font-bold text-[#061E36] transition-colors duration-300 hover:bg-[#45B5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+      className="blog-feature-content group mt-6 inline-flex w-fit items-center gap-3 rounded-lg bg-[#b17f1c] px-5 py-3.5 text-sm font-bold text-[#fff] transition-colors duration-300 hover:bg-[#45B5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
     >
       Read Article
 

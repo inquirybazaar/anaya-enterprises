@@ -195,7 +195,7 @@ function EnquiryCard() {
       aria-labelledby="product-enquiry-heading"
       className="min-w-0 md:sticky md:top-28"
     >
-      <div className="relative isolate overflow-hidden rounded-[20px] bg-primary p-6 text-white sm:p-7">
+      <div className="relative isolate overflow-hidden rounded-[20px] bg-[#b17f1c] p-6 text-white sm:p-7">
         <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl border border-white/40 text-white">
           <Headset size={31} strokeWidth={1.6} aria-hidden="true" />
         </div>
@@ -216,7 +216,7 @@ function EnquiryCard() {
 
         <Link
           href="/contact"
-          className="group mt-7 flex w-full items-center justify-between gap-3 rounded-lg bg-white px-5 py-3.5 text-sm font-bold text-primary-dark transition-colors hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          className="group mt-7 flex w-full items-center justify-between gap-3 rounded-lg bg-white px-5 py-3.5 text-sm font-bold text-black transition-colors hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
           Contact Us
           <ArrowRight
