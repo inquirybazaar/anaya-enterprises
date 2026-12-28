@@ -381,7 +381,7 @@ export default function AnimatedOurStory({
 
         <p
           ref={leadRef}
-          className="text-[clamp(24px,2.6vw,46px)] font-medium leading-[1.25] tracking-[-0.03em] lg:max-w-[64%]"
+          className="text-[clamp(24px,2.6vw,46px)] font-medium leading-[1.25] tracking-[-0.03em] "
         >
           Aanya Enterprises focuses on supplying industrial
           chemicals and raw materials to diverse manufacturing
@@ -392,9 +392,15 @@ export default function AnimatedOurStory({
 
         <p
           ref={bodyRef}
-          className="mt-10 max-w-[520px] text-[15px] leading-[1.8] text-muted sm:text-[17px] md:ml-[50%] lg:mt-20"
+          className="mt-10 max-w-full text-[15px] leading-[1.8] text-muted sm:text-[17px]  "
         >
           Our product range includes titanium dioxide, lithopone,
+          optical brighteners, waxes and calcium carbonate.
+          Our approach begins with understanding each
+          customer&apos;s application and material requirements,
+          then coordinating sourcing and supply.
+          Our product range includes titanium dioxide, lithopone, optical brighteners, waxes and calcium carbonate. Our approach begins with understanding each customer's application and material requirements, then coordinating sourcing and supply.
+           Our product range includes titanium dioxide, lithopone,
           optical brighteners, waxes and calcium carbonate.
           Our approach begins with understanding each
           customer&apos;s application and material requirements,
