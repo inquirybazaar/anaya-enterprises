@@ -1,5 +1,6 @@
 import AboutCTA from '@/components/About/AboutCTA'
 import AboutUs2 from '@/components/Home/AboutUs2'
+import CenterOutProducts from '@/components/Home/CenterOutProducts'
 import CompanyStats from '@/components/Home/CompanyStats'
 import FAQSection from '@/components/Home/FAQSection'
 import Hero from '@/components/Home/Hero'
@@ -20,6 +21,7 @@ export default function page() {
     <CompanyStats/>
     <AboutUs2/>
     <WhyChooseUs/>
+    <CenterOutProducts/>
     <TitaniumComparisonWithImages/>
     <IndustriesSection/>
     <OurProcess/>
