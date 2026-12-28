@@ -164,6 +164,7 @@ function BlogCard({ post }) {
             src={post.image}
             alt={post.imageAlt || post.title}
             fill
+            unoptimized
             sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1400px) 33vw, 420px"
             className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.045]"
           />

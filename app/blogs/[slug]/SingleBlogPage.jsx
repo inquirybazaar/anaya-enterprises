@@ -164,6 +164,7 @@ export default function SingleBlogPage({
             src={post.image}
             alt={post.imageAlt || post.title}
             fill
+            unoptimized
             priority
             sizes="(max-width: 640px) 100vw, 820px"
             className="object-cover object-[65%_center]"
