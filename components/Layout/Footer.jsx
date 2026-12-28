@@ -5,12 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// ==========================================
-// NAVIGATION LINKS
-// ==========================================
+// ================= NAVIGATION =================
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -20,9 +19,7 @@ const NAV_LINKS = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-// ==========================================
-// PRODUCT CATEGORIES
-// ==========================================
+// ================= CATEGORIES =================
 
 const CATEGORIES = [
   {
@@ -55,27 +52,32 @@ const CATEGORIES = [
   },
 ];
 
-// ==========================================
-// POLICIES
-// ==========================================
+// ================= POLICIES =================
 
 const POLICIES = [
-  { label: "Privacy Policy", href: "/privacy-policy" },
+  {
+    label: "Privacy Policy",
+    href: "/privacy-policy",
+  },
   {
     label: "Terms and Conditions",
     href: "/terms-and-conditions",
   },
-  { label: "Shipping Policy", href: "/shipping-policy" },
+  {
+    label: "Shipping Policy",
+    href: "/shipping-policy",
+  },
   {
     label: "Refund and Returns Policy",
     href: "/refund-and-returns-policy",
   },
-  { label: "Sitemap", href: "/sitemap" },
+  {
+    label: "Sitemap",
+    href: "/sitemap",
+  },
 ];
 
-// ==========================================
-// CONTACT DETAILS
-// ==========================================
+// ================= CONTACT =================
 
 const CONTACT = {
   address: [
@@ -102,37 +104,29 @@ const CONTACT = {
 };
 
 const linkClass =
-  "inline-block max-w-full text-[14px] leading-[1.55] text-white underline-offset-4 transition-colors duration-300 hover:text-white hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-[15px]";
+  "inline-block text-[14px] leading-[1.65] text-[#E1EDF6] underline-offset-4 transition-colors duration-300 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
-// ==========================================
-// FOOTER HEADING
-// ==========================================
+// ================= FOOTER HEADING =================
 
 function FooterHeading({ children }) {
   return (
-    <h2 className="mb-5 text-[12px] font-bold uppercase tracking-[0.18em] text-white sm:mb-6 sm:text-[13px]">
+    <h2 className="mb-3 text-[15px] font-semibold text-white sm:mb-4">
       {children}
     </h2>
   );
 }
 
-// ==========================================
-// REUSABLE FOOTER LINKS
-// ==========================================
+// ================= REUSABLE LINKS =================
 
-function FooterLinks({
-  heading,
-  links,
-  className = "",
-}) {
+function FooterLinks({ heading, links }) {
   return (
     <nav
       aria-label={heading}
-      className={`footer-column min-w-0 ${className}`}
+      className="footer-reveal min-w-0"
     >
       <FooterHeading>{heading}</FooterHeading>
 
-      <ul className="space-y-3">
+      <ul className="space-y-1.5">
         {links.map(({ label, href }) => (
           <li key={href}>
             <Link href={href} className={linkClass}>
@@ -145,20 +139,17 @@ function FooterLinks({
   );
 }
 
-// ==========================================
-// MAIN FOOTER COMPONENT
-// ==========================================
+// ================= MAIN FOOTER =================
 
 export default function Footer({
-
   copyrightYear = 2025,
   marketplaceHref = "https://inquirybazaar.com",
+  logoSrc = "/Logo.webp",
+  quoteHref = "/contact",
 }) {
   const footerRef = useRef(null);
 
-  // ==========================================
-  // GSAP ANIMATIONS
-  // ==========================================
+  // ================= GSAP ANIMATION =================
 
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
@@ -166,49 +157,41 @@ export default function Footer({
     mm.add(
       "(prefers-reduced-motion: no-preference)",
       () => {
-        // Footer columns entrance
+        const root = footerRef.current;
 
-        gsap.from(".footer-column", {
-          opacity: 0,
-          y: 24,
-          stagger: 0.11,
-          duration: 0.75,
-          ease: "power3.out",
-
-          scrollTrigger: {
-            trigger: ".footer-grid",
-            start: "top 90%",
-            once: true,
-          },
-        });
-
-        // Reveal the copyright divider and text independently.
-        // The oversized wordmark was removed from the final layout.
-        const bottomTimeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: ".footer-bottom-group",
-            start: "top 92%",
-            once: true,
-          },
-        });
-
-        bottomTimeline
-          .from(".footer-divider", {
-            scaleX: 0,
-            transformOrigin: "left",
-            duration: 0.65,
-            ease: "power3.out",
-          })
-          .from(
-            ".footer-bottom",
-            {
+        root
+          .querySelectorAll(".footer-reveal")
+          .forEach((element) => {
+            gsap.from(element, {
+              y: 18,
               opacity: 0,
-              y: 12,
-              duration: 0.5,
+              duration: 0.65,
               ease: "power3.out",
-            },
-            "-=0.2"
-          );
+
+              scrollTrigger: {
+                trigger: element,
+                start: "top 95%",
+                once: true,
+              },
+            });
+          });
+
+        root
+          .querySelectorAll(".footer-divider")
+          .forEach((element) => {
+            gsap.from(element, {
+              scaleX: 0,
+              transformOrigin: "left center",
+              duration: 0.8,
+              ease: "power3.out",
+
+              scrollTrigger: {
+                trigger: element,
+                start: "top 95%",
+                once: true,
+              },
+            });
+          });
       },
       footerRef
     );
@@ -220,125 +203,104 @@ export default function Footer({
     <footer
       ref={footerRef}
       aria-label="Website footer"
-      className="relative isolate flex min-h-[580px] flex-col overflow-hidden bg-primary py-16 text-white sm:min-h-[640px] sm:py-12   "
+      className="bg-[#F4F8FC] px-0"
     >
 
-      {/* ==========================================
-          CENTERED BACKGROUND LOGO
-      ========================================== */}
+      {/* ================= INNER FOOTER CARD ================= */}
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 flex select-none items-center justify-center overflow-hidden"
-      >
-        <div className="relative h-[300px] w-[300px] shrink-0 opacity-[0.17] sm:h-[480px] sm:w-[480px] lg:h-[620px] lg:w-[620px] lg:opacity-[0.52] ">
+      <div className="mx-auto max-w-full rounded-xl bg-[#102F49] px-6 py-7 text-white sm:px-9 sm:py-9 lg:px-12 lg:py-10">
 
-          <Image
-            unoptimized
-            src="/Logo.webp"
-            alt=""
-            fill
-            sizes="(max-width: 639px) 300px, (max-width: 1023px) 480px,  720px"
-            className="object-contain"
-          />
+        {/* ================= TOP CTA ================= */}
+
+        <div className="footer-reveal flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+
+          <h2 className="max-w-[580px] text-[clamp(23px,2.7vw,36px)] font-semibold leading-[1.18] tracking-[-0.035em]">
+            Need the right materials
+
+            <span className="block text-[#B8E3FF]">
+              for your business?
+            </span>
+          </h2>
+
+          <Link
+            href={quoteHref}
+            className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#0096FF] px-6 py-3 text-sm font-semibold text-[#fff] transition-colors duration-300 hover:bg-[#B8E3FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            Get a Quote
+
+            <ArrowUpRight
+              size={17}
+              aria-hidden="true"
+              className="transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+            />
+          </Link>
 
         </div>
-      </div>
 
-      {/* ==========================================
-          MAIN FOOTER CONTENT
-      ========================================== */}
+        {/* ================= DIVIDER ================= */}
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-5 pt-6 sm:px-8 sm:pt-8 lg:px-12 lg:pt-10">
+        <div
+          aria-hidden="true"
+          className="footer-divider my-7 h-px w-full bg-white/25 sm:my-8"
+        />
 
-        {/* ==========================================
-            FOUR CONTENT COLUMNS
-        ========================================== */}
+        {/* ================= MAIN CONTENT ================= */}
 
-        <div className="footer-grid grid grid-cols-1 items-start gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-[minmax(0,0.68fr)_minmax(0,1.5fr)_minmax(0,1.15fr)_minmax(0,0.9fr)] xl:gap-x-0">
+        <div className="grid items-start gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.3fr)_minmax(0,1.15fr)_minmax(0,0.7fr)] lg:gap-x-8">
 
-          {/* COLUMN 1 — USEFUL LINKS */}
+          {/* ================= COMPANY LOGO ================= */}
 
-          <FooterLinks
-            heading="Useful Links"
-            links={NAV_LINKS}
-            className="xl:pr-7"
-          />
+          <div className="footer-reveal">
 
-          {/* COLUMN 2 — PRODUCT CATEGORIES */}
+            <Link
+              href="/"
+              aria-label="Aanya Enterprises home"
+              className="inline-flex rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
 
-          <nav
-            aria-label="Product categories"
-            className="footer-column min-w-0 xl:border-l xl:border-white/35 xl:px-7"
-          >
-            <FooterHeading>
-              Categories
-            </FooterHeading>
+              <div className="relative h-[125px] w-[142px] sm:h-[146px] sm:w-[160px] lg:h-[150px] lg:w-[170px]">
 
-            <div className="grid grid-cols-1 gap-x-5 gap-y-3 min-[480px]:grid-cols-[1.2fr_1fr] sm:grid-cols-1 lg:grid-cols-[1.2fr_1fr]">
+                <Image
+                  src={logoSrc}
+                  alt="Aanya Enterprises"
+                  fill
+                  sizes="(max-width: 639px) 142px, (max-width: 1023px) 160px, 170px"
+                  className="object-contain"
+                />
 
-              <ul className="space-y-3">
-                {CATEGORIES.slice(0, 4).map(
-                  ({ label, href }) => (
-                    <li key={href}>
-                      <Link
-                        href={href}
-                        className={linkClass}
-                      >
-                        {label}
-                      </Link>
-                    </li>
-                  )
-                )}
-              </ul>
+              </div>
 
-              <ul className="space-y-3">
-                {CATEGORIES.slice(4).map(
-                  ({ label, href }) => (
-                    <li key={href}>
-                      <Link
-                        href={href}
-                        className={linkClass}
-                      >
-                        {label}
-                      </Link>
-                    </li>
-                  )
-                )}
-              </ul>
+            </Link>
 
-            </div>
-          </nav>
+          </div>
 
-          {/* COLUMN 3 — CONTACT DETAILS */}
+          {/* ================= CONTACT DETAILS ================= */}
 
-          <div className="footer-column min-w-0 xl:border-l xl:border-white/35 xl:px-7">
+          <div className="footer-reveal min-w-0">
 
             <FooterHeading>
               Contact Details
             </FooterHeading>
 
-            <address className="flex flex-col gap-4 not-italic">
+            <address className="space-y-3 text-[14px] leading-[1.65] text-[#E1EDF6] not-italic">
 
               {/* Address */}
 
-              <div className="text-[14px] leading-[1.65] text-white sm:text-[15px]">
-
+              <div>
                 {CONTACT.address.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
-
               </div>
 
-              {/* Email */}
+              {/* Email addresses */}
 
-              <div className="flex flex-col items-start gap-1.5">
+              <div className="flex flex-col items-start gap-1">
 
                 {CONTACT.emails.map((email) => (
                   <a
                     key={email}
                     href={`mailto:${email}`}
-                    className={`${linkClass} break-all`}
+                    className={`${linkClass} max-w-full [overflow-wrap:anywhere]`}
                   >
                     {email}
                   </a>
@@ -346,9 +308,9 @@ export default function Footer({
 
               </div>
 
-              {/* Phone Numbers */}
+              {/* Phone numbers */}
 
-              <div className="flex flex-col items-start gap-1.5">
+              <div className="flex flex-col items-start gap-1">
 
                 {CONTACT.phones.map((phone) => (
                   <a
@@ -363,34 +325,62 @@ export default function Footer({
               </div>
 
             </address>
+
           </div>
 
-          {/* COLUMN 4 — POLICIES */}
+          {/* ================= PRODUCT CATEGORIES ================= */}
 
           <FooterLinks
-            heading="Policies"
-            links={POLICIES}
-            className="xl:border-l xl:border-white/35 xl:pl-7"
+            heading="Categories"
+            links={CATEGORIES}
+          />
+
+          {/* ================= USEFUL LINKS ================= */}
+
+          <FooterLinks
+            heading="Useful Links"
+            links={NAV_LINKS}
           />
 
         </div>
 
-        {/* ==========================================
-            COPYRIGHT — STAYS AT THE BOTTOM
-        ========================================== */}
+        {/* ================= BOTTOM DIVIDER ================= */}
 
-        <div className="footer-bottom-group mt-auto pt-12 sm:pt-16 lg:pt-20">
+        <div
+          aria-hidden="true"
+          className="footer-divider mb-5 mt-8 h-px w-full bg-white/25 sm:mt-10"
+        />
 
-          <div
-            aria-hidden="true"
-            className="footer-divider h-px w-full bg-white/80"
-          />
+        {/* ================= BOTTOM FOOTER ================= */}
 
-          {/* ==========================================
-              COPYRIGHT AND WEBSITE CREDIT
-          ========================================== */}
+        <div className="footer-reveal space-y-4">
 
-          <div className="footer-bottom flex flex-col gap-2 pt-5 text-[12px] leading-[1.65] text-white sm:text-[13px] lg:flex-row lg:items-center lg:justify-between">
+          {/* Policy links */}
+
+          <nav aria-label="Policies">
+
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+
+              {POLICIES.map(({ label, href }) => (
+                <li key={href}>
+
+                  <Link
+                    href={href}
+                    className="text-[12px] leading-relaxed text-[#E1EDF6] underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  >
+                    {label}
+                  </Link>
+
+                </li>
+              ))}
+
+            </ul>
+
+          </nav>
+
+          {/* Copyright and website credit */}
+
+          <div className="flex flex-col gap-2 text-[12px] leading-relaxed text-[#C4D9E8] lg:flex-row lg:items-center lg:justify-between">
 
             <p>
               Copyright © {copyrightYear} Aanya Enterprises.
@@ -404,13 +394,15 @@ export default function Footer({
                 href={marketplaceHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline-offset-4 transition-colors duration-300 hover:text-white hover:underline"
+                className="text-white underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 B2B Marketplace
               </a>
+
             </p>
 
           </div>
+
         </div>
 
       </div>
