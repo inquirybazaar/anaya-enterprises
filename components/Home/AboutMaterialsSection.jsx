@@ -369,7 +369,7 @@ export default function AboutMaterialsSection({
           <Link
             href={productsHref}
             aria-label="Explore our industrial materials"
-            className={TILE + " materials-arrow-tile group bg-[#0096FF] text-[#0D293D] transition-colors hover:bg-[#45B5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0D293D]"}
+            className={TILE + " materials-arrow-tile group bg-[#0079CF] text-[#fff] transition-colors hover:bg-[#45B5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0D293D]"}
           >
             <span className="materials-arrow-reveal">
               <span className="materials-arrow-icon block">
