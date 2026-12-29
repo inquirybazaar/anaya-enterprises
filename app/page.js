@@ -2,6 +2,7 @@ import AboutCTA from '@/components/About/AboutCTA'
 import AboutMaterialsSection from '@/components/Home/AboutMaterialsSection'
 import AboutUs2 from '@/components/Home/AboutUs2'
 import CenterOutProducts from '@/components/Home/CenterOutProducts'
+import CenterOutProducts2 from '@/components/Home/CenterOutProducts2'
 import CompanyStats from '@/components/Home/CompanyStats'
 import ExhibitionsSquareCollage from '@/components/Home/ExhibitionsSquareCollage'
 import FAQSection from '@/components/Home/FAQSection'
@@ -25,12 +26,13 @@ export default function page() {
     <AboutUs2/>
     <AboutMaterialsSection/>
     <WhyChooseUs/>
-    <CenterOutProducts/>
-    <IndustriesSection2/>
+    <CenterOutProducts2/>
+    {/* <CenterOutProducts/> */}
+    <OurProcess/>
     <TitaniumComparisonWithImages/>
+    <IndustriesSection2/>
     {/* <IndustriesSection/> */}
     <ExhibitionsSquareCollage/>
-    <OurProcess/>
      <AboutCTA/>
     <Testimonials/>
     <FAQSection/>
