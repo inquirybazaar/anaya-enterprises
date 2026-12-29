@@ -174,7 +174,7 @@ const exhibitions = [
         alt: "Exhibition visitors",
       },
         {
-        src: "/exhibitions/IMG_6310.JPG.jpeg",
+        src: "/exhibitions/img.webp",
         alt: "Exhibition visitors",
       },
       {
