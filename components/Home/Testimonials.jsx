@@ -1,10 +1,10 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play, Star } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,7 +23,7 @@ const TESTIMONIALS = [
     id: 2,
     name: "Priya Mehta",
     designation: "Operations Manager",
-     image: "/client-2.webp",
+    image: "/client-2.webp",
     rating: 5,
     review:
       "Reliable supply, consistent quality and great support. Highly recommended for industrial needs.",
@@ -32,7 +32,7 @@ const TESTIMONIALS = [
     id: 3,
     name: "Amit Verma",
     designation: "Supply Chain Manager",
-     image: "/client-1.webp",
+    image: "/client-1.webp",
     rating: 5,
     review:
       "A professional and dependable partner for our chemical requirements. Timely delivery and excellent responsiveness.",
@@ -41,287 +41,343 @@ const TESTIMONIALS = [
     id: 4,
     name: "Neha Kapoor",
     designation: "Business Director",
-  image: "/client-2.webp",    rating: 5,
+    image: "/client-2.webp",
+    rating: 5,
     review:
       "Top-notch product quality and support. Aanya Enterprises always delivers as promised.",
   },
 ];
 
+/* ---------- Easy settings ---------- */
+const SPEED = 0.13; // cards per second. Higher = faster, negative = other way
+const CARD_ANGLE = 12.5; // degrees between cards. Higher = rounder arc
+const CARD_GAP = 0.1; // space between cards, as a share of card width
+const HOLD_AFTER_ARROW = 2.5; // seconds to rest after an arrow is pressed
+
+/* ---------- Geometry ---------- */
+const COUNT = TESTIMONIALS.length;
+// The list repeats so the loop has no visible beginning or end.
+const SLOTS = COUNT * Math.ceil(10 / COUNT);
+const CARDS = Array.from({ length: SLOTS }, (_, slot) => ({
+  ...TESTIMONIALS[slot % COUNT],
+  slot,
+  isCopy: slot >= COUNT,
+}));
+const RADIANS = Math.PI / 180;
+// Wheel radius, measured in card widths.
+const RADIUS = (1 + CARD_GAP) / (2 * Math.sin((CARD_ANGLE / 2) * RADIANS));
+
+const clamp = (min, value, max) => Math.min(max, Math.max(min, value));
+const loop = (value, length) => {
+  const v = ((value % length) + length) % length;
+  return v >= length / 2 ? v - length : v;
+};
+
+// Where a card sits on the wheel. `offset` 0 is the top centre.
+function cardTransform(offset, spread) {
+  const angle = offset * CARD_ANGLE * spread;
+  const x = Math.sin(angle * RADIANS) * RADIUS;
+  const y = (1 - Math.cos(angle * RADIANS)) * RADIUS + (1 - spread) * 0.35;
+  return `translate3d(calc(-50% + var(--card) * ${x.toFixed(5)}),calc(var(--card) * ${y.toFixed(5)}),0) rotate(${angle.toFixed(3)}deg)`;
+}
+
 export default function Testimonials() {
   const sectionRef = useRef(null);
-
-  // ==========================================
-  // GSAP ANIMATIONS
-  // ==========================================
+  const stageRef = useRef(null);
+  const cardRefs = useRef([]);
+  const barRefs = useRef([]);
+  const engine = useRef(null);
+  const pausedRef = useRef(false);
+  const [isPaused, setIsPaused] = useState(false);
 
   useLayoutEffect(() => {
-    const mm = gsap.matchMedia();
+    const stage = stageRef.current;
+    const wheel = { position: 0.5, spread: 1 };
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const isWide = window.matchMedia("(min-width: 768px)");
 
-    mm.add(
-      "(prefers-reduced-motion: no-preference)",
-      () => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            once: true,
-          },
-        });
+    let velocity = SPEED;
+    let holdFor = 0;
+    let isStepping = false;
+    let isHovered = false;
+    let inView = false;
+    let gesture = null;
 
-        tl.from(".testimonial-line", {
-          scaleX: 0,
-          duration: 0.7,
+    // Wide screens rest with two cards either side of centre, phones on one.
+    const restPoint = () => (isWide.matches ? 0.5 : 0);
+    if (!isWide.matches) wheel.position = 0;
+
+    function render() {
+      cardRefs.current.forEach((card, slot) => {
+        if (card) {
+          card.style.transform = cardTransform(loop(slot - wheel.position, SLOTS), wheel.spread);
+        }
+      });
+      const progress = (((wheel.position - restPoint()) % COUNT) + COUNT) % COUNT;
+      barRefs.current.forEach((bar, i) => {
+        if (bar) bar.style.transform = `translate3d(${((progress - i * COUNT) * 100).toFixed(2)}%,0,0)`;
+      });
+    }
+
+    function tick(time, delta) {
+      if (!inView || isStepping || gesture?.moving) return;
+      const dt = Math.min(delta, 50) / 1000;
+      if (holdFor > 0) holdFor -= dt;
+      const resting = isHovered || pausedRef.current || reduced.matches || holdFor > 0;
+      const goal = resting ? 0 : SPEED;
+      velocity += (goal - velocity) * (1 - Math.exp(-dt * (resting ? 5 : 2)));
+      if (Math.abs(velocity) < 0.0005) return;
+      wheel.position += velocity * dt;
+      render();
+    }
+
+    function step(direction) {
+      const rest = restPoint();
+      const from = isStepping ? step.target : wheel.position;
+      // Always travel at least half a card, so a press is never a tiny nudge.
+      const target = Math.round(from - rest + direction * (isStepping ? 1 : 0.999)) + rest;
+      step.target = target;
+      velocity = 0;
+      holdFor = HOLD_AFTER_ARROW;
+      gsap.killTweensOf(wheel, "position");
+      if (reduced.matches) {
+        wheel.position = target;
+        render();
+        return;
+      }
+      isStepping = true;
+      gsap.to(wheel, {
+        position: target,
+        duration: 0.9,
+        ease: "power3.out",
+        onUpdate: render,
+        onComplete: () => { isStepping = false; },
+      });
+    }
+
+    /* Drag or swipe to turn the wheel, release to throw it */
+    function onDown(event) {
+      if (!event.isPrimary || event.button !== 0) return;
+      const spacing = cardRefs.current[0].offsetWidth * (1 + CARD_GAP);
+      gesture = { id: event.pointerId, x: event.clientX, time: event.timeStamp, speed: 0, spacing, moving: false };
+    }
+
+    function onMove(event) {
+      if (!gesture || gesture.id !== event.pointerId) return;
+      const dx = event.clientX - gesture.x;
+      if (!gesture.moving) {
+        if (Math.abs(dx) < 6) return;
+        gesture.moving = true;
+        isStepping = false;
+        gsap.killTweensOf(wheel, "position");
+        stage.setPointerCapture(event.pointerId);
+      }
+      const change = -dx / gesture.spacing;
+      const elapsed = Math.max(1, event.timeStamp - gesture.time) / 1000;
+      wheel.position += change;
+      gesture.speed = gesture.speed * 0.4 + (change / elapsed) * 0.6;
+      gesture.x = event.clientX;
+      gesture.time = event.timeStamp;
+      render();
+    }
+
+    function onUp(event) {
+      if (!gesture || gesture.id !== event.pointerId) return;
+      if (gesture.moving) {
+        const thrown = event.timeStamp - gesture.time < 90 && !reduced.matches;
+        velocity = thrown ? clamp(-5, gesture.speed, 5) : 0;
+      }
+      gesture = null;
+    }
+
+    const onEnter = (event) => { if (event.pointerType === "mouse") isHovered = true; };
+    const onLeave = () => { isHovered = false; };
+
+    stage.addEventListener("pointerdown", onDown);
+    stage.addEventListener("pointermove", onMove);
+    stage.addEventListener("pointerup", onUp);
+    stage.addEventListener("pointercancel", onUp);
+    stage.addEventListener("pointerenter", onEnter);
+    stage.addEventListener("pointerleave", onLeave);
+
+    engine.current = { step };
+    render();
+    gsap.ticker.add(tick);
+
+    // Only turns while the section is on screen.
+    const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; });
+    observer.observe(stage);
+
+    // Entrance: the heading rises and the stacked cards fan out.
+    const context = gsap.context(() => {
+      if (reduced.matches) return;
+      wheel.spread = 0.12;
+      render();
+      gsap
+        .timeline({ scrollTrigger: { trigger: sectionRef.current, start: "top 70%", once: true } })
+        .from(".testimonial-heading-line", {
+          yPercent: 110,
+          duration: 1,
           stagger: 0.1,
-          ease: "power3.out",
-        })
+          ease: "power4.out",
+        }, 0)
+        .from([stage, ".testimonial-fade"], { autoAlpha: 0, duration: 0.6, ease: "power1.out" }, 0.15)
+        .to(wheel, { spread: 1, duration: 1.5, ease: "expo.out", onUpdate: render }, 0.2);
+    }, sectionRef);
 
-          .from(
-            ".testimonial-eyebrow",
-            {
-              opacity: 0,
-              y: 15,
-              duration: 0.6,
-              ease: "power3.out",
-            },
-            "-=0.5"
-          )
-
-          .from(
-            ".testimonial-heading-line",
-            {
-              yPercent: 115,
-              duration: 1,
-              stagger: 0.12,
-              ease: "power4.out",
-            },
-            "-=0.3"
-          )
-
-          .from(
-            ".testimonial-description",
-            {
-              opacity: 0,
-              y: 25,
-              duration: 0.8,
-              ease: "power3.out",
-            },
-            "-=0.6"
-          )
-
-          .from(
-            ".testimonial-product",
-            {
-              opacity: 0,
-              y: 50,
-              scale: 0.95,
-              duration: 1.2,
-              ease: "power3.out",
-            },
-            "-=0.5"
-          )
-
-          .from(
-            ".testimonial-card",
-            {
-              opacity: 0,
-              y: 55,
-              duration: 0.9,
-              stagger: 0.15,
-              ease: "power3.out",
-            },
-            "-=1"
-          )
-
-          .from(
-            ".testimonial-stars",
-            {
-              opacity: 0,
-              y: 8,
-              duration: 0.5,
-              stagger: 0.1,
-              ease: "power2.out",
-            },
-            "-=0.7"
-          );
-
-        // Subtle product image parallax
-        gsap.to(".testimonial-product-image", {
-          y: -25,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1.5,
-          },
-        });
-      },
-      sectionRef
-    );
-
-    return () => mm.revert();
+    return () => {
+      context.revert();
+      observer.disconnect();
+      gsap.ticker.remove(tick);
+      gsap.killTweensOf(wheel);
+      stage.removeEventListener("pointerdown", onDown);
+      stage.removeEventListener("pointermove", onMove);
+      stage.removeEventListener("pointerup", onUp);
+      stage.removeEventListener("pointercancel", onUp);
+      stage.removeEventListener("pointerenter", onEnter);
+      stage.removeEventListener("pointerleave", onLeave);
+      engine.current = null;
+    };
   }, []);
+
+  function togglePause() {
+    pausedRef.current = !pausedRef.current;
+    setIsPaused(pausedRef.current);
+  }
 
   return (
     <section
       ref={sectionRef}
       aria-labelledby="testimonials-heading"
-      className="relative overflow-hidden bg-white py-6 sm:py-12"
+      className="relative overflow-hidden bg-white py-12 text-ink sm:py-14"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+      {/* Heading */}
+      <header className="px-4 text-center sm:px-8">
+        <p className="testimonial-fade mb-3 text-[14px] text-muted sm:mb-4 sm:text-[16px]">
+          Testimonials 
+        </p>
+        <h2
+          id="testimonials-heading"
+          className="text-[clamp(34px,9.4vw,60px)] font-medium uppercase leading-[0.96] tracking-[-0.055em] md:text-[clamp(52px,3.6vw,80px)]"
+        >
+          <span className="block overflow-hidden pb-[0.04em]">
+            <span className="testimonial-heading-line block">Trusted by industry</span>
+          </span>
+          <span className="block overflow-hidden pb-[0.04em]">
+            <span className="testimonial-heading-line block">professionals</span>
+          </span>
+        </h2>
+      </header>
 
-        <div className="grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12 ">
-
-          {/* ==========================================
-              LEFT SIDE
-          ========================================== */}
-
-          <div>
-
-            {/* Eyebrow */}
-
-            <div className="mb-5 flex items-center gap-3">
-
-              <span className="testimonial-line h-[2px] w-10 origin-right bg-gold sm:w-14" />
-
-              <span className="testimonial-eyebrow text-sm font-semibold tracking-wide text-gold-dark sm:text-lg">
-                Testimonials
-              </span>
-
-              <span className="testimonial-line h-[2px] w-10 origin-left bg-gold sm:w-14" />
-
-            </div>
-
-            {/* Main Heading */}
-
-            <h2
-              id="testimonials-heading"
-              className="font-serif text-[36px] font-semibold leading-[1.12] tracking-[-0.035em] text-ink sm:text-[46px] lg:text-[48px] xl:text-[60px]"
+      {/* Turning cards. --card is the card width, --tall its height. */}
+      <div
+        ref={stageRef}
+        className="relative mt-8 h-[calc(var(--tall)+17vw)] cursor-grab touch-pan-y select-none [--card:min(78vw,350px)] [--tall:270px] active:cursor-grabbing sm:mt-10 md:h-[calc(var(--tall)+10.5vw)] md:[--card:clamp(350px,32.5vw,600px)] md:[--tall:clamp(240px,21vw,390px)]"
+      >
+        <ul className="m-0 list-none p-0">
+          {CARDS.map((item) => (
+            <li
+              key={item.slot}
+              ref={(element) => { cardRefs.current[item.slot] = element; }}
+              aria-hidden={item.isCopy || undefined}
+              className="absolute left-1/2 top-3 h-[var(--tall)] w-[var(--card)] will-change-transform"
+              style={{ transform: cardTransform(loop(item.slot - 0.5, SLOTS), 1) }}
             >
-              <span className="block overflow-hidden ">
-                <span className="testimonial-heading-line block">
-                  Trusted by industry
-                </span>
-              </span>
-
-              <span className="block overflow-hidden pb-2">
-                <span className="testimonial-heading-line block">
-                  professionals
-                </span>
-              </span>
-            </h2>
-
-            {/* Description */}
-
-            <p className="testimonial-description mt-4 max-w-[540px] text-[15px] leading-[1.8] text-muted sm:text-[17px] lg:text-[19px]">
-              Our clients value our commitment to quality,
-              reliability and timely service.
-            </p>
-
-            {/* Transparent Product Image */}
-
-            <div className="testimonial-product relative mx-auto mt-7 aspect-square w-full h-[600px] lg:mx-0 lg:mt-9">
-
-              <Image
-                unoptimized
-                src="/testi2.webp"
-                alt="Titanium dioxide powder and industrial chemical products supplied by Aanya Enterprises"
-                fill
-                sizes="(max-width: 1024px) 90vw, 540px"
-                className="testimonial-product-image object-contain"
-              />
-
-            </div>
-
-          </div>
-
-          {/* ==========================================
-              RIGHT SIDE — TESTIMONIAL CARDS
-          ========================================== */}
-
-          <div className="grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2 lg:pt-10 xl:gap-6">
-
-            {TESTIMONIALS.map((item) => (
-              <article
-                key={item.id}
-                className="testimonial-card group flex flex-col overflow-hidden rounded-[20px] border border-soft bg-surface transition-[border-color,box-shadow] duration-500 hover:border-primary hover:shadow-[0_12px_35px_-20px_rgba(11,42,66,0.25)]"
-              >
-
-                {/* Review Content */}
-
-                <div className="flex flex-1 flex-col p-6 xl:p-7">
-
-                  {/* Star Rating */}
-
-                  <div
-                    aria-label={`${item.rating} out of 5 stars`}
-                    className="testimonial-stars mb-5 flex items-center gap-1"
-                  >
-                    {Array.from({ length: 5 }).map((_, index) => (
-                      <Star
-                        key={index}
-                        aria-hidden="true"
-                        strokeWidth={1.3}
-                        className={`h-[19px] w-[19px] ${
-                          index < item.rating
-                            ? "fill-gold text-gold"
-                            : "fill-transparent text-tint"
-                        }`}
-                      />
-                    ))}
-                  </div>
-
-                  {/* Testimonial Text */}
-
-                  <blockquote className="text-[15px] font-medium leading-[1.75] text-ink sm:text-[16px] xl:text-[18px]">
-                    &ldquo;{item.review}&rdquo;
-                  </blockquote>
-
-                </div>
-
-                {/* ==========================================
-                    CLIENT INFORMATION
-                ========================================== */}
-
-                <div className="flex items-center gap-4 bg-surface/60 px-6 py-5 xl:px-7">
-
-                  {/* Client Profile Image */}
-
-                  <div className="relative h-[54px] w-[54px] shrink-0 overflow-hidden rounded-full border border-tint bg-soft sm:h-[60px] sm:w-[60px]">
-
+              <figure className="m-0 flex h-full flex-col rounded-[24px] bg-soft p-6 md:rounded-[clamp(22px,2vw,36px)] md:p-[clamp(20px,2.1vw,40px)]">
+                <figcaption className="flex items-center justify-between gap-4">
+                  <span className="relative block h-[64px] w-[64px] shrink-0 overflow-hidden rounded-full bg-tint md:h-[clamp(56px,5.4vw,100px)] md:w-[clamp(56px,5.4vw,100px)]">
                     <Image
                       unoptimized
                       src={item.image}
                       alt=""
                       fill
-                      sizes="60px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      sizes="100px"
+                      draggable={false}
+                      className="object-cover"
                     />
-
-                  </div>
-
-                  {/* Client Details */}
-
-                  <div className="min-w-0">
-
-                    <h3 className="text-[15px] font-semibold leading-tight text-ink xl:text-[17px]">
+                  </span>
+                  <span className="block min-w-0 text-left">
+                    <span className="block text-[21px] leading-[1.15] tracking-[-0.03em] md:text-[clamp(20px,2vw,36px)]">
                       {item.name}
-                    </h3>
-
-                    <p className="mt-1 text-[12px] leading-relaxed text-muted xl:text-[14px]">
+                    </span>
+                    <span className="mt-1 block text-[14px] leading-[1.3] md:text-[clamp(13px,1.1vw,20px)]">
                       {item.designation}
-                    </p>
+                    </span>
+                  </span>
+                </figcaption>
 
-                  </div>
+                <blockquote className="m-0 mt-auto text-[16px] italic leading-[1.35] tracking-[-0.01em] md:text-[clamp(15px,1.35vw,25px)]">
+                  <span aria-hidden="true" className="mr-[0.1em] text-[1.7em] leading-[0] text-primary align-[-0.28em]">
+                    &ldquo;
+                  </span>
+                  {item.review}
+                  <span aria-hidden="true" className="ml-[0.1em] text-[1.7em] leading-[0] text-primary align-[-0.42em]">
+                    &rdquo;
+                  </span>
+                </blockquote>
 
+                <div
+                  role="img"
+                  aria-label={`Rated ${item.rating} out of 5`}
+                  className="mt-auto flex justify-end gap-1 pt-3"
+                >
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <Star
+                      key={i}
+                      aria-hidden="true"
+                      strokeWidth={1.3}
+                      className={`h-[17px] w-[17px] md:h-[clamp(15px,1.25vw,22px)] md:w-[clamp(15px,1.25vw,22px)] ${i < item.rating ? "fill-gold text-gold" : "fill-transparent text-muted"}`}
+                    />
+                  ))}
                 </div>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-              </article>
+      {/* Controls */}
+      <div className="testimonial-fade relative mt-6 flex items-center justify-between gap-4 px-4 sm:px-8 lg:px-10">
+        <button
+          type="button"
+          onClick={() => engine.current?.step(-1)}
+          aria-label="Previous testimonial"
+          className="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-ink/25 text-ink transition-colors duration-300 hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        >
+          <ArrowLeft size={20} strokeWidth={1.5} aria-hidden="true" />
+        </button>
+
+        <div className="flex items-center gap-3 pl-14 motion-reduce:pl-0">
+          <div aria-hidden="true" className="relative h-[3px] w-[clamp(90px,19vw,320px)] overflow-hidden rounded-full bg-ink/10">
+            {[0, 1].map((i) => (
+              <span
+                key={i}
+                ref={(element) => { barRefs.current[i] = element; }}
+                className="absolute inset-y-0 left-0 rounded-full bg-ink"
+                style={{ width: `${100 / COUNT}%`, transform: `translate3d(${-i * COUNT * 100}%,0,0)` }}
+              />
             ))}
-
           </div>
-
+          <button
+            type="button"
+            onClick={togglePause}
+            aria-label={isPaused ? "Start rotation" : "Pause rotation"}
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink transition-colors duration-300 hover:bg-ink/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary motion-reduce:hidden"
+          >
+            {isPaused
+              ? <Play size={16} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+              : <Pause size={16} fill="currentColor" strokeWidth={0} aria-hidden="true" />}
+          </button>
         </div>
+
+        <button
+          type="button"
+          onClick={() => engine.current?.step(1)}
+          aria-label="Next testimonial"
+          className="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-white transition-colors duration-300 hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        >
+          <ArrowRight size={20} strokeWidth={1.5} aria-hidden="true" />
+        </button>
       </div>
     </section>
   );
