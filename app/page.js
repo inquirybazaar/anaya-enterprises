@@ -7,6 +7,7 @@ import ExhibitionsSquareCollage from '@/components/Home/ExhibitionsSquareCollage
 import FAQSection from '@/components/Home/FAQSection'
 import Hero from '@/components/Home/Hero'
 import IndustriesSection from '@/components/Home/IndustriesSection'
+import IndustriesSection2 from '@/components/Home/IndustriesSection2'
 import OurProcess from '@/components/Home/OurProcess'
 import ProductCategories from '@/components/Home/ProductCategories'
 import Testimonials from '@/components/Home/Testimonials'
@@ -25,8 +26,9 @@ export default function page() {
     <AboutMaterialsSection/>
     <WhyChooseUs/>
     <CenterOutProducts/>
+    <IndustriesSection2/>
     <TitaniumComparisonWithImages/>
-    <IndustriesSection/>
+    {/* <IndustriesSection/> */}
     <ExhibitionsSquareCollage/>
     <OurProcess/>
      <AboutCTA/>
