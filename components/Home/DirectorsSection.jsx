@@ -45,7 +45,7 @@ const LINKS = [
     id: "industries",
     label: "Industries",
     title: "Who we supply",
-    image: "/industries/paint.webp",
+    description: "Paints, inks, plastics, paper and other industrial sectors.",
     href: "/industries",
     place: "lg:col-start-1 lg:row-start-2",
   },
@@ -145,29 +145,45 @@ function LinkCard({ link }) {
   return (
     <Link
       href={link.href}
-      className={`director-side group relative block min-h-[210px] rounded-[24px] lg:min-h-0 ${FOCUS} ${link.place}`}
+      className={`director-side group relative block min-h-[210px] rounded-[24px] lg:min-h-0 ${FOCUS} ${link.place} ${link.image ? "" : "overflow-hidden bg-[#D9EDFB] transition-colors duration-300 hover:bg-[#CFE6F6]"}`}
     >
-      <span className="absolute inset-0 block overflow-hidden rounded-[24px] bg-[#0B5C97]">
-        <Image
-          src={link.image}
-          alt=""
-          fill
-          unoptimized
-          sizes="(max-width: 1023px) 50vw, 300px"
-          className={`motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-hover:scale-105 ${link.cutout ? "object-contain p-4 pb-16" : "object-cover"}`}
-        />
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#06192A]/90 via-[#06192A]/35 to-transparent"
-        />
-      </span>
+      {link.image ? (
+        <>
+          <span className="absolute inset-0 block overflow-hidden rounded-[24px] bg-[#0B5C97]">
+            <Image
+              src={link.image}
+              alt=""
+              fill
+              unoptimized
+              sizes="(max-width: 1023px) 50vw, 300px"
+              className={`motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-hover:scale-105 ${link.cutout ? "object-contain p-4 pb-16" : "object-cover"}`}
+            />
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#06192A]/90 via-[#06192A]/35 to-transparent"
+            />
+          </span>
 
-      <span className="absolute left-4 top-4 rounded-full bg-[#06192A]/65 px-3 py-1.5 text-[13px] leading-none text-white">
-        {link.label}
-      </span>
-      <span className="absolute bottom-4 left-4 right-[84px] text-[clamp(18px,1.5vw,24px)] font-medium leading-[1.15] tracking-[-0.025em] text-white">
-        {link.title}
-      </span>
+          <span className="absolute left-4 top-4 rounded-full bg-[#06192A]/65 px-3 py-1.5 text-[13px] leading-none text-white">
+            {link.label}
+          </span>
+          <span className="absolute bottom-4 left-4 right-[84px] text-[clamp(18px,1.5vw,24px)] font-medium leading-[1.15] tracking-[-0.025em] text-white">
+            {link.title}
+          </span>
+        </>
+      ) : (
+        <div className="flex h-full flex-col items-start px-4 pt-4 pb-[76px] sm:px-5 sm:pt-5">
+          <span className="text-[13px] font-semibold tracking-wide text-[#0079CF]">
+            {link.label}
+          </span>
+          <h3 className="mt-3 text-[clamp(23px,2vw,32px)] font-semibold leading-[1.15] tracking-[-0.035em] text-[#0D293D]">
+            {link.title}
+          </h3>
+          <p className="mt-2 max-w-[28ch] text-sm leading-relaxed text-[#456075]">
+            {link.description}
+          </p>
+        </div>
+      )}
 
       {/* Arrow, set into its own cut-out */}
       <span className="absolute -bottom-px -right-px rounded-tl-[34px] bg-[var(--page)] pl-2.5 pt-2.5">
