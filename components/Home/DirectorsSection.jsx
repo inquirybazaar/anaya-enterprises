@@ -5,80 +5,62 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight } from "lucide-react";
+import { Building2, Users } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Put the two photos in /public/directors/. Portrait photos (4:5) work best.
-// Add a LinkedIn link to show the button; leave it empty to hide it.
 const DIRECTORS = [
   {
     id: "dinesh-goyal",
     name: "Dinesh Goyal",
     role: "Director",
-    image: "/directors/dinesh-goyal.webp",
-    focus: "50% 20%", // which part of the photo stays in view
-    linkedin: "",
+    image: "/directors/dinesh-goyal_.png",
+    focus: "50% 20%",
+    cutout: false,
   },
   {
     id: "anshul-goyal",
     name: "Anshul Goyal",
     role: "Director",
-    image: "/directors/anshul-goyal.webp",
+    image: "/directors/anshul-goyal_.png",
     focus: "50% 20%",
-    linkedin: "",
+    cutout: false,
   },
 ];
 
-// `cutout: true` is for product images with a transparent background.
-const LINKS = [
-  {
-    id: "products",
-    label: "Products",
-    title: "Full range",
-    image: "/testi2.webp",
-    href: "/products",
-    cutout: true,
-    place: "lg:col-start-1 lg:row-start-1",
-  },
-  {
-    id: "industries",
-    label: "Industries",
-    title: "Who we supply",
-    description: "Paints, inks, plastics, paper and other industrial sectors.",
-    href: "/industries",
-    place: "lg:col-start-1 lg:row-start-2",
-  },
-  {
-    id: "titanium-dioxide",
-    label: "Product",
-    title: "Titanium Dioxide",
-    image: "/categories/titanium.png",
-    href: "/products/titanium-dioxide",
-    cutout: true,
-    place: "col-span-2 md:col-span-1 lg:col-start-4 lg:row-start-2",
-  },
-];
+// Product image with a transparent background.
+const PRODUCT_IMAGE = "/testi2.webp";
 
-const FOCUS =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0079CF]";
-
-// The small inward curve where a cut-out meets the edge of a photo.
-// `corner` is the corner of this square that touches the photo's edge.
-function Curve({ className, corner }) {
-  const at = { "bottom left": "100% 0", "bottom right": "0 0" }[corner];
+function RosetteIcon() {
   return (
-    <span
-      aria-hidden="true"
-      className={`pointer-events-none absolute h-6 w-6 ${className}`}
-      style={{
-        background: `radial-gradient(circle at ${at}, transparent 23.5px, var(--page) 24px)`,
-      }}
-    />
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="9" r="6.5" />
+      <path d="m9.3 9 2 2 3.5-3.8" />
+      <path d="M8.5 14.7 7 22l5-2.6 5 2.6-1.5-7.3" />
+    </svg>
   );
 }
 
-function Portrait({ director }) {
+function GrowthIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 21v-4h3v4M10.500 21v-7h3v7M17 21V11h3v10M2 21h20" />
+      <path d="m3 12 6-5 3.500 2L20 3M15.500 3H20v4.500" />
+    </svg>
+  );
+}
+
+const FOCUS =
+  "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#EAA91F]";
+
+// Desktop sizes are pixels from a 1905 x 825 design: calc(N*var(--u)) scales them with the width.
+const FEATURES = [
+  { title: "Industry Expertise", lines: ["Deep domain knowledge", "and market insight."], icon: <RosetteIcon />, offset: "" },
+  { title: "Strategic Leadership", lines: ["Driving growth with a", "long-term vision."], icon: <Users strokeWidth={1.8} aria-hidden="true" />, offset: "lg:pl-[calc(4*var(--u))]" },
+  { title: "Customer Focus", lines: ["Delivering quality, reliability", "and value."], icon: <GrowthIcon />, offset: "lg:pl-[calc(7*var(--u))]" },
+];
+
+function Portrait({ director, side }) {
   const imageRef = useRef(null);
   const [failed, setFailed] = useState(false);
   const initials = director.name.split(" ").map((word) => word[0]).join("");
@@ -90,15 +72,20 @@ function Portrait({ director }) {
   }, []);
 
   return (
-    <article className="director-portrait group relative aspect-[4/5] min-w-0 grow md:aspect-auto md:h-[500px] md:basis-0 lg:h-auto lg:min-h-[580px] lg:transition-[flex-grow] lg:duration-700 lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:hover:grow-[1.16] motion-reduce:transition-none">
-      <div className="director-photo absolute inset-0 overflow-hidden rounded-[28px] bg-[#CFE6F6]">
+    <article
+      data-anim="person"
+      className={`relative aspect-square w-full max-w-[380px] rounded-full bg-white shadow-[0_10px_40px_rgba(20,90,160,0.14)] [container-type:inline-size] lg:absolute lg:top-[calc(192*var(--u))] lg:w-[calc(466*var(--u))] lg:max-w-none ${
+        side === "left" ? "lg:left-[calc(494*var(--u))]" : "lg:left-[calc(951*var(--u))]"
+      }`}
+    >
+      <div className="absolute inset-[3.3%] rounded-full bg-[radial-gradient(circle_at_50%_30%,#2E86CC,#0A4C8C_55%,#05294F)]" />
+      <div
+        className={`absolute inset-x-[3.3%] bottom-[3.3%] overflow-hidden ${
+          director.cutout ? "-top-[2%] rounded-[0_0_50%_50%/0_0_45%_45%]" : "top-[3.3%] rounded-full"
+        }`}
+      >
         {failed ? (
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 flex items-center justify-center pb-[18%] text-[clamp(88px,11vw,170px)] font-semibold tracking-[-0.06em] text-[#0079CF]/35"
-          >
-            {initials}
-          </span>
+          <span className="absolute inset-0 flex items-center justify-center text-[24cqw] font-bold text-white/55" aria-hidden="true">{initials}</span>
         ) : (
           <Image
             ref={imageRef}
@@ -106,106 +93,37 @@ function Portrait({ director }) {
             alt={`${director.name}, ${director.role}`}
             fill
             unoptimized
-            sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 460px"
+            sizes="(max-width: 1023px) 90vw, 440px"
             onError={() => setFailed(true)}
-            className="object-cover"
-            style={{ objectPosition: director.focus }}
+            style={{ objectFit: "cover", objectPosition: director.focus }}
           />
         )}
       </div>
-
-      {/* Name, set into a cut-out in the corner of the photo */}
-      <div className="director-name absolute -bottom-px -left-px rounded-tr-[28px] bg-[var(--page)] pr-6 pt-4">
-        <Curve className="-top-6 left-0" corner="bottom left" />
-        <Curve className="-right-6 bottom-0" corner="bottom left" />
-        <p className="text-[clamp(18px,1.55vw,26px)] leading-[1.2] tracking-[-0.02em] text-[#0D293D]">
-          {director.role}
-        </p>
-        <h3 className="whitespace-nowrap text-[clamp(29px,2.55vw,42px)] font-semibold leading-[1.12] tracking-[-0.04em] text-gold">
-          {director.name}
-        </h3>
-      </div>
-
-      {director.linkedin ? (
-        <a
-          href={director.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${director.name} on LinkedIn`}
-          className={`absolute right-4 top-4 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#0D293D] transition-colors duration-300 hover:bg-[#0079CF] hover:text-white ${FOCUS}`}
+      <div className="absolute inset-0 overflow-hidden rounded-full">
+      <div
+          className={`absolute bottom-0 flex h-[31%] flex-col items-center rounded-[12cqw_12cqw_0_0/10cqw_10cqw_0_0] bg-white pt-[3cqw] ${
+            side === "left" ? "left-[14.5%] right-[12.5%]" : "inset-x-[13.5%]"
+          }`}
         >
-          <span aria-hidden="true" className="text-[19px] font-bold leading-none tracking-[-0.03em]">in</span>
-        </a>
-      ) : null}
-    </article>
-  );
-}
-
-function LinkCard({ link }) {
-  return (
-    <Link
-      href={link.href}
-      className={`director-side group relative block min-h-[210px] rounded-[24px] lg:min-h-0 ${FOCUS} ${link.place} ${link.image ? "" : "overflow-hidden bg-[#D9EDFB] transition-colors duration-300 hover:bg-[#CFE6F6]"}`}
-    >
-      {link.image ? (
-        <>
-          <span className="absolute inset-0 block overflow-hidden rounded-[24px] bg-[#0B5C97]">
-            <Image
-              src={link.image}
-              alt=""
-              fill
-              unoptimized
-              sizes="(max-width: 1023px) 50vw, 300px"
-              className={`motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-hover:scale-105 ${link.cutout ? "object-contain p-4 pb-16" : "object-cover"}`}
-            />
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#06192A]/90 via-[#06192A]/35 to-transparent"
-            />
-          </span>
-
-          <span className="absolute left-4 top-4 rounded-full bg-[#06192A]/65 px-3 py-1.5 text-[13px] leading-none text-white">
-            {link.label}
-          </span>
-          <span className="absolute bottom-4 left-4 right-[84px] text-[clamp(18px,1.5vw,24px)] font-medium leading-[1.15] tracking-[-0.025em] text-white">
-            {link.title}
-          </span>
-        </>
-      ) : (
-        <div className="flex h-full flex-col items-start px-4 pt-4 pb-[76px] sm:px-5 sm:pt-5">
-          <span className="text-[13px] font-semibold tracking-wide text-[#0079CF]">
-            {link.label}
-          </span>
-          <h3 className="mt-3 text-[clamp(23px,2vw,32px)] font-semibold leading-[1.15] tracking-[-0.035em] text-[#0D293D]">
-            {link.title}
-          </h3>
-          <p className="mt-2 max-w-[28ch] text-sm leading-relaxed text-[#456075]">
-            {link.description}
-          </p>
+          <h3 className="whitespace-nowrap text-[7.1cqw] font-extrabold leading-[1.2]">{director.name}</h3>
+          <p className="text-[5.1cqw] leading-[1.35] text-[#142F4E]">{director.role}</p>
+          <span className="mt-[1.2cqw] h-[1.1cqw] w-[18cqw] rounded-full bg-[#EAA91F]" />
         </div>
-      )}
-
-      {/* Arrow, set into its own cut-out */}
-      <span className="absolute -bottom-px -right-px rounded-tl-[34px] bg-[var(--page)] pl-2.5 pt-2.5">
-        <Curve className="-top-6 right-0" corner="bottom right" />
-        <Curve className="-left-6 bottom-0" corner="bottom right" />
-        <span className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#D9EDFB] text-[#0D293D] transition-colors duration-300 group-hover:bg-[#0079CF] group-hover:text-white">
-          <ArrowUpRight
-            size={21}
-            strokeWidth={1.6}
-            aria-hidden="true"
-            className="motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:rotate-45"
-          />
-        </span>
-      </span>
-    </Link>
+      </div>
+      <svg
+        className={`pointer-events-none absolute inset-0 h-full w-full fill-[#0A5796] ${side === "right" ? "-scale-x-100" : ""}`}
+        viewBox="0 0 466 466"
+        aria-hidden="true"
+      >
+        <path d="M148 444 A228 228 0 0 1 66 389 Q96 438 148 444Z" />
+      </svg>
+    </article>
   );
 }
 
 export default function DirectorsSection() {
   const sectionRef = useRef(null);
 
-  // Entrance: the portraits open upwards, then the names slot into place.
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
 
@@ -213,23 +131,10 @@ export default function DirectorsSection() {
       "(prefers-reduced-motion: no-preference)",
       () => {
         gsap
-          .timeline({
-            scrollTrigger: { trigger: ".director-grid", start: "top 75%", once: true },
-          })
-          .fromTo(
-            ".director-photo",
-            { clipPath: "inset(100% 0% 0% 0% round 28px)" },
-            {
-              clipPath: "inset(0% 0% 0% 0% round 28px)",
-              duration: 1.2,
-              stagger: 0.14,
-              ease: "power4.inOut",
-              clearProps: "clipPath",
-            },
-            0
-          )
-          .from(".director-name", { opacity: 0, x: -18, duration: 0.6, stagger: 0.14, ease: "power3.out" }, 0.85)
-          .from(".director-side", { opacity: 0, duration: 0.8, stagger: 0.08, ease: "power1.out" }, 0.5);
+          .timeline({ scrollTrigger: { trigger: sectionRef.current, start: "top 75%", once: true } })
+          .from("[data-anim=head]", { opacity: 0, y: 16, duration: 0.6, ease: "power3.out" })
+          .from("[data-anim=person]", { opacity: 0, y: 30, duration: 0.8, stagger: 0.12, ease: "power3.out" }, 0.15)
+          .from("[data-anim=side]", { opacity: 0, duration: 0.7, stagger: 0.08 }, 0.35);
       },
       sectionRef
     );
@@ -241,41 +146,99 @@ export default function DirectorsSection() {
     <section
       ref={sectionRef}
       aria-labelledby="directors-heading"
-      className="overflow-hidden bg-[var(--page)] px-4 py-12 text-[#0D293D] sm:px-8 sm:py-12"
-      style={{ "--page": "#F3F8FC" }} // section and cut-out colour
+      className="overflow-hidden bg-gradient-to-b from-white to-[#F1F7FD] text-[#08305C]"
     >
-      <div className="mx-auto max-w-[1560px]">
-        <h2
-          id="directors-heading"
-          className="mb-6 text-[clamp(38px,4.6vw,76px)] font-semibold leading-[1.04] tracking-[-0.05em] sm:mb-9"
-        >
-          Meet our directors
-        </h2>
+      <div className="mx-auto max-w-[1905px] [container-type:inline-size]">
+        <div className="relative flex flex-col items-center gap-7 px-4 py-10 lg:block lg:h-[calc(825*var(--u))] lg:p-0 lg:[--u:calc(100cqw/1905)]">
+          <svg className="pointer-events-none absolute left-0 top-0 w-[110px] lg:w-[calc(320*var(--u))]" viewBox="0 0 320 230" aria-hidden="true">
+            <path fill="#1686C9" d="M0 0H292C215 25 120 90 0 165Z" />
+            <path fill="#073B70" d="M0 0H195C150 80 85 165 0 222Z" />
+            <path fill="none" stroke="#fff" strokeWidth="7" d="M0 150C105 130 185 40 305 0" />
+            <path fill="none" stroke="#E9B949" strokeWidth="2.500" d="M0 146C105 126 185 37 298 0" />
+          </svg>
 
-        <div className="director-grid grid gap-4 md:gap-5 lg:grid-cols-[0.68fr_1fr_1fr_0.68fr] lg:grid-rows-2">
-          <div className="director-side mb-3 flex flex-col items-start lg:col-start-4 lg:row-start-1 lg:mb-0 lg:pl-1">
-            <p className="max-w-[48ch] text-[16px] leading-[1.6] text-[#456075] lg:text-[clamp(15px,1.15vw,18px)]">
-              Aanya Enterprises supplies high-quality raw materials and chemical
-              solutions for a wide range of industries.
-            </p>
-            <Link
-              href="/contact"
-              className={`mt-5 inline-flex h-12 items-center rounded-full bg-[#0D293D] px-7 text-[15px] font-semibold text-white transition-colors duration-300 hover:bg-[#0079CF] ${FOCUS}`}
+          <header data-anim="head" className="relative text-center lg:absolute lg:inset-x-0 lg:top-[calc(14*var(--u))]">
+            <p className="flex items-center justify-center gap-3.5 text-[13px] font-bold uppercase tracking-[0.32em] before:h-[3px] before:w-12 before:bg-[#EAA91F] before:content-[''] after:h-[3px] after:w-12 after:bg-[#EAA91F] after:content-[''] lg:before:h-[calc(4*var(--u))] lg:before:w-[calc(92*var(--u))] lg:after:h-[calc(4*var(--u))] lg:after:w-[calc(92*var(--u))] lg:gap-[calc(24*var(--u))] lg:text-[length:calc(22*var(--u))] lg:leading-[calc(32*var(--u))]">Leadership</p>
+            <h2
+              id="directors-heading"
+              className="text-[length:clamp(32px,8vw,56px)] font-extrabold leading-[1.2] tracking-[-0.02em] lg:whitespace-nowrap lg:text-[length:calc(77.5*var(--u))] lg:leading-[calc(76*var(--u))]"
             >
-              Contact us
+              Meet Our <span className="text-[#0B5FA8]">Directors</span>
+            </h2>
+            <p className="mx-auto max-w-[520px] text-base leading-normal text-[#142F4E] lg:max-w-none lg:text-[length:calc(21*var(--u))] lg:leading-[calc(30*var(--u))]">
+              Experienced leadership driving our commitment to quality, reliability and long-term partnerships.
+            </p>
+          </header>
+
+          <div
+            data-anim="side"
+            className="w-full max-w-[420px] rounded-[56px_24px_24px_24px] border-[1.5px] border-[#B5D9F4] bg-gradient-to-br from-white to-[#EDF6FE] p-7 lg:absolute lg:left-[calc(53*var(--u))] lg:top-[calc(229*var(--u))] lg:h-[calc(337*var(--u))] lg:w-[calc(428*var(--u))] lg:max-w-none lg:rounded-[calc(76*var(--u))_calc(30*var(--u))_calc(30*var(--u))] lg:px-[calc(32*var(--u))] lg:py-[calc(28*var(--u))]"
+          >
+            <Building2 className="h-16 w-16 text-[#1479C9] lg:h-[calc(84*var(--u))] lg:w-[calc(84*var(--u))]" strokeWidth={1.6} aria-hidden="true" />
+            <h3 className="mt-2 text-3xl font-extrabold lg:mt-[calc(12*var(--u))] lg:whitespace-nowrap lg:text-[length:calc(37*var(--u))] lg:leading-[calc(46*var(--u))]">
+              <span className="text-[#0B6BBA]">Aanya</span> Enterprises
+            </h3>
+            <span className="mb-4 mt-2.5 block h-1 w-[72px] rounded-full bg-[#EAA91F] lg:mb-[calc(18*var(--u))] lg:mt-[calc(8*var(--u))] lg:h-[calc(5*var(--u))] lg:w-[calc(84*var(--u))]" />
+            <p className="text-[17px] leading-normal text-[#142F4E] lg:text-[length:calc(22*var(--u))] lg:leading-[calc(32*var(--u))]">Supplies high-quality raw materials and chemical solutions for a wide range of industries.</p>
+          </div>
+
+          <div className="relative flex w-full flex-wrap justify-center gap-6 lg:static lg:block">
+            <Portrait director={DIRECTORS[0]} side="left" />
+            <Portrait director={DIRECTORS[1]} side="right" />
+            <span
+              className="absolute z-10 hidden items-center justify-center rounded-full bg-white [box-shadow:0_0_0_calc(12*var(--u))_rgba(255,255,255,0.55),0_calc(6*var(--u))_calc(24*var(--u))_rgba(5,40,80,0.25)] lg:left-[calc(895*var(--u))] lg:top-[calc(349*var(--u))] lg:flex lg:h-[calc(121*var(--u))] lg:w-[calc(121*var(--u))]"
+              aria-hidden="true"
+            >
+              <Users className="lg:h-[calc(66*var(--u))] lg:w-[calc(66*var(--u))]" strokeWidth={1.7} />
+            </span>
+          </div>
+
+          <ul className="w-full max-w-[420px] lg:absolute lg:left-[calc(1455*var(--u))] lg:top-[calc(191*var(--u))] lg:w-[calc(390*var(--u))] lg:max-w-none">
+            {FEATURES.map((feature) => (
+              <li
+                key={feature.title}
+                data-anim="side"
+                className={`flex gap-5 border-b border-[#D5E3F0] py-4 lg:h-[calc(133*var(--u))] lg:items-start lg:gap-[calc(22*var(--u))] lg:py-4 ${feature.offset}`}
+              >
+                <span className="flex h-[68px] w-[68px] flex-none items-center justify-center rounded-2xl bg-[#E3F1FC] text-[#0F6CBD] lg:h-[calc(90*var(--u))] lg:w-[calc(92*var(--u))] lg:rounded-[calc(20*var(--u))] [&>svg]:h-[62%] [&>svg]:w-[62%]">{feature.icon}</span>
+                <div>
+                  <h3 className="text-lg font-extrabold lg:mt-[calc(3*var(--u))] lg:whitespace-nowrap lg:text-[length:calc(23*var(--u))] lg:leading-[calc(30*var(--u))]">{feature.title}</h3>
+                  <p className="mt-1 text-[15px] leading-[1.4] text-[#142F4E] lg:mt-[calc(3*var(--u))] lg:whitespace-nowrap lg:text-[length:calc(19.5*var(--u))] lg:leading-[calc(26*var(--u))]">
+                    {feature.lines[0]} <br />
+                    {feature.lines[1]}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div
+            data-anim="side"
+            className="relative flex w-full flex-col items-center gap-[18px] rounded-[32px] bg-[linear-gradient(100deg,#063561,#0A4C86_50%,#052C52)] px-5 py-7 text-center text-white lg:absolute lg:left-[calc(87*var(--u))] lg:top-[calc(670*var(--u))] lg:block lg:h-[calc(149*var(--u))] lg:w-[calc(1735*var(--u))] lg:rounded-[calc(44*var(--u))] lg:p-0 lg:text-left"
+          >
+            <Link
+              href="/industries"
+              className={`lg:absolute lg:left-[calc(116*var(--u))] lg:top-[calc(27*var(--u))] lg:whitespace-nowrap lg:pl-[calc(36*var(--u))] lg:before:absolute lg:before:left-0 lg:before:top-0 lg:before:h-[calc(96*var(--u))] lg:before:w-[calc(7*var(--u))] lg:before:rounded-full lg:before:bg-[#EAA91F] lg:before:content-[''] ${FOCUS}`}
+            >
+              <h3 className="text-2xl font-extrabold lg:text-[length:calc(33*var(--u))] lg:leading-[calc(36*var(--u))]">Who We Supply</h3>
+              <p className="mt-1.5 text-[15px] leading-normal lg:text-[length:calc(22*var(--u))] lg:leading-[calc(30*var(--u))]">
+                Paints, inks, plastics, paper and <br />
+                other industrial sectors.
+              </p>
             </Link>
-          </div>
-
-          <div className="flex flex-col gap-4 md:flex-row md:gap-5 lg:col-span-2 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-            {DIRECTORS.map((director) => (
-              <Portrait key={director.id} director={director} />
-            ))}
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5 lg:contents">
-            {LINKS.map((link) => (
-              <LinkCard key={link.id} link={link} />
-            ))}
+            <Link
+              href="/products"
+              className={`text-[22px] font-extrabold lg:absolute lg:left-[calc(604*var(--u))] lg:top-[calc(34*var(--u))] lg:flex lg:h-[calc(82*var(--u))] lg:items-center lg:whitespace-nowrap lg:border-l lg:border-white/60 lg:pl-[calc(86*var(--u))] lg:text-[length:calc(31*var(--u))] ${FOCUS}`}
+            >
+              Our Products
+            </Link>
+            <Link
+              href="/products/titanium-dioxide"
+              className={`relative block h-40 w-60 lg:absolute lg:bottom-0 lg:left-[calc(930*var(--u))] lg:h-[calc(185*var(--u))] lg:w-[calc(290*var(--u))] ${FOCUS}`}
+              aria-label="Titanium Dioxide"
+            >
+              <Image src={PRODUCT_IMAGE} alt="" fill unoptimized sizes="300px" style={{ objectFit: "contain", objectPosition: "center bottom" }} />
+            </Link>
           </div>
         </div>
       </div>

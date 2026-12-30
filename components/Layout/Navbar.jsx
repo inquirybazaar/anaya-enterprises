@@ -150,9 +150,8 @@ export default function Navbar({
           <Suspense fallback={null}>
             <CloseOnNavigate onNavigate={setMenuOpen} />
           </Suspense>
-          <div className="flex  items-center justify-between gap-4 rounded-full bg-white px-4 py-3 md:py-1 text-ink shadow-[0_8px_30px_rgba(0,0,0,0.08)] sm:px-6 xl:px-8">
+          <div className="flex  items-center justify-between gap-4 rounded-full bg-white px-4 py-8 md:py-4 text-ink shadow-[0_8px_30px_rgba(0,0,0,0.08)] sm:px-6 xl:px-8">
 
-            {/* Logo */}
             <Link href="/" aria-label="Aanya Enterprises home" className="relative block h-10 w-[130px] shrink-0 md:h-17 sm:w-[185px]">
               <Image
                 unoptimized
