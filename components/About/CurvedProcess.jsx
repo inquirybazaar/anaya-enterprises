@@ -257,7 +257,7 @@ export default function CurvedProcess({ quoteHref = "/contact" }) {
           <div className="process-fade mt-7">
             <Link
               href={quoteHref}
-              className="inline-flex items-center justify-center rounded-xl bg-gold px-9 py-3.5 text-sm font-medium text-white shadow-[0_14px_26px_-10px_rgba(0,150,255,0.65)] transition-colors duration-300 hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              className="inline-flex items-center justify-center rounded-xl bg-gold px-9 py-3.5 text-sm font-medium text-white shadow-[0_14px_26px_-10px_rgba(0,150,255,0.65)] transition-colors duration-300 hover:bg-[#123F6E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
               Get a Quote
             </Link>

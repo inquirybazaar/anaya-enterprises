@@ -335,7 +335,7 @@ function EnquiryForm({ endpoint }) {
             <button
               type="submit"
               disabled={loading}
-              className="group inline-flex min-h-[48px] items-center justify-center gap-3 rounded-full bg-primary px-7 py-3 text-sm font-bold text-white transition-colors duration-300 hover:bg-primary-dark hover:text-white disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-3 rounded-full bg-primary px-7 py-3 text-sm font-bold text-white transition-colors duration-300 hover:bg-[#123F6E] hover:text-white disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
               {loading ? "Sending..." : "Send Enquiry"}
               {loading ? (

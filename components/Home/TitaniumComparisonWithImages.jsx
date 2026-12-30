@@ -310,7 +310,7 @@ function GradePanel({
                 border-[#0D293D]
                 text-[#0D293D]
 
-                hover:bg-[#0D293D]
+                hover:bg-[#123F6E]
                 hover:text-white
                 focus-visible:outline-[#0D293D]
               `

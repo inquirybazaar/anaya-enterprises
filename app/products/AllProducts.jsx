@@ -274,7 +274,7 @@ function CategorySlider({ active, onSelect }) {
   };
 
   const arrowClass =
-    "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/50 bg-primary text-white transition-colors hover:bg-primary-dark hover:text-white disabled:cursor-default disabled:bg-surface disabled:text-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+    "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/50 bg-primary text-white transition-colors hover:bg-[#123F6E] hover:text-white disabled:cursor-default disabled:bg-surface disabled:text-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
   return (
     <div
@@ -365,7 +365,7 @@ function ProductCard({ product }) {
       <div className="absolute bottom-5 right-2 mt-1 flex justify-end">
         <span
           aria-hidden="true"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white transition-colors duration-300 group-hover:bg-primary-dark group-hover:text-white"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white transition-colors duration-300 group-hover:bg-[#123F6E] group-hover:text-white"
         >
           <ArrowUpRight size={19} strokeWidth={2} />
         </span>
@@ -450,7 +450,7 @@ export default function AllProductsPage() {
                   <button
                     type="button"
                     onClick={() => setActiveCategory("all")}
-                    className="mt-4 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
+                    className="mt-4 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#123F6E]"
                   >
                     Show All Products
                   </button>

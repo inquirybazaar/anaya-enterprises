@@ -174,7 +174,7 @@ export default function Hero({
 
       <Link
         href="/products"
-        className="group inline-flex items-center gap-3 rounded-lg bg-gold px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-primary-dark"
+        className="group inline-flex items-center gap-3 rounded-lg bg-gold px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#123F6E]"
       >
         Explore Products
 
@@ -207,7 +207,7 @@ export default function Hero({
                 </div>
               ))}
             </div>
-            <button type="button" onClick={toggleVideo} aria-label={playing ? "Pause background video" : "Play background video"} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/50 bg-ink/40 text-white transition-colors hover:bg-primary hover:text-white sm:h-12 sm:w-12">
+            <button type="button" onClick={toggleVideo} aria-label={playing ? "Pause background video" : "Play background video"} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/50 bg-ink/40 text-white transition-colors hover:bg-[#123F6E] hover:text-white sm:h-12 sm:w-12">
               {playing ? <Pause size={20} /> : <Play size={20} />}
             </button>
           </div>

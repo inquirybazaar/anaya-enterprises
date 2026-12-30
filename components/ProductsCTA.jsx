@@ -113,7 +113,7 @@ export default function ProductsCTA({
 
         <Link
           href={href}
-          className="cta-button group mt-7 inline-flex items-center justify-center gap-3 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-primary-dark hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          className="cta-button group mt-7 inline-flex items-center justify-center gap-3 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#123F6E] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           {buttonText}
           <ArrowRight

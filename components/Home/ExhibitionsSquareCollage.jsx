@@ -101,7 +101,7 @@ export default function ExhibitionsSquareCollage() {
                         className="object-cover"
                       />
                       {showMore && (
-                        <span className="absolute inset-0 flex items-center justify-center bg-[#0D293D]/60 text-xl font-semibold text-white">
+                        <span className="absolute inset-0 flex items-center justify-center bg-[#123F6E] text-xl font-semibold text-white">
                           +{hiddenCount}
                         </span>
                       )}

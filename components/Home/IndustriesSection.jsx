@@ -433,7 +433,7 @@ export default function IndustriesSection() {
                       <Link
                         href={industry.href}
                         aria-label={`Explore ${industry.title} industry`}
-                        className={`absolute left-5 z-20 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-white text-ink transition-all duration-500 hover:rotate-12 hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:left-6 sm:h-[48px] sm:w-[48px] xl:left-7 xl:h-[54px] xl:w-[54px] ${
+                        className={`absolute left-5 z-20 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-white text-ink transition-all duration-500 hover:rotate-12 hover:bg-[#123F6E] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:left-6 sm:h-[48px] sm:w-[48px] xl:left-7 xl:h-[54px] xl:w-[54px] ${
                           alternate
                             ? "bottom-5 sm:bottom-6 xl:bottom-7"
                             : "top-5 sm:top-6 xl:top-7"
