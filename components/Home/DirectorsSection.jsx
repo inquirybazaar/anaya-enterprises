@@ -146,7 +146,7 @@ export default function DirectorsSection() {
     <section
       ref={sectionRef}
       aria-labelledby="directors-heading"
-      className="overflow-hidden bg-gradient-to-b from-white to-[#F1F7FD] text-[#08305C] py-6"
+      className="overflow-hidden bg-gradient-to-b from-white to-[#F1F7FD] text-[#08305C] py-16"
     >
       <div className="mx-auto max-w-[1905px] [container-type:inline-size]">
         <div className="relative flex flex-col items-center gap-7 px-4 py-10 lg:block lg:h-[calc(825*var(--u))] lg:p-0 lg:[--u:calc(100cqw/1905)]">
