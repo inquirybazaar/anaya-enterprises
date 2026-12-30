@@ -668,7 +668,7 @@ export default function SingleProductPage({
 
   return (
     <main ref={pageRef} className="bg-white text-ink">
-      <div className="mx-auto max-w-[1500px]  px-4 py-7 sm:px-[4%] sm:pt-30">
+      <div className="mx-auto max-w-[1500px]  px-4 py-12 sm:px-[4%] sm:pt-38">
         <ProductHero
           product={product}
           images={images}
