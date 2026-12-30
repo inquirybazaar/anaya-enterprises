@@ -1,301 +1,167 @@
 "use client";
 
-import { Suspense, useId, useLayoutEffect, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Roboto } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, A11y } from "swiper/modules";
-import {
-  Mountain, Layers3, FlaskConical, Hexagon, Gem, Boxes,
-  Sparkles, ChevronLeft, ChevronRight, Pause, Play,
-} from "lucide-react";
-import "swiper/css";
-import "swiper/css/pagination";
+import { ArrowRight } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const roboto = Roboto({ subsets: ["latin"], weight: ["400", "500", "700"] });
+
+// Order matches the layout: the first item is the large featured card.
 const CATEGORIES = [
-  {
-    title: "Titanium",
-    description: "High-performance TiO₂ for paints, plastics, inks and more.",
-    image: "/categories/titanium.png",
-    href: "/products/titanium-dioxide",
-    icon: Mountain,
-  },
-  {
-    title: "Wax",
-    description: "Premium waxes for coatings, printing, packaging and PVC.",
-    image: "/categories/wax.png",
-    href: "/products/wax",
-    icon: Layers3,
-  },
-  {
-    title: "OB",
-    description: "Optical brighteners for plastics, textiles, paper and detergents.",
-    image: "/categories/ob.png",
-    href: "/products/optical-brightener",
-    icon: FlaskConical,
-  },
-  {
-    title: "Lithopone",
-    description: "A versatile white pigment for paints, plastics, rubber and inks.",
-    image: "/categories/lithopone.png",
-    href: "/products/lithopone",
-    icon: Hexagon,
-  },
-  {
-    title: "Calcium",
-    description: "Calcium carbonate for fillers, coatings, plastics and paper.",
-    image: "/categories/calcium.png",
-    href: "/products/calcium-carbonate",
-    icon: Gem,
-  },
-  {
-    title: "Barium",
-    description: "Barium sulphate for industrial coatings, plastics and fillers.",
-    image: "/categories/barium.png",
-    href: "/products/barium-sulphate",
-    icon: Boxes,
-  },
-  {
-    title: "Aluminium Powder",
-    description: "Metallic powder for specialist coatings and industrial applications.",
-    image: "/categories/aluminium-powder.png",
-    href: "/products/aluminium-powder",
-    icon: Sparkles,
-  },
+  { title: "Wax", description: "Premium waxes for coatings, printing, packaging and PVC.", image: "/categories/wax.png", href: "/products/wax" },
+  { title: "Titanium", description: "High-performance TiO₂ for paints, plastics, inks and more.", image: "/categories/titanium.png", href: "/products/titanium-dioxide" },
+  { title: "OB", description: "Optical brighteners for plastics, textiles, paper and detergents.", image: "/categories/ob.png", href: "/products/optical-brightener" },
+  { title: "Calcium", description: "Calcium carbonate for fillers, coatings, plastics and paper.", image: "/categories/calcium.png", href: "/products/calcium-carbonate" },
+  { title: "Aluminium Powder", description: "Metallic powder for specialist coatings and industrial applications.", image: "/categories/aluminium-powder.png", href: "/products/aluminium-powder" },
+  { title: "Barium", description: "Barium sulphate for industrial coatings, plastics and fillers.", image: "/categories/barium.png", href: "/products/barium-sulphate" },
+  { title: "Lithopone", description: "A versatile white pigment for paints, plastics, rubber and inks.", image: "/categories/lithopone.png", href: "/products/lithopone" },
 ];
 
-export default function ProductCategories() {
+function CategoryCard({ category, number, featured }) {
+  const { title, description, image, href } = category;
+
+  return (
+    <Link
+      href={href}
+      className={`pc-reveal group relative isolate flex overflow-hidden border-2 border-white bg-gradient-to-br from-white via-[#f6faff] to-[#e3f0fd] shadow-[0_8px_24px_-10px_rgba(20,80,160,0.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a4fc4] ${
+        featured
+          ? "min-h-[520px] rounded-[32px] p-7 md:col-span-2 xl:col-span-1 xl:row-span-3 xl:min-h-0 xl:rounded-[2cqw] xl:p-[2.1cqw]"
+          : "min-h-[220px] rounded-[28px] p-6 xl:min-h-[12cqw] xl:rounded-[1.8cqw] xl:px-[1.9cqw] xl:py-[1.2cqw]"
+      }`}
+    >
+      {/* Blue curved backdrop */}
+      <div
+        aria-hidden="true"
+        className={`absolute -z-10 ${
+          featured
+            ? "-right-[35%] top-[22%] h-[80%] w-[140%] -rotate-[28deg] rounded-[50%] bg-gradient-to-br from-[#3f8fe8] via-[#9cc9f6] to-[#e3f0fd]"
+            : "-right-[14%] top-0 h-[150%] w-[52%] rounded-l-[50%] bg-gradient-to-b from-[#b9d9fa] to-[#e6f2fe]"
+        }`}
+      />
+
+      <div className={`relative z-10 flex flex-col items-start ${featured ? "max-w-[80%] xl:max-w-[62%]" : "max-w-[60%]"}`}>
+        <span aria-hidden="true" className="flex items-center gap-3 xl:gap-[0.9cqw]">
+          <span className={`rounded-full bg-gradient-to-r from-[#0a3d91] to-[#0a5bc8] font-bold text-white ${featured ? "px-5 py-1.5 text-[18px] xl:px-[1.2cqw] xl:py-[0.3cqw] xl:text-[1.15cqw]" : "px-3.5 py-0.5 text-[14px] xl:px-[0.85cqw] xl:py-[0.1cqw] xl:text-[0.9cqw]"}`}>
+            {number}
+          </span>
+          <span className="h-[3px] w-8 rounded-full bg-[#0a4fc4] xl:w-[2cqw]" />
+        </span>
+
+        <h3 className={`font-bold leading-[1.1] tracking-[-0.02em] text-[#06184a] ${featured ? "mt-5 text-[64px] xl:mt-[1.6cqw] xl:text-[5.2cqw]" : "mt-2 text-[26px] xl:mt-[0.6cqw] xl:text-[1.85cqw]"}`}>
+          {title}
+        </h3>
+        <p className={`text-[#24365f] ${featured ? "mt-4 max-w-[320px] text-[18px] leading-[1.4] xl:mt-[1.2cqw] xl:max-w-none xl:text-[1.3cqw]" : "mt-2 text-[14px] leading-[1.35] xl:mt-[0.4cqw] xl:text-[0.98cqw]"}`}>
+          {description}
+        </p>
+
+        <span className={`flex items-center gap-3 font-bold text-[#06184a] ${featured ? "mt-7 text-[17px] xl:mt-[2.2cqw] xl:gap-[1.1cqw] xl:text-[1.15cqw]" : "mt-4 text-[14px] xl:mt-[0.8cqw] xl:gap-[0.9cqw] xl:text-[0.93cqw]"}`}>
+          <span className={`flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0a5bc8] to-[#062a6e] text-white transition-transform motion-safe:group-hover:translate-x-1 ${featured ? "h-12 w-12 xl:h-[2.9cqw] xl:w-[2.9cqw]" : "h-9 w-9 xl:h-[2.2cqw] xl:w-[2.2cqw]"}`}>
+            <ArrowRight aria-hidden="true" className="h-1/2 w-1/2" />
+          </span>
+          Explore {title}
+        </span>
+      </div>
+
+      {/* Podium under the featured bag */}
+      {featured && (
+        <div aria-hidden="true" className="absolute -right-[4%] bottom-0 h-[14%] w-[76%]">
+          <div className="absolute inset-x-0 bottom-0 top-[30%] bg-gradient-to-r from-[#d5e6f8] via-white to-[#c4dbf4]" />
+          <div className="absolute inset-x-0 top-0 h-[60%] rounded-[50%] bg-white shadow-[0_3px_8px_rgba(20,80,160,0.15)]" />
+        </div>
+      )}
+
+      <div
+        className={`pointer-events-none absolute ${
+          featured
+            ? "bottom-[8%] right-[3%] h-[48%] w-[62%] xl:h-[56%]"
+            : "bottom-[5%] right-[3%] h-[88%] w-[34%]"
+        }`}
+      >
+        <Image
+          unoptimized
+          fill
+          src={image}
+          alt={`${title} product packaging`}
+          className="object-contain object-bottom drop-shadow-[0_8px_8px_rgba(6,24,74,0.2)] transition-transform duration-500 motion-safe:group-hover:scale-105"
+        />
+      </div>
+    </Link>
+  );
+}
+
+export default function ProductCategories({ headerImage = "/industry.png" }) {
   const sectionRef = useRef(null);
-  const swiperRef = useRef(null);
   const headingId = useId();
-  const [isPlaying, setIsPlaying] = useState(false);
 
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
-
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 85%",
-          once: true,
-        },
-      });
-
-      tl.from(".pc-line", {
-        scaleX: 0, duration: 0.65, stagger: 0.1, ease: "power3.out",
-      })
-        .from(".pc-eyebrow", {
-          autoAlpha: 0, y: 12, duration: 0.5,
-        }, "-=0.4")
-        .from(".pc-heading", {
-          yPercent: 110, duration: 0.95, ease: "power4.out",
-        }, "-=0.3")
-        .from(".pc-description", {
-          autoAlpha: 0, y: 20, duration: 0.65,
-        }, "-=0.5")
-        .from(".pc-slider-reveal", {
-          autoAlpha: 0, y: 45, duration: 0.85, ease: "power3.out",
-        }, "-=0.35");
-    }, sectionRef);
-
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const reduce = () => {
-      if (mq.matches) swiperRef.current?.autoplay?.stop();
-    };
-    mq.addEventListener("change", reduce);
-    return () => {
-      mm.revert();
-      mq.removeEventListener("change", reduce);
-    };
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        gsap.from(".pc-reveal", {
+          autoAlpha: 0,
+          y: 24,
+          duration: 0.7,
+          stagger: 0.07,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: { trigger: sectionRef.current, start: "top 80%", once: true },
+        });
+      },
+      sectionRef
+    );
+    return () => mm.revert();
   }, []);
-
-  function toggleAutoplay() {
-    const swiper = swiperRef.current;
-    if (!swiper || swiper.destroyed) return;
-    if (swiper.autoplay.running) swiper.autoplay.stop();
-    else swiper.autoplay.start();
-  }
 
   return (
     <section
       ref={sectionRef}
       aria-labelledby={headingId}
-      className="overflow-hidden bg-white py-6 sm:py-12"
+      className={`${roboto.className} overflow-hidden bg-gradient-to-b from-white to-[#eaf4fe] py-16`}
     >
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-8 lg:px-12 xl:px-16">
-        {/* Section heading */}
-        <div className="mx-auto mb-9 max-w-[1300px] text-center lg:mb-12">
-          <div className="mb-4 flex items-center justify-center gap-3 sm:gap-5">
-            <span className="pc-line h-[2px] w-8 origin-right bg-gold sm:w-16" />
-            <span className="pc-eyebrow text-sm font-semibold text-gold-dark sm:text-lg">
-              Our Product Categories
-            </span>
-            <span className="pc-line h-[2px] w-8 origin-left bg-gold sm:w-16" />
+      <div className="w-full [container-type:inline-size]">
+        <header className="relative px-5 pb-8 pt-10 sm:px-8 xl:h-[13.7cqw] xl:px-[3.9cqw] xl:pb-0 xl:pt-[1.8cqw]">
+          <div
+            aria-hidden="true"
+            className="absolute -top-16 bottom-0 right-0 hidden w-[48.5%] [mask-image:linear-gradient(to_right,transparent,black_18%)] lg:block"
+          >
+            <Image unoptimized fill src={headerImage} alt="" className="object-cover object-right-top" />
           </div>
-          <div className="overflow-hidden pb-2">
-            <h2
-              id={headingId}
-              className="pc-heading text-[34px] font-bold leading-[1.12] tracking-[-0.045em] text-ink sm:text-[46px] lg:text-[56px] xl:text-[62px]"
-            >
-              Wide Range of{" "}
-              <span className="text-gold">Industrial Materials</span>
+
+          <div className="pc-reveal relative lg:max-w-[55%]">
+            <div className="flex items-center gap-4 xl:gap-[1cqw]">
+              <span aria-hidden="true" className="h-[3px] w-12 rounded-full bg-[#0a4fc4] xl:w-[2.8cqw]" />
+              <span className="text-[14px] font-bold uppercase tracking-[0.04em] text-[#06184a] xl:text-[1.05cqw]">
+                Explore by category
+              </span>
+            </div>
+            <h2 id={headingId} className="mt-3 text-[34px] font-bold leading-[1.08] tracking-[-0.02em] text-[#06184a] sm:text-[46px] xl:mt-[0.6cqw] xl:text-[3cqw]">
+              Find the right materials{" "}
+              <span className="block text-[#0a4fc4]">for every application</span>
             </h2>
+            <p className="mt-3 text-[15px] text-[#24365f] sm:text-[17px] xl:mt-[0.6cqw] xl:text-[1.2cqw]">
+              Discover our key product categories for diverse industrial and manufacturing needs.
+            </p>
           </div>
-          <p className="pc-description mx-auto mt-3 max-w-[1000px] text-[15px] leading-relaxed text-muted sm:text-[17px] lg:text-[19px]">
-            A comprehensive portfolio of high-quality chemical and mineral
-            products for diverse industrial applications.
-          </p>
-        </div>
+        </header>
 
-        {/* Product carousel */}
-        <div className="pc-slider-reveal relative">
-          {/* Swiper reads the current time while rendering, so it cannot be prerendered */}
-          <Suspense fallback={<div aria-hidden="true" className="h-[462px]" />}>
-            <Swiper
-              modules={[Autoplay, Pagination, A11y]}
-              onSwiper={(swiper) => {
-                swiperRef.current = swiper;
-                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                  swiper.autoplay.stop();
-                }
-                setIsPlaying(swiper.autoplay.running);
-              }}
-              onAutoplayStart={() => setIsPlaying(true)}
-              onAutoplayStop={() => setIsPlaying(false)}
-              slidesPerView={1}
-              spaceBetween={14}
-              speed={750}
-              rewind
-              grabCursor
-              autoplay={{
-                delay: 4000,
-                disableOnInteraction: false,
-                pauseOnMouseEnter: true,
-              }}
-              pagination={{ clickable: true }}
-              breakpoints={{
-                540: { slidesPerView: 2, spaceBetween: 16 },
-                900: { slidesPerView: 3, spaceBetween: 18 },
-                1200: { slidesPerView: 4, spaceBetween: 16 },
-                1536: { slidesPerView: 4, spaceBetween: 20 },
-              }}
-              className="pc-swiper"
-            >
-              {CATEGORIES.map((category, index) => {
-                const Icon = category.icon;
-                const alternate = index % 2 !== 0;
-                return (
-                  <SwiperSlide key={category.title}>
-                    <Link
-                      href={category.href}
-                      aria-label={`Explore ${category.title}`}
-                      className={`pc-card group relative isolate flex h-full min-h-[420px] flex-col overflow-hidden rounded-[28px] p-6 transition-colors duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-primary-dark sm:rounded-[30px]   ${
-                        alternate ? "bg-surface hover:bg-soft" : "bg-soft hover:bg-tint"
-                      }`}
-                    >
-                      {/* Rounded lower colour field, matching the reference */}
-                      <div
-                        aria-hidden="true"
-                        className={`pointer-events-none absolute -bottom-[32%] -right-[48%] -z-10 h-[74%] w-[190%] -rotate-[22deg] rounded-[50%] ${
-                          alternate ? "bg-tint" : "bg-tint"
-                        }`}
-                      />
-                      <div className="relative z-10">
-                       
-                        <h3 className="text-[27px] font-bold leading-tight tracking-[-0.035em] text-ink xl:text-[32px]">
-                          {category.title}
-                        </h3>
-                        <p className="mt-2 text-[14px] leading-4 text-muted md:text-[14px]">
-                          {category.description}
-                        </p>
-                      </div>
-                      {/* Independent transparent product bag asset */}
-                      <div className="relative -mx-3 mt-auto h-[245px] sm:h-[260px] xl:h-[280px]">
-                        <Image
-                          unoptimized
-                          src={`${category.image}`}
-                          alt={`${category.title} product packaging`}
-                          fill
-                          sizes="(max-width: 539px) 90vw, (max-width: 899px) 46vw, (max-width: 1199px) 30vw, 24vw"
-                          className="object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.045]"
-                        />
-                      </div>
-                    </Link>
-                  </SwiperSlide>
-                );
-              })}
-            </Swiper>
-          </Suspense>
-
-          {/* Floating side arrows */}
-          <button
-            type="button"
-            aria-label="Previous category"
-            onClick={() => swiperRef.current?.slidePrev()}
-            className="absolute left-0 top-[45%] z-20 flex h-10 w-10 -translate-x-1/3 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-[0_5px_20px_rgba(11,42,66,0.12)] transition-colors hover:bg-primary hover:text-white sm:h-12 sm:w-12 lg:-translate-x-1/2"
-          >
-            <ChevronLeft aria-hidden="true" size={24} strokeWidth={2} />
-          </button>
-          <button
-            type="button"
-            aria-label="Next category"
-            onClick={() => swiperRef.current?.slideNext()}
-            className="absolute right-0 top-[45%] z-20 flex h-10 w-10 translate-x-1/3 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-[0_5px_20px_rgba(11,42,66,0.12)] transition-colors hover:bg-primary hover:text-white sm:h-12 sm:w-12 lg:translate-x-1/2"
-          >
-            <ChevronRight aria-hidden="true" size={24} strokeWidth={2} />
-          </button>
-
-          <div className="mt-1 flex justify-end">
-            <button
-              type="button"
-              onClick={toggleAutoplay}
-              aria-label={isPlaying ? "Pause automatic sliding" : "Resume automatic sliding"}
-              className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-muted hover:bg-soft"
-            >
-              {isPlaying ? <Pause size={13} /> : <Play size={13} />}
-              {isPlaying ? "Pause" : "Play"}
-            </button>
-          </div>
+        <div className="grid gap-4 px-5 pb-10 sm:px-8 md:grid-cols-2 xl:grid-cols-[515fr_512fr_520fr] xl:grid-rows-3 xl:gap-x-[1.3cqw] xl:gap-y-[1.1cqw] xl:pb-[3cqw] xl:pl-[2.7cqw] xl:pr-[2.1cqw] xl:pt-[0.7cqw]">
+          {CATEGORIES.map((category, index) => (
+            <CategoryCard
+              key={category.title}
+              category={category}
+              number={String(index + 1).padStart(2, "0")}
+              featured={index === 0}
+            />
+          ))}
         </div>
       </div>
-
-      <style jsx global>{`
-        .pc-swiper { padding-bottom: 42px; }
-        .pc-swiper .swiper-wrapper { align-items: stretch; }
-        .pc-swiper .swiper-slide { height: auto; display: flex; }
-        .pc-swiper .pc-card { width: 100%; }
-        .pc-swiper .swiper-pagination {
-          bottom: 4px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 4px;
-        }
-        .pc-swiper .swiper-pagination-bullet {
-          width: 11px;
-          height: 11px;
-          border-radius: 30px;
-          background: var(--color-tint);
-          opacity: 1;
-          transition: width 0.35s ease, background 0.35s ease;
-        }
-        .pc-swiper .swiper-pagination-bullet-active {
-          width: 28px;
-          background: var(--color-gold);
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .pc-swiper .swiper-wrapper,
-          .pc-swiper .pc-card,
-          .pc-swiper .pc-card * {
-            transition-duration: 0ms !important;
-          }
-        }
-      `}</style>
     </section>
   );
 }

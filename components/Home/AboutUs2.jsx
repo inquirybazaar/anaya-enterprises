@@ -90,8 +90,9 @@ export default function AboutUs2({
       className={`${poppins.className} overflow-hidden bg-gradient-to-b from-white via-[#F4FAFF] to-[#E3F2FD] text-[#0B2A4A]`}
     >
       <div className="mx-auto max-w-[1906px] [container-type:inline-size]">
-        <div className="relative flex flex-col xl:block xl:h-[31.2cqw]">
-          <div className="relative z-10 px-5 py-10 sm:px-10 xl:absolute xl:left-[4.4cqw] xl:top-[1.9cqw] xl:p-0">
+        {/* Hero: text stays in normal flow, so spacing can grow without clipping */}
+        <div className="relative flex flex-col xl:min-h-[36cqw] xl:justify-center">
+          <div className="relative z-10 px-5 py-12 sm:px-10 sm:py-14 xl:w-[50cqw] xl:py-[3cqw] xl:pl-[4.4cqw] xl:pr-0">
             <div className="about-reveal flex items-center gap-3 xl:gap-[0.85cqw]">
               <span aria-hidden="true" className="h-[5px] w-10 rounded-full bg-[#38B6FF] xl:h-[0.42cqw] xl:w-[2.75cqw]" />
               <span className="text-[13px] font-medium uppercase tracking-[0.02em] sm:text-[15px] xl:text-[1.12cqw]">
@@ -101,20 +102,20 @@ export default function AboutUs2({
 
             <h2
               id={headingId}
-              className="about-reveal mt-4 text-[clamp(30px,7vw,54px)] font-bold leading-[1.12] tracking-[-0.025em] xl:mt-[1cqw] xl:text-[3.25cqw] xl:leading-[1.05]"
+              className="about-reveal mt-5 text-[clamp(30px,7vw,54px)] font-bold leading-[1.12] tracking-[-0.025em] xl:mt-[1.25cqw] xl:text-[3.25cqw] xl:leading-[1.1]"
             >
               Your Trusted Partner in{" "}
               <br className="hidden sm:block" />
               Industrial <em className="text-[#1C9BEF]">Raw Materials.</em>
             </h2>
 
-            <p className="about-reveal mt-4 max-w-[640px] text-[15px] leading-[1.65] text-[#3D5670] sm:text-[17px] xl:mt-[1cqw] xl:w-[36cqw] xl:max-w-none xl:text-[1.16cqw] xl:leading-[1.38]">
+            <p className="about-reveal mt-5 max-w-[640px] text-[15px] leading-[1.65] text-[#3D5670] sm:text-[17px] xl:mt-[1.5cqw] xl:w-[36cqw] xl:max-w-none xl:text-[1.16cqw] xl:leading-[1.6]">
               Aanya Enterprises is a supplier of industrial chemicals and raw
               materials, catering to diverse industries including paints,
               coatings, plastics, paper, printing inks, PVC and rubber.
             </p>
 
-            <div className="about-reveal mt-6 flex flex-wrap gap-3 xl:mt-[1.75cqw] xl:gap-[1.7cqw]">
+            <div className="about-reveal mt-8 flex flex-wrap gap-4 xl:mt-[2.25cqw] xl:gap-[1.25cqw]">
               <Link
                 href={productsHref}
                 className="group inline-flex h-12 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#35B4FA] to-[#1686DB] px-7 text-[15px] font-semibold text-white shadow-[0_8px_18px_-8px_rgba(22,134,219,0.7)] transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B2A4A] xl:h-[3.6cqw] xl:w-[15.2cqw] xl:gap-[0.9cqw] xl:px-0 xl:text-[1.15cqw]"
@@ -124,17 +125,17 @@ export default function AboutUs2({
               </Link>
               <Link
                 href={contactHref}
-                className="inline-flex h-12 items-center justify-center rounded-full border border-[#0B2A4A] bg-white px-8 text-[15px] font-semibold transition-colors hover:bg-[#E5F4FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1686DB] xl:h-[3.5cqw] xl:w-[10.5cqw] xl:px-0 xl:text-[1.15cqw]"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-[#0B2A4A] bg-white px-8 text-[15px] font-semibold transition-colors hover:bg-[#E5F4FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1686DB] xl:h-[3.6cqw] xl:w-[10.5cqw] xl:px-0 xl:text-[1.15cqw]"
               >
                 Contact Us
               </Link>
             </div>
 
-            <ul className="about-reveal m-0 mt-8 grid list-none grid-cols-2 gap-y-5 p-0 sm:flex xl:mt-[2.1cqw]">
+            <ul className="about-reveal m-0 mt-10 grid list-none grid-cols-2 gap-x-4 gap-y-6 p-0 lg:flex lg:gap-0 xl:mt-[2.75cqw]">
               {STATS.map(({ icon: Icon, value, label }) => (
                 <li
                   key={label.join(" ")}
-                  className="flex items-start gap-2.5 border-[#C9DCEC] pr-4 sm:border-l sm:pl-4 sm:first:border-l-0 sm:first:pl-0 xl:gap-[0.75cqw] xl:pl-[1.4cqw] xl:pr-[1.15cqw]"
+                  className="flex items-start gap-3 border-[#C9DCEC] lg:border-l lg:px-5 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0 xl:gap-[0.75cqw] xl:px-[1.25cqw]"
                 >
                   <Icon aria-hidden="true" strokeWidth={1.5} className="mt-1 h-8 w-8 shrink-0 xl:h-[2.35cqw] xl:w-[2.35cqw]" />
                   <p className="m-0 text-[13px] leading-[1.35] xl:whitespace-nowrap xl:text-[0.95cqw]">
@@ -180,23 +181,24 @@ export default function AboutUs2({
           </div>
         </div>
 
-        <div className="px-4 py-6 sm:px-8 xl:pb-[2.2cqw] xl:pl-[2.6cqw] xl:pr-[2.15cqw] xl:pt-0">
-          <div className="about-reveal relative flex flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_10px_30px_-10px_rgba(11,42,74,0.28)] xl:h-[9.8cqw] xl:flex-row xl:rounded-[2.2cqw]">
-            <div className="shrink-0 bg-[#46BDFD] pb-1.5 xl:w-[17.4cqw] xl:rounded-r-[1.4cqw] xl:pb-0 xl:pr-[0.55cqw]">
-              <div className="flex h-full flex-col justify-center bg-gradient-to-br from-[#123F6E] to-[#082747] px-6 py-6 text-white xl:rounded-r-[1.2cqw] xl:py-0 xl:pl-[2.9cqw] xl:pr-0">
+        {/* Why choose us */}
+        <div className="px-5 pb-12 pt-8 sm:px-10 sm:pb-14 xl:px-[2.5cqw] xl:pb-[2.5cqw] xl:pt-[2cqw]">
+          <div className="about-reveal relative flex flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_10px_30px_-10px_rgba(11,42,74,0.28)] xl:min-h-[11cqw] xl:flex-row xl:rounded-[2.2cqw]">
+            <div className="flex shrink-0 flex-col bg-[#46BDFD] pb-1.5 xl:w-[16cqw] xl:rounded-r-[1.4cqw] xl:pb-0 xl:pr-[0.55cqw]">
+              <div className="flex flex-1 flex-col justify-center bg-gradient-to-br from-[#123F6E] to-[#082747] px-6 py-8 text-white sm:px-8 xl:rounded-r-[1.2cqw] xl:py-[1.6cqw] xl:pl-[1.9cqw] xl:pr-0">
                 <h3 className="m-0 text-[28px] font-bold leading-[1.2] xl:text-[1.95cqw]">
                   Why <br className="hidden xl:block" />
                   Choose Us?
                 </h3>
-                <span aria-hidden="true" className="mt-3 h-[5px] w-20 rounded-full bg-[#46BDFD] xl:mt-[0.8cqw] xl:h-[0.4cqw] xl:w-[5.5cqw]" />
+                <span aria-hidden="true" className="mt-4 h-[5px] w-20 rounded-full bg-[#46BDFD] xl:mt-[1cqw] xl:h-[0.4cqw] xl:w-[5.5cqw]" />
               </div>
             </div>
 
-            <ul className="m-0 grid flex-1 list-none gap-y-6 p-5 sm:grid-cols-2 xl:flex xl:items-center xl:justify-between xl:p-0 xl:pl-[2.1cqw] xl:pr-[1.2cqw]">
+            <ul className="m-0 grid flex-1 list-none gap-8 px-6 py-8 sm:grid-cols-2 sm:px-8 xl:flex xl:items-center xl:justify-between xl:gap-[1cqw] xl:px-[1.8cqw] xl:py-[1.6cqw]">
               {REASONS.map(({ icon: Icon, title, text }) => (
                 <li
                   key={title.join(" ")}
-                  className="flex items-center gap-4 xl:gap-[1cqw] xl:border-l xl:border-[#D3E2EF] xl:pl-[1.6cqw] xl:first:border-l-0 xl:first:pl-0"
+                  className="flex items-center gap-4 xl:gap-[1cqw] xl:border-l xl:border-[#D3E2EF] xl:pl-[1.4cqw] xl:first:border-l-0 xl:first:pl-0"
                 >
                   <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-white to-[#E2F2FE] text-[#1C9BEF] shadow-[0_6px_16px_-6px_rgba(11,42,74,0.3)] xl:h-[5.3cqw] xl:w-[5.3cqw] xl:rounded-[1cqw]">
                     <Icon aria-hidden="true" strokeWidth={1.8} className="h-8 w-8 xl:h-[2.9cqw] xl:w-[2.9cqw]" />
@@ -207,7 +209,7 @@ export default function AboutUs2({
                         <span key={line} className="block">{line}</span>
                       ))}
                     </h4>
-                    <p className="m-0 mt-1.5 text-[13px] leading-[1.45] text-[#4A627B] xl:mt-[0.5cqw] xl:whitespace-nowrap xl:text-[0.9cqw]">
+                    <p className="m-0 mt-2 text-[13px] leading-[1.5] text-[#4A627B] xl:mt-[0.6cqw] xl:whitespace-nowrap xl:text-[0.9cqw]">
                       {text.map((line) => (
                         <span key={line} className="xl:block">{line} </span>
                       ))}

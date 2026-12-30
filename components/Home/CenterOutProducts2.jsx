@@ -209,7 +209,7 @@ export default function CenterOutProducts2({
             </p>
           </div>
 
-          <div className="relative h-[200px] bg-gradient-to-r from-[#BBDFFF] to-[#4A90D9] sm:h-[260px] xl:absolute xl:right-0 xl:top-0 xl:h-full xl:w-[59.5cqw] xl:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
+          {/* <div className="relative h-[200px]  sm:h-[260px] xl:absolute xl:right-0 xl:top-0 xl:h-full xl:w-[59.5cqw] xl:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
             <Image
               src={heroImage}
               alt=""
@@ -218,7 +218,7 @@ export default function CenterOutProducts2({
               sizes="(max-width: 1279px) 100vw, 60vw"
               className="object-cover object-left"
             />
-          </div>
+          </div> */}
 
           <ul className="relative z-10 m-0 grid list-none grid-cols-2 gap-y-5 bg-gradient-to-r from-[#0D4585] to-[#06264E] px-4 py-5 text-white sm:grid-cols-4 xl:absolute xl:right-0 xl:top-[2.8cqw] xl:h-[7.6cqw] xl:w-[38.5cqw] xl:items-center xl:py-0 xl:pl-[4cqw] xl:pr-[0.8cqw] xl:[clip-path:polygon(12%_0,100%_0,100%_100%,0_100%)]">
             {HIGHLIGHTS.map(([Icon, first, second]) => (
