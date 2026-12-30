@@ -14,13 +14,13 @@ const roboto = Roboto({ subsets: ["latin"], weight: ["400", "500", "700"] });
 
 // Order matches the layout: the first item is the large featured card.
 const CATEGORIES = [
-  { title: "Titanium Dioxide", description: "High-performance TiO₂ for paints, plastics, inks and more.", image: "/categories/titanium.png", href: "/products/titanium-dioxide" },
-  { title: "Wax", description: "Premium waxes for coatings, printing, packaging and PVC.", image: "/categories/wax.png", href: "/products/wax" },
-  { title: "OB", description: "Optical brighteners for plastics, textiles, paper and detergents.", image: "/categories/ob.png", href: "/products/optical-brightener" },
-  { title: "Calcium", description: "Calcium carbonate for fillers, coatings, plastics and paper.", image: "/categories/calcium.png", href: "/products/calcium-carbonate" },
-  { title: "Aluminium Powder", description: "Metallic powder for specialist coatings and industrial applications.", image: "/categories/aluminium-powder.png", href: "/products/aluminium-powder" },
-  { title: "Barium", description: "Barium sulphate for industrial coatings, plastics and fillers.", image: "/categories/barium.png", href: "/products/barium-sulphate" },
-  { title: "Lithopone", description: "A versatile white pigment for paints, plastics, rubber and inks.", image: "/categories/lithopone.png", href: "/products/lithopone" },
+  { title: "Titanium Dioxide", description: "High-performance TiO₂ for paints, plastics, inks and more.", image: "/categories/titanium.png", href: "/products?category=titanium-dioxide" },
+  { title: "Wax", description: "Premium waxes for coatings, printing, packaging and PVC.", image: "/categories/wax.png", href: "/products?category=wax" },
+  { title: "OB", description: "Optical brighteners for plastics, textiles, paper and detergents.", image: "/categories/ob.png", href: "/products?category=ob" },
+  { title: "Calcium", description: "Calcium carbonate for fillers, coatings, plastics and paper.", image: "/categories/calcium.png", href: "/products?category=calcium" },
+  { title: "Aluminium Powder", description: "Metallic powder for specialist coatings and industrial applications.", image: "/categories/aluminium-powder.png", href: "/products?category=aluminium-powder" },
+  { title: "Barium", description: "Barium sulphate for industrial coatings, plastics and fillers.", image: "/categories/barium.png", href: "/products?category=barium" },
+  { title: "Lithopone", description: "A versatile white pigment for paints, plastics, rubber and inks.", image: "/categories/lithopone.png", href: "/products?category=lithopone" },
 ];
 
 function CategoryCard({ category, number, featured }) {

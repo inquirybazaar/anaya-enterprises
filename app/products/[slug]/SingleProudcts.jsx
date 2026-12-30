@@ -233,7 +233,7 @@ function ProductHero({ product, images, quoteHref, contactHref }) {
           <div className="overflow-hidden pb-1">
             <h1
               id="product-title"
-              className="product-hero-title text-[clamp(34px,3.9vw,58px)] font-bold leading-[1.07] tracking-[-0.055em] text-ink"
+              className="product-hero-title text-[clamp(28px,2.8vw,42px)] font-bold leading-[1.15] tracking-[-0.04em] text-ink [overflow-wrap:anywhere]"
             >
               {product.title}
             </h1>

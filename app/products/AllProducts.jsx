@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import gsap from "gsap";
 import {
   ArrowLeft,
@@ -246,6 +247,18 @@ function CategorySlider({ active, onSelect }) {
     };
   }, []);
 
+  // Bring the selected button into view, e.g. when arriving from a category card.
+  useEffect(() => {
+    const slider = sliderRef.current;
+    const button = slider?.querySelector('[aria-pressed="true"]');
+    if (!button) return;
+
+    const sliderBox = slider.getBoundingClientRect();
+    const buttonBox = button.getBoundingClientRect();
+    slider.scrollLeft +=
+      buttonBox.left - sliderBox.left - (sliderBox.width - buttonBox.width) / 2;
+  }, [active]);
+
   const scrollByDirection = (direction) => {
     const slider = sliderRef.current;
     if (!slider) return;
@@ -349,9 +362,19 @@ function ProductCard({ product }) {
   );
 }
 
-export default function AllProductsPage() {
-  const [activeCategory, setActiveCategory] = useState("all");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+function ProductCatalogue() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const requested = useSearchParams().get("category");
+
+  // The URL decides the filter: /products?category=wax
+  const activeCategory = CATEGORIES.some(({ value }) => value === requested)
+    ? requested
+    : "all";
+
+  const [paging, setPaging] = useState({ category: "all", count: PAGE_SIZE });
+  const visibleCount =
+    paging.category === activeCategory ? paging.count : PAGE_SIZE;
   const gridRef = useRef(null);
   const animateFromRef = useRef(0);
 
@@ -363,13 +386,15 @@ export default function AllProductsPage() {
 
   const selectCategory = (value) => {
     animateFromRef.current = 0;
-    setVisibleCount(PAGE_SIZE);
-    setActiveCategory(value);
+    setPaging({ category: value, count: PAGE_SIZE });
+    router.replace(value === "all" ? pathname : `${pathname}?category=${value}`, {
+      scroll: false,
+    });
   };
 
   const loadMore = () => {
     animateFromRef.current = visibleCount;
-    setVisibleCount((count) => count + PAGE_SIZE);
+    setPaging({ category: activeCategory, count: visibleCount + PAGE_SIZE });
   };
 
   // Animate only the cards that are new after a filter change or "Load more".
@@ -402,65 +427,74 @@ export default function AllProductsPage() {
   }, [activeCategory, visibleCount]);
 
   return (
-    <main className="bg-white text-ink">
-      <ProductsHero />
+    <section aria-label="Product catalogue" className="py-8 sm:py-12 ">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-start gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,270px)_minmax(0,1fr)] lg:gap-6 lg:px-[4%] xl:grid-cols-[minmax(0,300px)_minmax(0,1fr)]">
 
-      <section aria-label="Product catalogue" className="py-8 sm:py-12 ">
-        <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-start gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,270px)_minmax(0,1fr)] lg:gap-6 lg:px-[4%] xl:grid-cols-[minmax(0,300px)_minmax(0,1fr)]">
+        {/* Left enquiry card; displayed below products on mobile. */}
+        <div className="order-2 min-w-0 self-stretch lg:order-1">
+          <EnquiryCard />
+        </div>
 
-          {/* Left enquiry card; displayed below products on mobile. */}
-          <div className="order-2 min-w-0 self-stretch lg:order-1">
-            <EnquiryCard />
-          </div>
+        {/* Right catalogue */}
+        <div className="order-1 min-w-0 lg:order-2">
+          <CategorySlider
+            active={activeCategory}
+            onSelect={selectCategory}
+          />
 
-          {/* Right catalogue */}
-          <div className="order-1 min-w-0 lg:order-2">
-            <CategorySlider
-              active={activeCategory}
-              onSelect={selectCategory}
-            />
+          <p role="status" aria-live="polite" className="sr-only">
+            {visibleProducts.length} of {filteredProducts.length} products shown
+          </p>
 
-            <p role="status" aria-live="polite" className="sr-only">
-              {visibleProducts.length} of {filteredProducts.length} products shown
-            </p>
+          <div
+            id="products-grid"
+            ref={gridRef}
+            className="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 xl:grid-cols-3"
+          >
+            {visibleProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
 
-            <div
-              id="products-grid"
-              ref={gridRef}
-              className="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 xl:grid-cols-3"
-            >
-              {visibleProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-
-              {filteredProducts.length === 0 && (
-                <div className="col-span-full rounded-2xl border border-soft bg-surface p-8 text-center">
-                  <p className="font-semibold">No products found in this category.</p>
-                  <button
-                    type="button"
-                    onClick={() => selectCategory("all")}
-                    className="mt-4 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#123F6E]"
-                  >
-                    Show All Products
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {visibleProducts.length < filteredProducts.length && (
-              <div className="mt-8 flex justify-center">
+            {filteredProducts.length === 0 && (
+              <div className="col-span-full rounded-2xl border border-soft bg-surface p-8 text-center">
+                <p className="font-semibold">No products found in this category.</p>
                 <button
                   type="button"
-                  onClick={loadMore}
-                  className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#123F6E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  onClick={() => selectCategory("all")}
+                  className="mt-4 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#123F6E]"
                 >
-                  Load More ({filteredProducts.length - visibleProducts.length})
+                  Show All Products
                 </button>
               </div>
             )}
           </div>
+
+          {visibleProducts.length < filteredProducts.length && (
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={loadMore}
+                className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#123F6E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                Load More ({filteredProducts.length - visibleProducts.length})
+              </button>
+            </div>
+          )}
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
+
+export default function AllProductsPage() {
+  return (
+    <main className="bg-white text-ink">
+      <ProductsHero />
+
+      {/* useSearchParams needs a Suspense boundary in the App Router */}
+      <Suspense fallback={<div className="min-h-[600px]" />}>
+        <ProductCatalogue />
+      </Suspense>
     </main>
   );
 }
