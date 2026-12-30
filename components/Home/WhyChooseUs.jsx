@@ -84,6 +84,7 @@ export default function WhyChooseUs({
           fill
           sizes="(max-width: 1023px) 100vw, 48vw"
           className="object-cover"
+          unoptimized
         />
         <div
           aria-hidden="true"
