@@ -4,9 +4,6 @@ import { useId, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
-// Order here = order in the gallery. The first photo is shown large on load.
-// Add `caption: "..."` to any photo to set the text under the large image
-// (without it, `alt` is used). `focus: "center top"` controls cropping.
 const PHOTOS = [
   { src: "/exhibitions/IMG_6303.JPG.jpeg", alt: "Exhibition stall" },
   { src: "/exhibitions/IMG_6312.JPG.jpeg", alt: "Exhibition visitors" },

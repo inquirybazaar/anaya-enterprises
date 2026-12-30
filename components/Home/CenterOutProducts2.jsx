@@ -1,108 +1,67 @@
 "use client";
 
-import { Suspense, useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Poppins } from "next/font/google";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, Pagination } from "swiper/modules";
 import {
-  ArrowLeft,
   ArrowRight,
   Award,
   Box,
-  CircleCheck,
   CircleDashed,
-  Database,
   Droplet,
   Headset,
   LayoutGrid,
   Layers,
   Mountain,
-  Settings,
-  ShieldCheck,
-  Sparkle,
   Sparkles,
   Sun,
   Truck,
   Weight,
 } from "lucide-react";
-import "swiper/css";
-import "swiper/css/pagination";
+import { PRODUCTS as SHOP_PRODUCTS } from "../../libs/products";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
-const PRODUCTS = [
-    {
-    id: "titanium-dioxide",
-    name: ["Titanium", "Dioxide"],
-    category: "titanium-dioxide", 
-    image: "/categories/titanium.png",
-    href: "/products/titanium-dioxide",
-    features: [[Sun, "High", "Whiteness"], [ShieldCheck, "UV", "Resistance"]],
-  },
-  {
-    id: "wax",
-    name: ["Paraffin", "Wax"],
-    category: "waxes",
-    image: "/categories/wax.png",
-    href: "/products/wax",
-    features: [[Droplet, "Excellent", "Stability"], [Layers, "Wide", "Applications"]],
-  },
-  {
-    id: "lithopone",
-    name: ["Lithopone", "B-301"],
-    category: "pigments",
-    image: "/categories/lithopone.png",
-    href: "/products/lithopone",
-    features: [[Layers, "High", "Opacity"], [Database, "Cost", "Effective"]],
-  },
-  {
-    id: "optical-brightener",
-    name: ["Optical", "Brightener", "(OB)"],
-    category: "brighteners",
-    image: "/categories/ob.png",
-    href: "/products/optical-brightener",
-    features: [[Sparkle, "Superior", "Brightness"], [CircleCheck, "True", "White Shade"]],
-  },
-  {
-    id: "calcium-carbonate",
-    name: ["Calcium", "Carbonate"],
-    category: "fillers",
-    image: "/categories/calcium.png",
-    href: "/products/calcium-carbonate",
-    features: [[Mountain, "High", "Purity"], [Settings, "Multi-Industry", "Use"]],
-  },
-  {
-    id: "barium",
-    name: ["Barium", "Sulphate"],
-    category: "fillers",
-    image: "/categories/titanium.png",
-    href: "/products/barium",
-    features: [[Weight, "High", "Density"], [ShieldCheck, "Chemically", "Inert"]],
-  },
-  {
-    id: "aluminium-powder",
-    name: ["Aluminium", "Powder"],
-    category: "metals",
-    image: "/categories/aluminium-powder.png",
-    href: "/products/aluminium-powder",
-    features: [[Sparkle, "Metallic", "Lustre"], [Sun, "Light", "Reflective"]],
-  },
+// Categories that have no items in products.js yet.
+const EXTRA_PRODUCTS = [
+  { id: "wax", name: ["Paraffin", "Wax"], category: "wax", image: "/categories/wax.png", href: "/products/wax" },
+  { id: "aluminium-powder", name: ["Aluminium", "Powder"], category: "aluminium-powder", image: "/categories/aluminium-powder.png", href: "/products/aluminium-powder" },
+  { id: "barium", name: ["Barium", "Sulphate"], category: "barium", image: "/categories/barium.png", href: "/products/barium" },
 ];
+
+const PRODUCTS = [...SHOP_PRODUCTS, ...EXTRA_PRODUCTS];
 
 const FILTERS = [
   { id: "all", label: "All Products", icon: LayoutGrid },
   { id: "titanium-dioxide", label: "Titanium Dioxide", icon: Sun },
-  { id: "waxes", label: "Waxes", icon: Layers },
-  { id: "pigments", label: "Pigments", icon: Mountain },
-  { id: "brighteners", label: "Brighteners", icon: Sparkles },
-  { id: "fillers", label: "Fillers", icon: CircleDashed },
-  { id: "metals", label: "Metal Powders", icon: Box },
+  { id: "wax", label: "Wax", icon: Droplet },
+  { id: "ob", label: "OB", icon: Sparkles },
+  { id: "calcium", label: "Calcium", icon: Mountain },
+  { id: "aluminium-powder", label: "Aluminium Powder", icon: Box },
+  { id: "barium", label: "Barium", icon: Weight },
+  { id: "lithopone", label: "Lithopone", icon: CircleDashed },
 ];
 
-const ARROW =
-  "mb-9 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#BBD8F5] bg-white text-[#0A2E5C] shadow-md transition-colors sm:h-11 sm:w-11 hover:border-[#1273EA] hover:bg-[#1273EA] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1273EA]";
+// Fewer products than this are shown as a still, centred group.
+const MIN_TO_SLIDE = 8;
+const SECONDS_PER_CARD = 6;
+// Desktop: exactly 5 cards across the row (4 gaps of 1rem between them).
+const CARD_WIDTH = "w-[220px] shrink-0 sm:w-[270px] lg:w-[calc((100cqw-4rem)/5)]";
+
+const MARQUEE_CSS = `
+  .marquee-track { display: flex; width: max-content; animation: marquee linear infinite; }
+  .marquee-right { animation-direction: reverse; }
+  .marquee-row:has(a:hover) .marquee-track { animation-play-state: paused; }
+  .marquee-row:has(a:focus-visible) { overflow-x: auto; }
+  .marquee-row:has(a:focus-visible) .marquee-track { animation: none; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-row { overflow-x: auto; }
+    .marquee-track { animation: none; }
+    .marquee-copy { display: none; }
+  }
+`;
 
 const HIGHLIGHTS = [
   [Award, "Consistent", "Quality"],
@@ -111,59 +70,75 @@ const HIGHLIGHTS = [
   [Headset, "Technical", "Support"],
 ];
 
-function ProductCard({ product, number }) {
-  const { name, image, href, features } = product;
+function ProductCard({ product, tabIndex }) {
+  const title = product.name.join(" ");
 
   return (
-    <article className="group relative aspect-[304/280] w-full overflow-hidden rounded-[22px] border border-[#CFE4F8] bg-gradient-to-br from-white via-white to-[#E4F2FF] shadow-[0_8px_20px_-12px_rgba(11,42,74,0.35)] transition-[transform,box-shadow] duration-300 [container-type:inline-size] hover:-translate-y-1 hover:shadow-[0_16px_28px_-12px_rgba(11,86,180,0.4)] motion-reduce:transition-none">
-      <div aria-hidden="true" className="absolute inset-0 bg-[#CFE8FF]/60 [clip-path:polygon(62%_0,100%_0,100%_42%)]" />
-
-      <span aria-hidden="true" className="absolute left-[8cqw] top-[2.4cqw] rounded-[2.4cqw] bg-[#0A2E5C] px-[4.4cqw] py-[1cqw] text-[4cqw] font-semibold leading-[1.4] text-white">
-        {String(number).padStart(2, "0")}
-      </span>
-
-      <div className="absolute bottom-[3cqw] right-[1.5cqw] top-[10cqw] w-[56cqw]">
+    <Link
+      href={product.href}
+      tabIndex={tabIndex}
+      className="group flex h-full w-full flex-col overflow-hidden rounded-[22px] border border-[#CFE4F8] bg-white shadow-[0_8px_20px_-12px_rgba(11,42,74,0.35)] transition-colors duration-300 [container-type:inline-size] hover:border-[#1273EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1273EA]"
+    >
+      {/* Square image area: the whole photo is visible, nothing sits on top */}
+      <div className="relative aspect-square w-full overflow-hidden">
         <Image
-          src={image}
+          src={product.image}
           alt=""
           fill
           unoptimized
-          sizes="200px"
-          className="object-contain object-bottom transition-transform duration-500 motion-safe:group-hover:scale-105"
+          loading="eager"
+          sizes="(min-width: 1024px) 20vw, 270px"
+          className="object-contain object-center transition-transform duration-500 motion-safe:group-hover:scale-105"
         />
       </div>
 
-      <div className="relative flex h-full flex-col items-start pb-[4cqw] pl-[8cqw] pt-[14cqw]">
-        <h3 className="m-0 text-[6.6cqw] font-bold leading-[1.18] tracking-[-0.02em]">
-          {name.map((line) => (
-            <span key={line} className="block">{line} </span>
-          ))}
+      {/* Name sits below the image */}
+      <div className="flex flex-1 items-center justify-between gap-3 border-t border-[#CFE4F8] p-4">
+        <h3 className="m-0 min-w-0 text-[clamp(14px,6cqw,19px)] font-bold leading-[1.3] tracking-[-0.02em]">
+          {title}
         </h3>
-        <span aria-hidden="true" className="mt-[2.6cqw] h-[1.1cqw] w-[9cqw] shrink-0 rounded-full bg-[#1273EA]" />
-
-        <ul className="m-0 mt-[4cqw] list-none space-y-[3.5cqw] p-0">
-          {features.map(([Icon, first, second]) => (
-            <li key={first + second} className="flex items-center gap-[3.5cqw]">
-              <Icon aria-hidden="true" strokeWidth={1.8} className="h-[7.6cqw] w-[7.6cqw] shrink-0 text-[#1262C4]" />
-              <span className="text-[4.1cqw] font-medium leading-[1.3]">
-                {first}
-                <br />
-                {second}
-              </span>
-            </li>
-          ))}
-        </ul>
-
-        <Link
-          href={href}
-          aria-label={`View ${name.join(" ")}`}
-          className="mt-auto inline-flex h-[11cqw] items-center gap-[2.5cqw] rounded-full bg-[#0A2E5C] px-[5.5cqw] text-[4.1cqw] font-semibold text-white transition-colors after:absolute after:inset-0 hover:bg-[#1273EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1273EA]"
-        >
-          View Product
-          <ArrowRight aria-hidden="true" className="h-[5cqw] w-[5cqw] transition-transform motion-safe:group-hover:translate-x-1" />
-        </Link>
+        <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0A2E5C] text-white transition-colors group-hover:bg-[#1273EA]">
+          <ArrowRight className="h-4 w-4" />
+        </span>
       </div>
-    </article>
+    </Link>
+  );
+}
+
+function MarqueeRow({ items, direction }) {
+  // Repeat short rows so the track is always wider than the screen.
+  const repeats = Math.ceil(MIN_TO_SLIDE / items.length);
+  const loop = Array.from({ length: repeats }, () => items).flat();
+
+  return (
+    <div className="marquee-row overflow-hidden py-1">
+      <div
+        className={`marquee-track ${direction === "right" ? "marquee-right" : ""}`}
+        style={{ animationDuration: `${loop.length * SECONDS_PER_CARD}s` }}
+      >
+        {/* Two identical groups make the loop seamless. */}
+        {[0, 1].map((group) => (
+          <ul
+            key={group}
+            aria-hidden={group === 1 || undefined}
+            className={`m-0 flex list-none gap-4 p-0 pr-4 ${group === 1 ? "marquee-copy" : ""}`}
+          >
+            {loop.map((product, index) => {
+              const isCopy = group === 1 || index >= items.length;
+              return (
+                <li
+                  key={`${product.id}-${index}`}
+                  aria-hidden={isCopy || undefined}
+                  className={CARD_WIDTH}
+                >
+                  <ProductCard product={product} tabIndex={isCopy ? -1 : undefined} />
+                </li>
+              );
+            })}
+          </ul>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -174,20 +149,21 @@ export default function CenterOutProducts2({
 }) {
   const headingId = useId();
   const [filter, setFilter] = useState("all");
-  const [locked, setLocked] = useState(false);
-  const swiperRef = useRef(null);
 
   const limited =
     typeof limit === "number" ? products.slice(0, Math.max(0, limit)) : products;
   const visible = limited.filter(
     (product) => filter === "all" || product.category === filter
   );
+  const half = Math.ceil(visible.length / 2);
 
   return (
     <section
       aria-labelledby={headingId}
       className={`${poppins.className} relative overflow-hidden bg-gradient-to-b from-white via-[#EEF7FF] to-[#E3F1FD] text-[#0A2448] py-16`}
     >
+      <style>{MARQUEE_CSS}</style>
+
       <svg aria-hidden="true" viewBox="0 0 1600 200" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-[26%] h-[180px] w-full">
         <path d="M0 60C260 180 520 190 800 100S1340 10 1600 90V140C1340 60 1080 70 800 150S260 210 0 110Z" fill="#BBDFFF" opacity="0.35" />
       </svg>
@@ -254,61 +230,21 @@ export default function CenterOutProducts2({
           ))}
         </div>
 
-        <div className="flex items-center gap-2 px-2 sm:gap-3 sm:px-4">
-          <button
-            type="button"
-            aria-label="Previous products"
-            onClick={() => swiperRef.current?.slidePrev()}
-            className={`${ARROW} ${locked || visible.length < 2 ? "invisible" : ""}`}
-          >
-            <ArrowLeft aria-hidden="true" className="h-5 w-5" />
-          </button>
-          <div className="min-w-0 flex-1">
-          <Suspense fallback={<div aria-hidden="true" className="h-[340px]" />}>
-            <Swiper
-              key={filter}
-              modules={[Pagination, A11y]}
-              onSwiper={(swiper) => {
-                swiperRef.current = swiper;
-                setLocked(swiper.isLocked);
-              }}
-              onLock={() => setLocked(true)}
-              onUnlock={() => setLocked(false)}
-              slidesPerView={1}
-              slidesPerGroup={1}
-              spaceBetween={16}
-              speed={700}
-              rewind
-              watchOverflow
-              centerInsufficientSlides
-              pagination={{ clickable: true }}
-              breakpoints={{
-                640: { slidesPerView: 2, slidesPerGroup: 2 },
-                1024: { slidesPerView: 3, slidesPerGroup: 3 },
-                1280: { slidesPerView: 5, slidesPerGroup: 5 },
-              }}
-              className="!pb-10 !pt-1 [--swiper-pagination-bottom:4px] [--swiper-pagination-color:#1273EA]"
-            >
-              {visible.map((product) => (
-                <SwiperSlide key={product.id}>
-                  <div className="mx-auto max-w-[380px]">
-                    <ProductCard product={product} number={limited.indexOf(product) + 1} />
-                  </div>
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          </Suspense>
+        {visible.length >= MIN_TO_SLIDE ? (
+          <div key={filter} className="space-y-4">
+            {/* Row 1 moves left to right, row 2 right to left */}
+            <MarqueeRow items={visible.slice(0, half)} direction="right" />
+            <MarqueeRow items={visible.slice(half)} direction="left" />
           </div>
-          <button
-            type="button"
-            aria-label="Next products"
-            onClick={() => swiperRef.current?.slideNext()}
-            className={`${ARROW} ${locked || visible.length < 2 ? "invisible" : ""}`}
-          >
-            <ArrowRight aria-hidden="true" className="h-5 w-5" />
-          </button>
-
-        </div>
+        ) : (
+          <ul className="m-0 flex list-none flex-wrap justify-center gap-4 px-4 lg:px-0">
+            {visible.map((product) => (
+              <li key={product.id} className={CARD_WIDTH}>
+                <ProductCard product={product} />
+              </li>
+            ))}
+          </ul>
+        )}
 
         {!visible.length && (
           <p className="px-4 py-10 text-center">No products in this category.</p>

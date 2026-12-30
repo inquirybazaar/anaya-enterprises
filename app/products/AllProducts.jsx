@@ -10,10 +10,11 @@ import {
   ArrowUpRight,
   Headset,
 } from "lucide-react";
+import { PRODUCTS as SHOP_PRODUCTS } from "../../libs/products";
 
 const CATEGORIES = [
   { label: "All Products", value: "all" },
-  { label: "Titanium", value: "titanium" },
+  { label: "Titanium", value: "titanium-dioxide" },
   { label: "Wax", value: "wax" },
   { label: "OB", value: "ob" },
   { label: "Lithopone", value: "lithopone" },
@@ -22,17 +23,21 @@ const CATEGORIES = [
   { label: "Aluminium Powder", value: "aluminium-powder" },
 ];
 
-// Add additional products here using one of the category values above.
-const PRODUCTS = [
-  {
-    id: "titanium-dioxide",
-    title: "Titanium Dioxide",
-    category: "titanium",
-    description:
-      "White pigment for paints, plastics, coatings, inks and other industrial applications.",
-    image: "/categories/titanium.png",
-    href: "/products/titanium-dioxide",
-  },
+const PAGE_SIZE = 12;
+
+// products.js has no descriptions, so each category shares one.
+const DESCRIPTIONS = {
+  "titanium-dioxide":
+    "White pigment for paints, plastics, coatings, inks and other industrial applications.",
+  ob: "Optical brighteners for plastics, textiles, paper and detergents.",
+  lithopone:
+    "A versatile white pigment used in paints, plastics, rubber and inks.",
+  calcium:
+    "Industrial filler for coatings, plastics, rubber, paper and adhesives.",
+};
+
+// Categories that have no items in products.js yet.
+const EXTRA_PRODUCTS = [
   {
     id: "wax",
     title: "Wax",
@@ -41,33 +46,6 @@ const PRODUCTS = [
       "Industrial waxes for coatings, printing, packaging and PVC applications.",
     image: "/categories/wax.png",
     href: "/products/wax",
-  },
-  {
-    id: "optical-brightener",
-    title: "OB",
-    category: "ob",
-    description:
-      "Optical brighteners for plastics, textiles, paper and detergents.",
-    image: "/categories/ob.png",
-    href: "/products/optical-brightener",
-  },
-  {
-    id: "lithopone",
-    title: "Lithopone",
-    category: "lithopone",
-    description:
-      "A versatile white pigment used in paints, plastics, rubber and inks.",
-    image: "/categories/lithopone.png",
-    href: "/products/lithopone",
-  },
-  {
-    id: "calcium-carbonate",
-    title: "Calcium Carbonate",
-    category: "calcium",
-    description:
-      "Industrial filler for coatings, plastics, rubber, paper and adhesives.",
-    image: "/categories/calcium.png",
-    href: "/products/calcium-carbonate",
   },
   {
     id: "barium",
@@ -87,6 +65,15 @@ const PRODUCTS = [
     image: "/categories/aluminium-powder.png",
     href: "/products/aluminium-powder",
   },
+];
+
+const PRODUCTS = [
+  ...SHOP_PRODUCTS.map((product) => ({
+    ...product,
+    title: product.name.join(" "),
+    description: DESCRIPTIONS[product.category],
+  })),
+  ...EXTRA_PRODUCTS,
 ];
 
 function ProductsHero() {
@@ -332,59 +319,60 @@ function ProductCard({ product }) {
     <Link
       data-product-card
       href={product.href}
-      className="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-[22px] border border-tint bg-surface p-4 transition-colors duration-300 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:p-4"
+      className="group flex min-w-0 flex-col overflow-hidden rounded-[22px] border border-tint bg-surface transition-colors duration-300 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     >
-      {/* Soft curved beige background behind the product */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-[48%] -left-[30%] -z-10 h-[100%] w-[165%] -rotate-12 rounded-[50%] bg-tint transition-colors duration-300 group-hover:bg-tint"
-      />
-
-      {/* Product title and description */}
-      <div className="]">
-        <h2 className="text-[clamp(21px,1.9vw,29px)] font-bold leading-[1.13] tracking-[-0.035em] text-ink">
-          {product.title}
-        </h2>
-        <p className="mt-2 text-[13px] leading-[1.6] text-muted sm:text-[14px]">
-          {product.description}
-        </p>
-      </div>
-
-      {/* Transparent packshot */}
-      <div className="relative  h-[235px] w-full sm:h-[250px]">
+      {/* Square image area: the whole photo is visible, nothing sits on top */}
+      <div className="relative aspect-square w-full overflow-hidden">
         <Image
           unoptimized
           src={product.image}
-          alt={product.title}
+          alt=""
           fill
           sizes="(max-width: 479px) 90vw, (max-width: 1279px) 45vw, 25vw"
-          className="object-contain object-center transition-transform duration-500 motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:scale-105"
+          className="object-contain object-center transition-transform duration-500 motion-safe:group-hover:scale-105"
         />
       </div>
 
-      <div className="absolute bottom-5 right-2 mt-1 flex justify-end">
+      {/* Name sits below the image */}
+      <div className="relative flex flex-1 items-center justify-between gap-3 border-t border-tint bg-surface p-4">
+        <h2 className="min-w-0 text-[clamp(16px,1.3vw,19px)] font-bold leading-[1.3] tracking-[-0.02em] text-ink">
+          {product.title}
+        </h2>
         <span
           aria-hidden="true"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white transition-colors duration-300 group-hover:bg-[#123F6E] group-hover:text-white"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white transition-colors duration-300 group-hover:bg-[#123F6E]"
         >
           <ArrowUpRight size={19} strokeWidth={2} />
         </span>
       </div>
-      <span className="sr-only">View {product.title}</span>
     </Link>
   );
 }
 
 export default function AllProductsPage() {
   const [activeCategory, setActiveCategory] = useState("all");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const gridRef = useRef(null);
+  const animateFromRef = useRef(0);
 
   const filteredProducts =
     activeCategory === "all"
       ? PRODUCTS
       : PRODUCTS.filter((product) => product.category === activeCategory);
+  const visibleProducts = filteredProducts.slice(0, visibleCount);
 
-  // Animate the new result cards after every filter change.
+  const selectCategory = (value) => {
+    animateFromRef.current = 0;
+    setVisibleCount(PAGE_SIZE);
+    setActiveCategory(value);
+  };
+
+  const loadMore = () => {
+    animateFromRef.current = visibleCount;
+    setVisibleCount((count) => count + PAGE_SIZE);
+  };
+
+  // Animate only the cards that are new after a filter change or "Load more".
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
     mm.add(
@@ -392,9 +380,10 @@ export default function AllProductsPage() {
       () => {
         const cards = gridRef.current?.querySelectorAll("[data-product-card]");
         if (!cards?.length) return;
+        const newCards = Array.from(cards).slice(animateFromRef.current);
 
         gsap.fromTo(
-          cards,
+          newCards,
           { y: 22, autoAlpha: 0 },
           {
             y: 0,
@@ -410,7 +399,7 @@ export default function AllProductsPage() {
     );
 
     return () => mm.revert();
-  }, [activeCategory]);
+  }, [activeCategory, visibleCount]);
 
   return (
     <main className="bg-white text-ink">
@@ -428,11 +417,11 @@ export default function AllProductsPage() {
           <div className="order-1 min-w-0 lg:order-2">
             <CategorySlider
               active={activeCategory}
-              onSelect={setActiveCategory}
+              onSelect={selectCategory}
             />
 
             <p role="status" aria-live="polite" className="sr-only">
-              {filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"} shown
+              {visibleProducts.length} of {filteredProducts.length} products shown
             </p>
 
             <div
@@ -440,7 +429,7 @@ export default function AllProductsPage() {
               ref={gridRef}
               className="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 xl:grid-cols-3"
             >
-              {filteredProducts.map((product) => (
+              {visibleProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
 
@@ -449,7 +438,7 @@ export default function AllProductsPage() {
                   <p className="font-semibold">No products found in this category.</p>
                   <button
                     type="button"
-                    onClick={() => setActiveCategory("all")}
+                    onClick={() => selectCategory("all")}
                     className="mt-4 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#123F6E]"
                   >
                     Show All Products
@@ -457,6 +446,18 @@ export default function AllProductsPage() {
                 </div>
               )}
             </div>
+
+            {visibleProducts.length < filteredProducts.length && (
+              <div className="mt-8 flex justify-center">
+                <button
+                  type="button"
+                  onClick={loadMore}
+                  className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#123F6E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  Load More ({filteredProducts.length - visibleProducts.length})
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>
