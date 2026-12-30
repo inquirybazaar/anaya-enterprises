@@ -33,6 +33,14 @@ import "swiper/css/pagination";
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 const PRODUCTS = [
+    {
+    id: "titanium-dioxide",
+    name: ["Titanium", "Dioxide"],
+    category: "titanium-dioxide", 
+    image: "/categories/titanium.png",
+    href: "/products/titanium-dioxide",
+    features: [[Sun, "High", "Whiteness"], [ShieldCheck, "UV", "Resistance"]],
+  },
   {
     id: "wax",
     name: ["Paraffin", "Wax"],
@@ -40,14 +48,6 @@ const PRODUCTS = [
     image: "/categories/wax.png",
     href: "/products/wax",
     features: [[Droplet, "Excellent", "Stability"], [Layers, "Wide", "Applications"]],
-  },
-  {
-    id: "titanium-dioxide",
-    name: ["Titanium", "Dioxide"],
-    category: "pigments",
-    image: "/categories/titanium.png",
-    href: "/products/titanium-dioxide",
-    features: [[Sun, "High", "Whiteness"], [ShieldCheck, "UV", "Resistance"]],
   },
   {
     id: "lithopone",
@@ -93,6 +93,7 @@ const PRODUCTS = [
 
 const FILTERS = [
   { id: "all", label: "All Products", icon: LayoutGrid },
+  { id: "titanium-dioxide", label: "Titanium Dioxide", icon: Sun },
   { id: "waxes", label: "Waxes", icon: Layers },
   { id: "pigments", label: "Pigments", icon: Mountain },
   { id: "brighteners", label: "Brighteners", icon: Sparkles },

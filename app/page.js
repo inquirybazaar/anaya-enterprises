@@ -30,13 +30,14 @@ export default function page() {
     <WhyChooseUs/>
     <CenterOutProducts2/>
     {/* <CenterOutProducts/> */}
-    <OurProcess/>
+   
     <TitaniumComparisonWithImages/>
     <IndustriesSection2/>
     {/* <IndustriesSection/> */}
     <ExhibitionsSquareCollage/>
      <AboutCTA/>
     <Testimonials/>
+     <OurProcess/>
     <FAQSection/>
     </>
   )

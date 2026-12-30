@@ -3,74 +3,25 @@
 import { useId, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  ClipboardList,
-  FlaskConical,
-  PackageCheck,
-  ShieldCheck,
-  Truck,
-} from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const STEPS = [
-  {
-    number: "01",
-    title: "Requirement Assessment",
-    description:
-      "Understand your application, grade and quantity requirements.",
-    icon: ClipboardList,
-    offset: 20,
-  },
-  {
-    number: "02",
-    title: "Grade Selection",
-    description:
-      "Identify suitable rutile or anatase titanium dioxide grades.",
-    icon: FlaskConical,
-    offset: 140,
-  },
-  {
-    number: "03",
-    title: "Product Sourcing",
-    description:
-      "Source materials according to your agreed specifications.",
-    icon: PackageCheck,
-    offset: 180,
-  },
-  {
-    number: "04",
-    title: "Quality Verification",
-    description:
-      "Review product specifications and quality documentation.",
-    icon: ShieldCheck,
-    offset: 140,
-  },
-  {
-    number: "05",
-    title: "Supply & Delivery",
-    description:
-      "Coordinate order dispatch and delivery to your location.",
-    icon: Truck,
-    offset: 20,
-  },
+  ["Requirement Assessment", "Your application, grade and quantity."],
+  ["Grade Selection", "A suitable rutile or anatase grade."],
+  ["Product Sourcing", "Material to your agreed specification."],
+  ["Quality Verification", "Specifications and documents reviewed."],
+  ["Supply & Delivery", "Dispatch arranged to your location."],
 ];
 
-const CURVE = "M 100 20 Q 500 340 900 20";
+// Point in the bag's journey (0 to 1) at which each step lights up
+const REVEAL_AT = [0, 0.22, 0.44, 0.68, 0.9];
 
-export default function OurProcess() {
+export default function OurProcess({ bagImage = "/categories/titanium.png" }) {
   const sectionRef = useRef(null);
-  const maskRef = useRef(null);
-
-  const id = useId();
-  const maskId = `process-mask-${id.replace(
-    /[^a-zA-Z0-9_-]/g,
-    ""
-  )}`;
-
-  const headingId = `process-heading-${id}`;
-
-  // ================= GSAP ANIMATIONS =================
+  const bagRef = useRef(null);
+  const truckRef = useRef(null);
+  const headingId = useId();
 
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
@@ -79,70 +30,56 @@ export default function OurProcess() {
       {
         desktop: "(min-width: 1024px)",
         mobile: "(max-width: 1023px)",
-        motionOK: "(prefers-reduced-motion: no-preference)",
+        reduce: "(prefers-reduced-motion: reduce)",
       },
       (context) => {
-        const { desktop, motionOK } = context.conditions;
+        const { desktop, reduce } = context.conditions;
+        const bag = bagRef.current;
+        const truck = truckRef.current;
 
-        if (!motionOK) return;
+        // Distance from the bag's start to just beside the truck
+        const distance = () =>
+          Math.max(0, truck.offsetLeft - bag.offsetLeft - bag.offsetWidth - 24);
 
-        const tl = gsap.timeline({
-          defaults: {
-            ease: "power3.out",
-          },
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 82%",
-            once: true,
-          },
-        });
-
-        // Heading animation
-        tl.from(".process-heading", {
-          y: 30,
-          autoAlpha: 0,
-          duration: 0.75,
-        });
-
-        // Animated curved connector
-        if (desktop && maskRef.current) {
-          const length = maskRef.current.getTotalLength();
-
-          tl.fromTo(
-            maskRef.current,
-            {
-              strokeDasharray: length,
-              strokeDashoffset: length,
-            },
-            {
-              strokeDashoffset: 0,
-              duration: 1.6,
-              ease: "power2.inOut",
-            },
-            "-=0.35"
-          ).from(
-            ".process-dot",
-            {
-              scale: 0,
-              autoAlpha: 0,
-              duration: 0.35,
-              stagger: 0.13,
-            },
-            "-=1.05"
-          );
+        if (reduce) {
+          gsap.set(bag, { x: distance });
+          return;
         }
 
-        // Sequential process animation
-        tl.from(
-          ".process-step-content",
-          {
-            y: 28,
-            autoAlpha: 0,
-            duration: 0.7,
-            stagger: 0.15,
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: desktop ? sectionRef.current : bag.parentElement,
+            start: desktop ? "top top" : "top 90%",
+            end: desktop ? "+=1600" : "top 30%",
+            pin: desktop ? sectionRef.current : false,
+            pinSpacing: true,
+            anticipatePin: 1,
+            scrub: 0.6,
+            invalidateOnRefresh: true,
           },
-          desktop ? "-=0.65" : "-=0.25"
-        );
+        });
+
+        tl.to(bag, { x: distance, duration: 1, ease: "none" }, 0);
+
+        const steps = gsap.utils.toArray(".process-step");
+        steps.forEach((step, i) => {
+          if (desktop) {
+            if (i === 0) return;
+            tl.fromTo(step, { opacity: 0.35 }, { opacity: 1, duration: 0.08 }, REVEAL_AT[i]);
+          } else {
+            gsap.fromTo(
+              step,
+              { opacity: 0.35 },
+              {
+                opacity: 1,
+                scrollTrigger: { trigger: step, start: "top 85%", end: "top 65%", scrub: true },
+              }
+            );
+          }
+        });
+
+        // Short hold so the finished state is visible before the pin releases
+        tl.to({}, { duration: 0.15 });
       },
       sectionRef
     );
@@ -151,147 +88,67 @@ export default function OurProcess() {
   }, []);
 
   return (
+    // This block wrapper keeps GSAP's pin spacing working inside flex layouts
+    <div>
     <section
       ref={sectionRef}
       aria-labelledby={headingId}
-      className="overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
+      className="overflow-hidden bg-[#e3f2fd] pt-16 text-[#0d2941] lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-20"
     >
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-[4%]">
-        <div className="relative lg:grid">
+      <div className="mx-auto w-full max-w-[1540px] px-5 sm:px-8 lg:px-[5%]">
+        <h2
+          id={headingId}
+          className="text-[clamp(32px,4.4vw,68px)] font-bold leading-[1.1] tracking-[-0.035em]"
+        >
+          From Requirement to Delivery
+        </h2>
 
-          {/* ================= HEADING ================= */}
+        <ol className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
+          {STEPS.map(([title, text], i) => (
+            <li key={title} className="process-step">
+              <h3 className="text-[19px] font-bold leading-snug xl:text-[24px]">
+                {i + 1}. {title}
+              </h3>
+              <p className="mt-2 text-[16px] leading-relaxed text-[#4a6178] xl:text-[20px]">
+                {text}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
 
-          <div className="process-heading relative z-10 mx-auto mb-10 max-w-[480px] self-start text-center lg:col-start-1 lg:row-start-1 lg:mb-0 lg:pt-1">
-
-            <div className="mb-3 flex items-center justify-center gap-2.5">
-
-              <span className="h-px w-7 bg-gold" />
-
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">
-                Our Process
-              </span>
-
-              <span className="h-px w-7 bg-gold" />
-
-            </div>
-
-            <h2
-              id={headingId}
-              className="text-[clamp(32px,3.5vw,48px)] font-bold leading-[1.08] tracking-[-0.045em] text-ink"
-            >
-              From Requirement
-
-              <span className="block text-gold">
-                to Delivery
-              </span>
-            </h2>
-
-          </div>
-
-          {/* ================= CURVED DOTTED LINE ================= */}
-
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1000 210"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-x-0 top-0 hidden h-[210px] w-full lg:block"
-          >
-            <defs>
-              <mask
-                id={maskId}
-                maskUnits="userSpaceOnUse"
-                x="0"
-                y="0"
-                width="1000"
-                height="210"
-              >
-                <path
-                  ref={maskRef}
-                  d={CURVE}
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="12"
-                  strokeLinecap="round"
-                />
-              </mask>
-            </defs>
-
-            <path
-              d={CURVE}
-              fill="none"
-              stroke="var(--color-primary)"
-              strokeWidth="1.6"
-              strokeDasharray="5 6"
-              strokeLinecap="round"
-              vectorEffect="non-scaling-stroke"
-              mask={`url(#${maskId})`}
-            />
+      {/* Scene: bag travels to the truck */}
+      <div aria-hidden="true" className="relative mx-auto mt-6 h-[clamp(130px,13vw,200px)] w-full max-w-[1540px] shrink-0">
+        <div ref={bagRef} className="absolute bottom-0 left-[5%] z-10 w-[clamp(70px,8.4vw,128px)]">
+          <img src={bagImage} alt="" className="block h-[clamp(96px,11vw,165px)] w-full object-contain object-bottom" />
+          {/* Pallet */}
+          <svg viewBox="0 0 128 28" className="block w-full">
+            <path fill="#dfa95c" d="M0 0h128v8H0zM0 21h128v7H0z" />
+            <path fill="#a9773c" d="M5 8h19v13H5zM54 8h19v13H54zM104 8h19v13h-19z" />
           </svg>
+        </div>
 
-          {/* ================= PROCESS STEPS ================= */}
-
-          <ol className="relative grid grid-cols-1 gap-8 lg:col-start-1 lg:row-start-1 lg:grid-cols-5 lg:gap-0">
-
-            {STEPS.map((step) => {
-              const Icon = step.icon;
-
-              return (
-                <li
-                  key={step.number}
-                  style={{
-                    "--step-offset": `${step.offset - 7}px`,
-                  }}
-                  className="min-w-0 lg:px-2.5 lg:pt-[var(--step-offset)] xl:px-4"
-                >
-
-                  {/* Golden connector point */}
-                  <span
-                    aria-hidden="true"
-                    className="process-dot relative mx-auto mb-6 hidden h-3.5 w-3.5 rounded-full border-[3px] border-white bg-primary ring-1 ring-primary lg:block"
-                  />
-
-                  <div className="process-step-content group grid grid-cols-[86px_minmax(0,1fr)] items-start gap-5 rounded-2xl border border-soft p-4 sm:grid-cols-[104px_minmax(0,1fr)] sm:p-5 lg:flex lg:flex-col lg:items-center lg:gap-5 lg:rounded-none lg:border-0 lg:p-0 lg:text-center">
-
-                    {/* Icon box */}
-                    <div className="flex h-[86px] w-[86px] shrink-0 items-center justify-center rounded-xl border border-tint bg-surface text-primary shadow-[3px_4px_0_var(--color-soft)] transition-all duration-300 group-hover:border-primary group-hover:bg-soft motion-safe:group-hover:-translate-y-1 sm:h-[100px] sm:w-[104px] lg:h-[116px] lg:w-[132px]">
-
-                      <Icon
-                        aria-hidden="true"
-                        className="h-10 w-10 lg:h-12 lg:w-12"
-                        strokeWidth={1.45}
-                      />
-
-                    </div>
-
-                    {/* Text content */}
-                    <div className="min-w-0">
-
-                      <div className="mb-2 flex items-baseline gap-2 lg:justify-center">
-
-                        <span className="shrink-0 text-[15px] font-bold text-primary-dark">
-                          {step.number}.
-                        </span>
-
-                        <h3 className="text-[17px] font-bold leading-tight tracking-tight text-ink xl:text-[19px]">
-                          {step.title}
-                        </h3>
-
-                      </div>
-
-                      <p className="max-w-[360px] text-[14px] leading-[1.7] text-muted lg:mx-auto lg:max-w-[240px]">
-                        {step.description}
-                      </p>
-
-                    </div>
-                  </div>
-
-                </li>
-              );
-            })}
-
-          </ol>
+        <div ref={truckRef} className="absolute -bottom-1 right-[5%] w-[clamp(170px,21.3vw,330px)]">
+          <svg viewBox="0 0 330 140" className="block w-full">
+            <rect width="224" height="106" rx="5" fill="#0d2941" />
+            <path fill="#0277d4" d="M232 32h54l37 37v39h-91z" />
+            <path fill="#c5e3fb" d="M245 44h35l24 27h-59z" />
+            <path fill="#081c2e" d="M0 105h328v10H0z" />
+            {[53, 167, 282].map((cx) => (
+              <g key={cx}>
+                <circle cx={cx} cy="119" r="21" fill="#081c2e" />
+                <circle cx={cx} cy="119" r="8" fill="#c9d4dc" />
+              </g>
+            ))}
+            <text x="112" y="50" textAnchor="middle" fontSize="28" fontWeight="700" fill="#fff">Aanya</text>
+            <text x="112" y="78" textAnchor="middle" fontSize="22" fontWeight="700" fill="#e5ae45">Enterprises</text>
+          </svg>
         </div>
       </div>
+
+      {/* Road */}
+      <div aria-hidden="true" className="h-[52px] shrink-0 border-y-[22px] border-[#c9d4dc] bg-[#e5ae45] bg-clip-padding" />
     </section>
+    </div>
   );
 }

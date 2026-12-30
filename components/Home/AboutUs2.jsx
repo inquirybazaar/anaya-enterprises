@@ -131,28 +131,7 @@ export default function AboutUs2({
               </Link>
             </div>
 
-            <ul className="about-reveal m-0 mt-10 grid list-none grid-cols-2 gap-x-4 gap-y-6 p-0 lg:flex lg:gap-0 xl:mt-[2.75cqw]">
-              {STATS.map(({ icon: Icon, value, label }) => (
-                <li
-                  key={label.join(" ")}
-                  className="flex items-start gap-3 border-[#C9DCEC] lg:border-l lg:px-5 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0 xl:gap-[0.75cqw] xl:px-[1.25cqw]"
-                >
-                  <Icon aria-hidden="true" strokeWidth={1.5} className="mt-1 h-8 w-8 shrink-0 xl:h-[2.35cqw] xl:w-[2.35cqw]" />
-                  <p className="m-0 text-[13px] leading-[1.35] xl:whitespace-nowrap xl:text-[0.95cqw]">
-                    {value && (
-                      <strong className="block text-[22px] font-bold leading-[1.2] text-gold xl:text-[1.55cqw]">
-                        {value}
-                      </strong>
-                    )}
-                    <span className={value ? "" : "font-semibold"}>
-                      {label.map((line) => (
-                        <span key={line} className="block">{line}</span>
-                      ))}
-                    </span>
-                  </p>
-                </li>
-              ))}
-            </ul>
+          
           </div>
 
           <div className="relative h-[300px] sm:h-[440px] xl:absolute xl:right-0 xl:top-0 xl:h-full xl:w-[55.2cqw]">
