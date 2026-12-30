@@ -25,7 +25,7 @@ export default function page() {
     <ProductCategories/>
     <CompanyStats/>
     <AboutUs2/>
-    <AboutMaterialsSection/>
+    {/* <AboutMaterialsSection/> */}
     <DirectorsSection/>
     <WhyChooseUs/>
     <CenterOutProducts2/>

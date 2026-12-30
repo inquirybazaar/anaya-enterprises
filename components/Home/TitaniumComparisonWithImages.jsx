@@ -136,6 +136,22 @@ function GradePanel({
 
           <h3 className="text-[clamp(36px,4.2vw,64px)] font-bold leading-none tracking-[-0.05em]">
             {name}
+
+            <span
+              className={`
+                grid
+                motion-safe:transition-all
+                motion-safe:duration-500
+                [@media(hover:none)]:grid-rows-[1fr]
+                [@media(hover:none)]:opacity-100
+              `}
+            >
+              <span className="overflow-hidden">
+                <span className="block pt-2 text-[clamp(18px,1.8vw,26px)] font-semibold leading-tight tracking-[-0.02em]">
+                  Titanium Dioxide
+                </span>
+              </span>
+            </span>
           </h3>
 
           <p

@@ -74,8 +74,8 @@ function Portrait({ director, side }) {
   return (
     <article
       data-anim="person"
-      className={`relative aspect-square w-full max-w-[380px] rounded-full bg-white shadow-[0_10px_40px_rgba(20,90,160,0.14)] [container-type:inline-size] lg:absolute lg:top-[calc(192*var(--u))] lg:w-[calc(466*var(--u))] lg:max-w-none ${
-        side === "left" ? "lg:left-[calc(494*var(--u))]" : "lg:left-[calc(951*var(--u))]"
+      className={`relative aspect-square w-full max-w-[320px] rounded-full bg-white shadow-[0_10px_40px_rgba(20,90,160,0.14)] [container-type:inline-size] lg:absolute lg:top-[calc(225*var(--u))] lg:w-[calc(400*var(--u))] lg:max-w-none ${
+        side === "left" ? "lg:left-[calc(560*var(--u))]" : "lg:left-[calc(951*var(--u))]"
       }`}
     >
       <div className="absolute inset-[3.3%] rounded-full bg-[radial-gradient(circle_at_50%_30%,#2E86CC,#0A4C8C_55%,#05294F)]" />
@@ -93,7 +93,7 @@ function Portrait({ director, side }) {
             alt={`${director.name}, ${director.role}`}
             fill
             unoptimized
-            sizes="(max-width: 1023px) 90vw, 440px"
+            sizes="(max-width: 1023px) 90vw, 380px"
             onError={() => setFailed(true)}
             style={{ objectFit: "cover", objectPosition: director.focus }}
           />
@@ -146,17 +146,10 @@ export default function DirectorsSection() {
     <section
       ref={sectionRef}
       aria-labelledby="directors-heading"
-      className="overflow-hidden bg-gradient-to-b from-white to-[#F1F7FD] text-[#08305C]"
+      className="overflow-hidden bg-gradient-to-b from-white to-[#F1F7FD] text-[#08305C] py-6"
     >
       <div className="mx-auto max-w-[1905px] [container-type:inline-size]">
         <div className="relative flex flex-col items-center gap-7 px-4 py-10 lg:block lg:h-[calc(825*var(--u))] lg:p-0 lg:[--u:calc(100cqw/1905)]">
-          <svg className="pointer-events-none absolute left-0 top-0 w-[110px] lg:w-[calc(320*var(--u))]" viewBox="0 0 320 230" aria-hidden="true">
-            <path fill="#1686C9" d="M0 0H292C215 25 120 90 0 165Z" />
-            <path fill="#073B70" d="M0 0H195C150 80 85 165 0 222Z" />
-            <path fill="none" stroke="#fff" strokeWidth="7" d="M0 150C105 130 185 40 305 0" />
-            <path fill="none" stroke="#E9B949" strokeWidth="2.500" d="M0 146C105 126 185 37 298 0" />
-          </svg>
-
           <header data-anim="head" className="relative text-center lg:absolute lg:inset-x-0 lg:top-[calc(14*var(--u))]">
             <p className="flex items-center justify-center gap-3.5 text-[13px] font-bold uppercase tracking-[0.32em] before:h-[3px] before:w-12 before:bg-[#EAA91F] before:content-[''] after:h-[3px] after:w-12 after:bg-[#EAA91F] after:content-[''] lg:before:h-[calc(4*var(--u))] lg:before:w-[calc(92*var(--u))] lg:after:h-[calc(4*var(--u))] lg:after:w-[calc(92*var(--u))] lg:gap-[calc(24*var(--u))] lg:text-[length:calc(22*var(--u))] lg:leading-[calc(32*var(--u))]">Leadership</p>
             <h2
@@ -186,10 +179,10 @@ export default function DirectorsSection() {
             <Portrait director={DIRECTORS[0]} side="left" />
             <Portrait director={DIRECTORS[1]} side="right" />
             <span
-              className="absolute z-10 hidden items-center justify-center rounded-full bg-white [box-shadow:0_0_0_calc(12*var(--u))_rgba(255,255,255,0.55),0_calc(6*var(--u))_calc(24*var(--u))_rgba(5,40,80,0.25)] lg:left-[calc(895*var(--u))] lg:top-[calc(349*var(--u))] lg:flex lg:h-[calc(121*var(--u))] lg:w-[calc(121*var(--u))]"
+              className="absolute z-10 hidden items-center justify-center rounded-full bg-white [box-shadow:0_0_0_calc(12*var(--u))_rgba(255,255,255,0.55),0_calc(6*var(--u))_calc(24*var(--u))_rgba(5,40,80,0.25)] lg:left-[calc(903*var(--u))] lg:top-[calc(357*var(--u))] lg:flex lg:h-[calc(104*var(--u))] lg:w-[calc(104*var(--u))]"
               aria-hidden="true"
             >
-              <Users className="lg:h-[calc(66*var(--u))] lg:w-[calc(66*var(--u))]" strokeWidth={1.7} />
+              <Users className="lg:h-[calc(56*var(--u))] lg:w-[calc(56*var(--u))]" strokeWidth={1.7} />
             </span>
           </div>
 

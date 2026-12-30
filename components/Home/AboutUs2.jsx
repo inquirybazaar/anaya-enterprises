@@ -3,378 +3,221 @@
 import { useId, useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Poppins } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, Compass } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  Building2,
+  Globe,
+  Handshake,
+  Layers,
+  Truck,
+  Users,
+  Warehouse,
+} from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ASSET_PATH = "/about-materials";
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
-const DEFAULT_STATS = [
-  { value: 8, suffix: "", label: "Years of Experience" },
-  { value: 2, suffix: "", label: "Warehouses" },
-  { value: 100, suffix: "", label: "Employees" },
-  { value: 400, suffix: "", label: "Active Customers" },
+const STATS = [
+  { icon: Building2, value: "8", label: ["Years of", "Experience"] },
+  { icon: Warehouse, value: "2", label: ["Company", "Warehouses"] },
+  { icon: Handshake, value: "400", label: ["Active", "Customers"] },
+  { icon: Globe, label: ["Global", "Sourcing", "Network"] },
 ];
 
-const COLLAGE = [
+const REASONS = [
   {
-    src: ASSET_PATH + "/titanium-dioxide.webp",
-    alt: "White industrial pigment powder",
-    position: "left-[3%] top-[30%] z-10",
-    angle: "-rotate-[11deg]",
+    icon: Award,
+    title: ["Quality", "Assurance"],
+    text: ["Tested and compliant", "materials."],
   },
   {
-    src: ASSET_PATH + "/pigment.webp",
-    alt: "Laboratory inspection of a pigment sample",
-    position: "left-[33%] top-[17%] z-20",
-    angle: "-rotate-[13deg]",
+    icon: Layers,
+    title: ["Wide", "Product Range"],
+    text: ["A complete portfolio for", "diverse industries."],
   },
   {
-    src: ASSET_PATH + "/aboutright.webp",
-    alt: "Packaged titanium dioxide",
-    position: "right-[3%] top-[4%] z-30",
-    angle: "rotate-[15deg]",
+    icon: Truck,
+    title: ["Reliable", "Supply"],
+    text: ["On-time and consistent", "deliveries."],
+  },
+  {
+    icon: Users,
+    title: ["Customer", "Centric Approach"],
+    text: ["Personalized support", "and long-term partnerships."],
   },
 ];
-
-const CARD =
-  "about-company-card relative min-w-0 overflow-hidden rounded-[22px] sm:rounded-[26px]";
 
 export default function AboutUs2({
   productsHref = "/products",
-  warehouseSrc = ASSET_PATH + "/warehouse.webp",
-  collageImages = COLLAGE,
-  stats = DEFAULT_STATS,
+  contactHref = "/contact",
+  heroImage = "/about-materials_.webp",
+  heroAlt = "Industrial pigment powder, laboratory flasks and polymer granules in a warehouse",
 }) {
   const sectionRef = useRef(null);
   const headingId = useId();
-  const storyHeadingId = useId();
+  const clipId = useId().replace(/:/g, "");
 
   useLayoutEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
+    const media = gsap.matchMedia();
 
-    const select = gsap.utils.selector(section);
-    const mm = gsap.matchMedia();
-
-    mm.add(
+    media.add(
       "(prefers-reduced-motion: no-preference)",
       () => {
-        const reveal = (target, scrollTrigger, vars = {}) =>
-          gsap.from(select(target), {
-            y: 24,
-            opacity: 0,
-            duration: 0.75,
-            stagger: 0.12,
-            ease: "power3.out",
-            ...vars,
-            scrollTrigger: {
-              trigger: select(scrollTrigger)[0],
-              start: "top 88%",
-              once: true,
-            },
-          });
-
-        // 01 — Reveal the introductory typography.
-        gsap.timeline({
-          defaults: { ease: "power3.out" },
-          scrollTrigger: {
-            trigger: select(".about-company-header")[0],
-            start: "top 88%",
-            once: true,
-          },
-        })
-          .from(select(".about-company-eyebrow"), {
-            x: -20,
-            opacity: 0,
-            duration: 0.55,
-          })
-          .from(select(".about-company-heading"), {
-            y: 65,
-            opacity: 0,
-            duration: 0.9,
-            ease: "power4.out",
-          }, "-=0.25")
-          .from(select(".about-company-intro"), {
-            y: 14,
-            opacity: 0,
-            duration: 0.6,
-          }, "-=0.45");
-
-        // 02 — Reveal the cards and warehouse image.
-        reveal(".about-company-card", ".about-company-grid", {
-          y: 38,
-          scale: 0.96,
-          duration: 0.85,
-          stagger: { each: 0.12, from: "center" },
-        });
-
-        gsap.from(select(".about-warehouse-media"), {
-          scale: 1.16,
-          duration: 1.3,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: select(".about-warehouse-card")[0],
-            start: "top 88%",
-            once: true,
-          },
-        });
-
-        reveal(".about-company-left-content", ".about-company-left-card", {
-          y: 18,
-          delay: 0.14,
-          stagger: 0.1,
-        });
-
-        // 03 — Photos fan out from a small central stack.
-        const photos = select(".about-company-photo");
-        gsap.from(photos, {
-          x: (i) => [58, 0, -58][i] ?? 0,
-          y: (i) => [-18, 16, 38][i] ?? 0,
-          scale: 0.64,
-          opacity: 0,
-          duration: 0.95,
-          delay: 0.2,
-          stagger: 0.13,
-          ease: "back.out(1.25)",
-          scrollTrigger: {
-            trigger: select(".about-collage-card")[0],
-            start: "top 86%",
-            once: true,
-          },
-        });
-
-        reveal(".about-collage-copy", ".about-collage-card", {
-          y: 16,
-          delay: 0.48,
-        });
-
-        // 04 — Animate the statistics once, using the visible stat row.
-        const counters = select("[data-about-counter]");
-        const counterTL = gsap.timeline({
-          scrollTrigger: {
-            trigger: select(".about-company-stats")[0],
-            start: "top 92%",
-            once: true,
-          },
-        });
-
-        counters.forEach((counter, index) => {
-          const target = Number(counter.dataset.aboutCounter);
-          const suffix = counter.dataset.suffix || "";
-          const format = (value) => Math.round(value).toString() + suffix;
-          const state = { value: 0 };
-
-          counterTL.fromTo(
-            state,
-            { value: 0 },
-            {
-              value: target,
-              duration: 1.7,
-              ease: "power2.out",
-              onStart: () => { counter.textContent = format(0); },
-              onUpdate: () => { counter.textContent = format(state.value); },
-              onComplete: () => { counter.textContent = format(target); },
-            },
-            index * 0.12
-          );
-        });
-
-        // 05 — Reveal the lower company introduction.
-        reveal(".about-company-story-reveal", ".about-company-story", {
+        gsap.from(".about-reveal", {
           y: 24,
-          stagger: 0.13,
+          autoAlpha: 0,
           duration: 0.8,
+          ease: "power3.out",
+          stagger: 0.08,
+          scrollTrigger: { trigger: sectionRef.current, start: "top 80%", once: true },
         });
-
-        // Restore final counter values when media preferences change.
-        return () => {
-          counters.forEach((counter) => {
-            counter.textContent =
-              counter.dataset.aboutCounter + (counter.dataset.suffix || "");
-          });
-        };
       },
-      section
+      sectionRef
     );
 
-    return () => mm.revert();
-  }, [stats]);
+    return () => media.revert();
+  }, []);
 
   return (
     <section
       ref={sectionRef}
       aria-labelledby={headingId}
-      className="overflow-hidden bg-white px-4 py-10 text-[#0D293D] sm:px-8 sm:py-14 lg:px-12 lg:py-20"
+      className={`${poppins.className} overflow-hidden bg-gradient-to-b from-white via-[#F4FAFF] to-[#E3F2FD] text-[#0B2A4A]`}
     >
-      <div className="mx-auto max-w-[1440px]">
-        {/* 01 — Section introduction */}
-        <header className="about-company-header mb-7 grid items-start gap-4 sm:mb-9 lg:grid-cols-[0.75fr_2fr] lg:gap-10">
-          <div className="about-company-eyebrow flex items-center gap-3 pt-1 lg:pt-3">
-            <span aria-hidden="true" className="h-[3px] w-9 shrink-0 rounded-full bg-[#0096FF] sm:w-12" />
-            <span className="text-sm font-semibold text-[#0073C7] sm:text-[16px]">
-              About Aanya Enterprises
-            </span>
-          </div>
-
-          <div>
-            <div className="overflow-hidden pb-1">
-              <h2
-                id={headingId}
-                className="about-company-heading max-w-[1000px] text-[clamp(32px,4vw,62px)] font-bold leading-[1.08] tracking-[-0.055em]"
-              >
-                Connecting industries with the{" "}
-                <span className="text-[#0079CF]">right materials.</span>
-              </h2>
+      <div className="mx-auto max-w-[1906px] [container-type:inline-size]">
+        <div className="relative flex flex-col xl:block xl:h-[31.2cqw]">
+          <div className="relative z-10 px-5 py-10 sm:px-10 xl:absolute xl:left-[4.4cqw] xl:top-[1.9cqw] xl:p-0">
+            <div className="about-reveal flex items-center gap-3 xl:gap-[0.85cqw]">
+              <span aria-hidden="true" className="h-[5px] w-10 rounded-full bg-[#38B6FF] xl:h-[0.42cqw] xl:w-[2.75cqw]" />
+              <span className="text-[13px] font-medium uppercase tracking-[0.02em] sm:text-[15px] xl:text-[1.12cqw]">
+                About Our Company
+              </span>
             </div>
-            <p className="about-company-intro mt-3 max-w-[820px] text-[15px] leading-[1.65] text-[#526575] sm:text-[17px] lg:text-[19px]">
-              We supply industrial chemicals and raw materials for diverse
-              manufacturing needs.
+
+            <h2
+              id={headingId}
+              className="about-reveal mt-4 text-[clamp(30px,7vw,54px)] font-bold leading-[1.12] tracking-[-0.025em] xl:mt-[1cqw] xl:text-[3.25cqw] xl:leading-[1.05]"
+            >
+              Your Trusted Partner in{" "}
+              <br className="hidden sm:block" />
+              Industrial <em className="text-[#1C9BEF]">Raw Materials.</em>
+            </h2>
+
+            <p className="about-reveal mt-4 max-w-[640px] text-[15px] leading-[1.65] text-[#3D5670] sm:text-[17px] xl:mt-[1cqw] xl:w-[36cqw] xl:max-w-none xl:text-[1.16cqw] xl:leading-[1.38]">
+              Aanya Enterprises is a supplier of industrial chemicals and raw
+              materials, catering to diverse industries including paints,
+              coatings, plastics, paper, printing inks, PVC and rubber.
             </p>
-          </div>
-        </header>
 
-        {/* 02 — Main three-column editorial layout */}
-        <div className="about-company-grid grid gap-3.5 md:grid-cols-2 sm:gap-4 lg:grid-cols-[0.88fr_1.38fr_1.15fr]">
-          {/* Left: company introduction and product link */}
-          <div className={CARD + " about-company-left-card flex min-h-[270px] flex-col justify-between gap-6 bg-[#EAF6FF] p-5 sm:p-7 lg:min-h-[350px] lg:p-7 xl:p-8"}>
-            <div>
-              <div className="about-company-left-content mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-[#A9D6F7] bg-white/50 text-[#0079CF]">
-                <Compass size={35} strokeWidth={1.65} aria-hidden="true" />
-              </div>
-
-              <p className="about-company-left-content text-[clamp(17px,1.4vw,23px)] font-medium leading-[1.48] tracking-[-0.02em]">
-                From pigments to specialty raw materials, we help businesses
-                source the right products for their applications.
-              </p>
-            </div>
-
-            <div className="about-company-left-content">
+            <div className="about-reveal mt-6 flex flex-wrap gap-3 xl:mt-[1.75cqw] xl:gap-[1.7cqw]">
               <Link
                 href={productsHref}
-                className="group inline-flex max-w-full items-center justify-center gap-3 rounded-full bg-gold px-5 py-3.5 text-sm font-bold text-[#fff] transition-colors hover:bg-[#45B5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0D293D] sm:text-[15px]"
+                className="group inline-flex h-12 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#35B4FA] to-[#1686DB] px-7 text-[15px] font-semibold text-white shadow-[0_8px_18px_-8px_rgba(22,134,219,0.7)] transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B2A4A] xl:h-[3.6cqw] xl:w-[15.2cqw] xl:gap-[0.9cqw] xl:px-0 xl:text-[1.15cqw]"
               >
                 Explore Products
-                <ArrowRight size={19} aria-hidden="true" className="shrink-0 transition-transform motion-safe:group-hover:translate-x-1 motion-reduce:transition-none" />
+                <ArrowRight aria-hidden="true" className="h-5 w-5 transition-transform motion-safe:group-hover:translate-x-1 xl:h-[1.25cqw] xl:w-[1.25cqw]" />
+              </Link>
+              <Link
+                href={contactHref}
+                className="inline-flex h-12 items-center justify-center rounded-full border border-[#0B2A4A] bg-white px-8 text-[15px] font-semibold transition-colors hover:bg-[#E5F4FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1686DB] xl:h-[3.5cqw] xl:w-[10.5cqw] xl:px-0 xl:text-[1.15cqw]"
+              >
+                Contact Us
               </Link>
             </div>
+
+            <ul className="about-reveal m-0 mt-8 grid list-none grid-cols-2 gap-y-5 p-0 sm:flex xl:mt-[2.1cqw]">
+              {STATS.map(({ icon: Icon, value, label }) => (
+                <li
+                  key={label.join(" ")}
+                  className="flex items-start gap-2.5 border-[#C9DCEC] pr-4 sm:border-l sm:pl-4 sm:first:border-l-0 sm:first:pl-0 xl:gap-[0.75cqw] xl:pl-[1.4cqw] xl:pr-[1.15cqw]"
+                >
+                  <Icon aria-hidden="true" strokeWidth={1.5} className="mt-1 h-8 w-8 shrink-0 xl:h-[2.35cqw] xl:w-[2.35cqw]" />
+                  <p className="m-0 text-[13px] leading-[1.35] xl:whitespace-nowrap xl:text-[0.95cqw]">
+                    {value && (
+                      <strong className="block text-[22px] font-bold leading-[1.2] text-[#1C9BEF] xl:text-[1.55cqw]">
+                        {value}
+                      </strong>
+                    )}
+                    <span className={value ? "" : "font-semibold"}>
+                      {label.map((line) => (
+                        <span key={line} className="block">{line}</span>
+                      ))}
+                    </span>
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Center: industrial supply photograph */}
-          <div className={CARD + " about-warehouse-card group isolate min-h-[300px] bg-[#0D293D] sm:min-h-[340px] lg:min-h-[350px]"}>
-            <div className="about-warehouse-media absolute inset-0 -z-10">
+          <div className="relative h-[300px] sm:h-[440px] xl:absolute xl:right-0 xl:top-0 xl:h-full xl:w-[55.2cqw]">
+            <svg aria-hidden="true" viewBox="0 0 1052 595" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+              <defs>
+                <clipPath id={clipId} clipPathUnits="objectBoundingBox">
+                  <path
+                    transform="scale(0.00095057 0.00168067)"
+                    d="M240 0C130 90 40 220 25 360C15 460 40 540 85 595H1052V0Z"
+                  />
+                </clipPath>
+              </defs>
+              <path d="M136 0C40 120 -5 250 2 380C8 470 35 545 75 595H1052V0Z" fill="#46BDFD" />
+            </svg>
+            <div className="absolute inset-0 bg-[#0B2F57]" style={{ clipPath: `url(#${clipId})` }}>
               <Image
-                src={warehouseSrc}
-                alt="Illustrative warehouse with stacked industrial material bags"
+                src={heroImage}
+                alt={heroAlt}
                 fill
                 unoptimized
-                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 40vw"
-                className="object-cover object-center transition-transform duration-700 motion-safe:group-hover:scale-105 motion-reduce:transition-none"
+                sizes="(max-width: 1279px) 100vw, 56vw"
+                className="object-cover"
               />
-            </div>
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#071D30]/80 via-transparent to-transparent" />
-            <p className="absolute inset-x-5 bottom-5 text-xl font-semibold tracking-tight text-white sm:inset-x-7 sm:bottom-7 sm:text-[23px]">
-              Industrial supply
-            </p>
-          </div>
-
-          {/* Right: three individually animated photo cards */}
-          <div className={CARD + " about-collage-card flex flex-col justify-between bg-[#EAF6FF] p-5 sm:p-7 md:col-span-2 lg:col-span-1 lg:min-h-[350px] xl:p-8"}>
-            <div className="relative mx-auto h-[clamp(190px,20vw,260px)] w-full max-w-[410px]">
-              {collageImages.slice(0, 3).map((photo, index) => (
-                <div
-                  key={photo.src}
-                  className={`about-company-photo absolute h-[65%] w-[37%] ${photo.position ?? COLLAGE[index].position}`}
-                >
-                  <div className={`group relative h-full w-full overflow-hidden rounded-[12px] border-[4px] border-white bg-[#DCECF8] shadow-[0_12px_22px_-9px_rgba(13,41,61,0.42)] ${photo.angle ?? COLLAGE[index].angle}`}>
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      unoptimized
-                      sizes="(max-width: 767px) 38vw, (max-width: 1023px) 25vw, 175px"
-                      className="object-cover object-center transition-transform duration-500 motion-safe:group-hover:scale-110 motion-reduce:transition-none"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="about-collage-copy mt-3">
-              <h3 className="text-[clamp(21px,1.85vw,30px)] font-bold leading-[1.15] tracking-[-0.035em]">
-                Materials for diverse industries.
-              </h3>
-              <p className="mt-2 text-[15px] leading-[1.55] text-[#526575] sm:text-[17px]">
-                Supporting your sourcing needs.
-              </p>
+              <div aria-hidden="true" className="absolute inset-y-0 left-0 w-[30%] bg-gradient-to-r from-[#0B2F57] to-transparent" />
             </div>
           </div>
         </div>
 
-        {/* 03 — Animated statistics */}
-        <dl className="about-company-stats mt-9 grid grid-cols-2 gap-y-7 text-center sm:mt-12 lg:mt-14 lg:grid-cols-4 lg:gap-y-0">
-          {stats.map(({ value, suffix = "", label }, index) => (
-            <div
-              key={label}
-              className={`flex min-w-0 flex-col px-2 sm:px-4 ${index % 2 === 1 ? "border-l border-[#D9E6F0]" : ""} ${index > 0 ? "lg:border-l lg:border-[#D9E6F0]" : ""}`}
-            >
-              <dt className="order-2 mt-2 text-[13px] font-medium leading-snug text-[#526575] sm:text-[15px] lg:text-[17px]">
-                {label}
-              </dt>
-              <dd className="order-1 text-[clamp(36px,5vw,68px)] font-bold tabular-nums leading-[1.05] tracking-[-0.055em]">
-                <span className="sr-only">{value}{suffix}</span>
-                <span
-                  aria-hidden="true"
-                  data-about-counter={value}
-                  data-suffix={suffix}
+        <div className="px-4 py-6 sm:px-8 xl:pb-[2.2cqw] xl:pl-[2.6cqw] xl:pr-[2.15cqw] xl:pt-0">
+          <div className="about-reveal relative flex flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_10px_30px_-10px_rgba(11,42,74,0.28)] xl:h-[9.8cqw] xl:flex-row xl:rounded-[2.2cqw]">
+            <div className="shrink-0 bg-[#46BDFD] pb-1.5 xl:w-[17.4cqw] xl:rounded-r-[1.4cqw] xl:pb-0 xl:pr-[0.55cqw]">
+              <div className="flex h-full flex-col justify-center bg-gradient-to-br from-[#123F6E] to-[#082747] px-6 py-6 text-white xl:rounded-r-[1.2cqw] xl:py-0 xl:pl-[2.9cqw] xl:pr-0">
+                <h3 className="m-0 text-[28px] font-bold leading-[1.2] xl:text-[1.95cqw]">
+                  Why <br className="hidden xl:block" />
+                  Choose Us?
+                </h3>
+                <span aria-hidden="true" className="mt-3 h-[5px] w-20 rounded-full bg-[#46BDFD] xl:mt-[0.8cqw] xl:h-[0.4cqw] xl:w-[5.5cqw]" />
+              </div>
+            </div>
+
+            <ul className="m-0 grid flex-1 list-none gap-y-6 p-5 sm:grid-cols-2 xl:flex xl:items-center xl:justify-between xl:p-0 xl:pl-[2.1cqw] xl:pr-[1.2cqw]">
+              {REASONS.map(({ icon: Icon, title, text }) => (
+                <li
+                  key={title.join(" ")}
+                  className="flex items-center gap-4 xl:gap-[1cqw] xl:border-l xl:border-[#D3E2EF] xl:pl-[1.6cqw] xl:first:border-l-0 xl:first:pl-0"
                 >
-                  {value}{suffix}
-                </span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-
-        {/* 04 — Additional company introduction below statistics */}
-        <section
-          aria-labelledby={storyHeadingId}
-          className="about-company-story mt-10 grid gap-5 border-t border-[#D9E6F0] pt-8 sm:mt-12 sm:pt-10 lg:mt-14 lg:grid-cols-[0.95fr_1.65fr] lg:gap-12 lg:pt-12"
-        >
-          <div>
-            <div className="about-company-story-reveal mb-3 flex items-center gap-3">
-              <span aria-hidden="true" className="h-[3px] w-9 shrink-0 rounded-full bg-[#0096FF]" />
-              <span className="text-sm font-semibold text-[#0073C7]">About Our Company</span>
-            </div>
-            <h3
-              id={storyHeadingId}
-              className="about-company-story-reveal max-w-[480px] text-[clamp(28px,3.2vw,46px)] font-bold leading-[1.12] tracking-[-0.045em]"
-            >
-              Your trusted partner in{" "}
-              <span className="text-[#0079CF]">industrial raw materials.</span>
-            </h3>
+                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-white to-[#E2F2FE] text-[#1C9BEF] shadow-[0_6px_16px_-6px_rgba(11,42,74,0.3)] xl:h-[5.3cqw] xl:w-[5.3cqw] xl:rounded-[1cqw]">
+                    <Icon aria-hidden="true" strokeWidth={1.8} className="h-8 w-8 xl:h-[2.9cqw] xl:w-[2.9cqw]" />
+                  </span>
+                  <div>
+                    <h4 className="m-0 text-[16px] font-bold leading-[1.25] xl:whitespace-nowrap xl:text-[1.15cqw]">
+                      {title.map((line) => (
+                        <span key={line} className="block">{line}</span>
+                      ))}
+                    </h4>
+                    <p className="m-0 mt-1.5 text-[13px] leading-[1.45] text-[#4A627B] xl:mt-[0.5cqw] xl:whitespace-nowrap xl:text-[0.9cqw]">
+                      {text.map((line) => (
+                        <span key={line} className="xl:block">{line} </span>
+                      ))}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <div className="space-y-4 text-[15px] leading-[1.75] text-[#526575] sm:text-[17px]">
-            <p className="about-company-story-reveal">
-              Aanya Enterprises is a supplier of industrial chemicals and raw
-              materials, catering to diverse industries including paints,
-              coatings, plastics, paper, printing inks, PVC and rubber. Our
-              product portfolio includes Titanium Dioxide, Lithopone, Paraffin
-              Wax, Optical Brightener, Calcium Carbonate, Barium Sulphate and
-              Aluminium Powder.
-            </p>
-            <p className="about-company-story-reveal">
-              With a focus on quality, consistent supply and customer
-              satisfaction, we help businesses source suitable materials for
-              their manufacturing requirements. Our warehousing capabilities,
-              industry knowledge and customer-focused approach enable us to
-              support businesses with their ongoing procurement needs and
-              build long-term relationships.
-            </p>
-          </div>
-        </section>
+        </div>
       </div>
     </section>
   );

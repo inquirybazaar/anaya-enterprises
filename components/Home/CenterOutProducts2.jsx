@@ -1,172 +1,318 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { Suspense, useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight } from "lucide-react";
+import { Poppins } from "next/font/google";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { A11y, Pagination } from "swiper/modules";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  Box,
+  CircleCheck,
+  CircleDashed,
+  Database,
+  Droplet,
+  Headset,
+  LayoutGrid,
+  Layers,
+  Mountain,
+  Settings,
+  ShieldCheck,
+  Sparkle,
+  Sparkles,
+  Sun,
+  Truck,
+  Weight,
+} from "lucide-react";
+import "swiper/css";
+import "swiper/css/pagination";
 
-gsap.registerPlugin(ScrollTrigger);
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 const PRODUCTS = [
-  { id: "wax", name: "Wax", image: "/categories/wax.png", href: "/products/wax" },
-  { id: "titanium-dioxide", name: "Titanium Dioxide", image: "/categories/titanium.png", href: "/products/titanium-dioxide" },
-  { id: "lithopone", name: "Lithopone", image: "/categories/lithopone.png", href: "/products/lithopone" },
-  { id: "optical-brightener", name: "Optical Brightener", image: "/categories/ob.png", href: "/products/optical-brightener" },
-  { id: "calcium-carbonate", name: "Calcium Carbonate", image: "/categories/calcium.png", href: "/products/calcium-carbonate" },
-  { id: "barium", name: "Barium", image: "/categories/titanium.png", href: "/products/barium" },
-  { id: "aluminium-powder", name: "Aluminium Powder", image: "/categories/aluminium-powder.png", href: "/products/aluminium-powder" },
-  { id: "aluminium-powder-2", name: "Aluminium Powder", image: "/categories/aluminium-powder.png", href: "/products/aluminium-powder" },
-  { id: "aluminium-powder-3", name: "Aluminium Powder", image: "/categories/aluminium-powder.png", href: "/products/aluminium-powder" },
+  {
+    id: "wax",
+    name: ["Paraffin", "Wax"],
+    category: "waxes",
+    image: "/categories/wax.png",
+    href: "/products/wax",
+    features: [[Droplet, "Excellent", "Stability"], [Layers, "Wide", "Applications"]],
+  },
+  {
+    id: "titanium-dioxide",
+    name: ["Titanium", "Dioxide"],
+    category: "pigments",
+    image: "/categories/titanium.png",
+    href: "/products/titanium-dioxide",
+    features: [[Sun, "High", "Whiteness"], [ShieldCheck, "UV", "Resistance"]],
+  },
+  {
+    id: "lithopone",
+    name: ["Lithopone", "B-301"],
+    category: "pigments",
+    image: "/categories/lithopone.png",
+    href: "/products/lithopone",
+    features: [[Layers, "High", "Opacity"], [Database, "Cost", "Effective"]],
+  },
+  {
+    id: "optical-brightener",
+    name: ["Optical", "Brightener", "(OB)"],
+    category: "brighteners",
+    image: "/categories/ob.png",
+    href: "/products/optical-brightener",
+    features: [[Sparkle, "Superior", "Brightness"], [CircleCheck, "True", "White Shade"]],
+  },
+  {
+    id: "calcium-carbonate",
+    name: ["Calcium", "Carbonate"],
+    category: "fillers",
+    image: "/categories/calcium.png",
+    href: "/products/calcium-carbonate",
+    features: [[Mountain, "High", "Purity"], [Settings, "Multi-Industry", "Use"]],
+  },
+  {
+    id: "barium",
+    name: ["Barium", "Sulphate"],
+    category: "fillers",
+    image: "/categories/titanium.png",
+    href: "/products/barium",
+    features: [[Weight, "High", "Density"], [ShieldCheck, "Chemically", "Inert"]],
+  },
+  {
+    id: "aluminium-powder",
+    name: ["Aluminium", "Powder"],
+    category: "metals",
+    image: "/categories/aluminium-powder.png",
+    href: "/products/aluminium-powder",
+    features: [[Sparkle, "Metallic", "Lustre"], [Sun, "Light", "Reflective"]],
+  },
 ];
 
-const TILTS = [-11, 8, -6, 12, -9, 6, -13, 9, -7, 11, -5, 10];
+const FILTERS = [
+  { id: "all", label: "All Products", icon: LayoutGrid },
+  { id: "waxes", label: "Waxes", icon: Layers },
+  { id: "pigments", label: "Pigments", icon: Mountain },
+  { id: "brighteners", label: "Brighteners", icon: Sparkles },
+  { id: "fillers", label: "Fillers", icon: CircleDashed },
+  { id: "metals", label: "Metal Powders", icon: Box },
+];
 
-export default function CenterOutProducts2({ products = PRODUCTS, limit }) {
-  const visibleProducts =
-    typeof limit === "number" ? products.slice(0, Math.max(0, limit)) : products;
-  const count = visibleProducts.length;
-  const columns = Math.max(1, Math.min(Math.ceil(count / 2), 6));
-  const thumbs = [...new Set(visibleProducts.map((product) => product.image))];
+const ARROW =
+  "mb-9 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#BBD8F5] bg-white text-[#0A2E5C] shadow-md transition-colors sm:h-11 sm:w-11 hover:border-[#1273EA] hover:bg-[#1273EA] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1273EA]";
 
+const HIGHLIGHTS = [
+  [Award, "Consistent", "Quality"],
+  [Layers, "Wide", "Product Range"],
+  [Truck, "Reliable", "Supply"],
+  [Headset, "Technical", "Support"],
+];
+
+function ProductCard({ product, number }) {
+  const { name, image, href, features } = product;
+
+  return (
+    <article className="group relative aspect-[304/280] w-full overflow-hidden rounded-[22px] border border-[#CFE4F8] bg-gradient-to-br from-white via-white to-[#E4F2FF] shadow-[0_8px_20px_-12px_rgba(11,42,74,0.35)] transition-[transform,box-shadow] duration-300 [container-type:inline-size] hover:-translate-y-1 hover:shadow-[0_16px_28px_-12px_rgba(11,86,180,0.4)] motion-reduce:transition-none">
+      <div aria-hidden="true" className="absolute inset-0 bg-[#CFE8FF]/60 [clip-path:polygon(62%_0,100%_0,100%_42%)]" />
+
+      <span aria-hidden="true" className="absolute left-[8cqw] top-[2.4cqw] rounded-[2.4cqw] bg-[#0A2E5C] px-[4.4cqw] py-[1cqw] text-[4cqw] font-semibold leading-[1.4] text-white">
+        {String(number).padStart(2, "0")}
+      </span>
+
+      <div className="absolute bottom-[3cqw] right-[1.5cqw] top-[10cqw] w-[56cqw]">
+        <Image
+          src={image}
+          alt=""
+          fill
+          unoptimized
+          sizes="200px"
+          className="object-contain object-bottom transition-transform duration-500 motion-safe:group-hover:scale-105"
+        />
+      </div>
+
+      <div className="relative flex h-full flex-col items-start pb-[4cqw] pl-[8cqw] pt-[14cqw]">
+        <h3 className="m-0 text-[6.6cqw] font-bold leading-[1.18] tracking-[-0.02em]">
+          {name.map((line) => (
+            <span key={line} className="block">{line} </span>
+          ))}
+        </h3>
+        <span aria-hidden="true" className="mt-[2.6cqw] h-[1.1cqw] w-[9cqw] shrink-0 rounded-full bg-[#1273EA]" />
+
+        <ul className="m-0 mt-[4cqw] list-none space-y-[3.5cqw] p-0">
+          {features.map(([Icon, first, second]) => (
+            <li key={first + second} className="flex items-center gap-[3.5cqw]">
+              <Icon aria-hidden="true" strokeWidth={1.8} className="h-[7.6cqw] w-[7.6cqw] shrink-0 text-[#1262C4]" />
+              <span className="text-[4.1cqw] font-medium leading-[1.3]">
+                {first}
+                <br />
+                {second}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <Link
+          href={href}
+          aria-label={`View ${name.join(" ")}`}
+          className="mt-auto inline-flex h-[11cqw] items-center gap-[2.5cqw] rounded-full bg-[#0A2E5C] px-[5.5cqw] text-[4.1cqw] font-semibold text-white transition-colors after:absolute after:inset-0 hover:bg-[#1273EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1273EA]"
+        >
+          View Product
+          <ArrowRight aria-hidden="true" className="h-[5cqw] w-[5cqw] transition-transform motion-safe:group-hover:translate-x-1" />
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+export default function CenterOutProducts2({
+  products = PRODUCTS,
+  limit,
+  heroImage = "/products/industrial-plant.webp",
+}) {
   const headingId = useId();
-  const [thumb, setThumb] = useState(0);
+  const [filter, setFilter] = useState("all");
+  const [locked, setLocked] = useState(false);
+  const swiperRef = useRef(null);
 
-  const sectionRef = useRef(null);
-  const listRef = useRef(null);
-  const thumbRef = useRef(null);
-
-  useLayoutEffect(() => {
-    if (!count) return undefined;
-    const media = gsap.matchMedia();
-
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from(listRef.current.children, {
-        y: 40,
-        autoAlpha: 0,
-        duration: 0.9,
-        ease: "power3.out",
-        stagger: 0.045,
-        scrollTrigger: { trigger: listRef.current, start: "top 80%", once: true },
-      });
-    });
-
-    return () => media.revert();
-  }, [count]);
-
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduced.matches || thumbs.length < 2) return undefined;
-
-    let inView = false;
-    let flip = null;
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-    });
-    observer.observe(sectionRef.current);
-
-    const timer = window.setInterval(() => {
-      if (!inView || document.hidden || !thumbRef.current) return;
-      flip = gsap
-        .timeline()
-        .to(thumbRef.current, { rotationY: 90, duration: 0.28, ease: "power2.in" })
-        .call(() => setThumb((current) => (current + 1) % thumbs.length))
-        .set(thumbRef.current, { rotationY: -90 })
-        .to(thumbRef.current, { rotationY: 0, duration: 0.5, ease: "power3.out" });
-    }, 2200);
-
-    return () => {
-      window.clearInterval(timer);
-      flip?.kill();
-      observer.disconnect();
-    };
-  }, [thumbs.length]);
-
-  if (!count) return null;
+  const limited =
+    typeof limit === "number" ? products.slice(0, Math.max(0, limit)) : products;
+  const visible = limited.filter(
+    (product) => filter === "all" || product.category === filter
+  );
 
   return (
     <section
-      ref={sectionRef}
       aria-labelledby={headingId}
-      className="relative flex min-h-[clamp(620px,92svh,760px)] flex-col items-center overflow-hidden bg-[#E8F3FB] px-3 pb-12 pt-7 text-[#0D293D] sm:min-h-[clamp(640px,100svh,960px)] sm:justify-center sm:px-12 sm:pb-16 sm:pt-9"
+      className={`${poppins.className} relative overflow-hidden bg-gradient-to-b from-white via-[#EEF7FF] to-[#E3F1FD] text-[#0A2448] py-16`}
     >
-      <div className="flex flex-col items-center text-center">
-        <h2
-          id={headingId}
-          className="whitespace-nowrap text-[clamp(23px,6.5vw,29px)] font-semibold leading-[1.02] tracking-[-0.055em] sm:text-[clamp(30px,3.65vw,60px)]"
-        >
-          Our{" "}
-          <span
-            aria-hidden="true"
-            className="relative -mx-[0.03em] inline-block h-[0.86em] w-[0.86em] align-[-0.13em]"
-            style={{ perspective: "500px" }}
-          >
-            <span ref={thumbRef} className="absolute inset-0 block">
-              <Image
-                src={thumbs[thumb % thumbs.length]}
-                alt=""
-                fill
-                unoptimized
-                sizes="60px"
-                draggable={false}
-                className="rotate-[-6deg] object-contain"
-              />
-            </span>
-          </span>{" "}
-          <br className="sm:hidden" />
-          Products
-        </h2>
-        <p className="mt-3 max-w-[44ch] text-[15px] leading-[1.5] text-[#456075] [text-wrap:balance] sm:mt-4 sm:text-[17px]">
-          Explore our range of industrial chemicals and raw materials.
-        </p>
-        <Link
-          href="/products"
-          className="mt-4 inline-flex h-12 items-center gap-2.5 whitespace-nowrap rounded-full bg-[#0D293D] px-6 text-[15px] font-semibold text-white transition-colors duration-300 hover:bg-[#006EBB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#006EBB] sm:mt-5"
-        >
-          View all products
-          <ArrowRight size={18} aria-hidden="true" />
-        </Link>
-      </div>
+      <svg aria-hidden="true" viewBox="0 0 1600 200" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-[26%] h-[180px] w-full">
+        <path d="M0 60C260 180 520 190 800 100S1340 10 1600 90V140C1340 60 1080 70 800 150S260 210 0 110Z" fill="#BBDFFF" opacity="0.35" />
+      </svg>
 
-      <ul
-        ref={listRef}
-        className="m-0 mt-6 flex w-full list-none flex-wrap justify-center gap-y-2 p-0 sm:gap-y-[18px]"
-        style={{ maxWidth: columns * 270, "--column": `${100 / columns}%` }}
-      >
-        {visibleProducts.map((product, index) => (
-          <li key={`${product.id}-${index}`} className="w-1/3 sm:w-[max(190px,var(--column))]">
-            <Link
-              href={product.href}
-              className="group block text-center outline-none"
-              style={{ "--tilt": `${TILTS[index % TILTS.length] * 0.22}deg` }}
+      <div className="relative w-full pb-8 [container-type:inline-size] xl:pb-[1cqw]">
+        <header className="relative flex flex-col xl:block xl:h-[11.3cqw]">
+          <div className="relative z-10 px-5 pb-6 pt-8 sm:px-8 xl:absolute xl:left-[3.6cqw] xl:top-[1.5cqw] xl:p-0">
+            <div className="flex items-center gap-3 xl:gap-[0.7cqw]">
+              <span className="text-[13px] font-semibold uppercase xl:text-[1.05cqw]">
+                Product Portfolio
+              </span>
+              <span aria-hidden="true" className="h-[3px] w-14 rounded-full bg-[#1273EA] xl:h-[0.2cqw] xl:w-[5cqw]" />
+            </div>
+            <h2 id={headingId} className="m-0 mt-1 text-[clamp(32px,7vw,52px)] font-bold leading-[1.15] tracking-[-0.03em] xl:mt-0 xl:whitespace-nowrap xl:text-[3.55cqw]">
+              Our Product <em className="text-[#1273EA]">Range</em>
+            </h2>
+            <p className="m-0 mt-2 max-w-[520px] text-[15px] leading-[1.55] text-[#3D5670] xl:mt-[0.3cqw] xl:w-[38cqw] xl:max-w-none xl:text-[1.08cqw] xl:leading-[1.4]">
+              A comprehensive range of industrial chemicals and raw materials for
+              diverse industrial applications.
+            </p>
+          </div>
+
+          <div className="relative h-[200px] bg-gradient-to-r from-[#BBDFFF] to-[#4A90D9] sm:h-[260px] xl:absolute xl:right-0 xl:top-0 xl:h-full xl:w-[59.5cqw] xl:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
+            <Image
+              src={heroImage}
+              alt=""
+              fill
+              unoptimized
+              sizes="(max-width: 1279px) 100vw, 60vw"
+              className="object-cover object-left"
+            />
+          </div>
+
+          <ul className="relative z-10 m-0 grid list-none grid-cols-2 gap-y-5 bg-gradient-to-r from-[#0D4585] to-[#06264E] px-4 py-5 text-white sm:grid-cols-4 xl:absolute xl:right-0 xl:top-[2.8cqw] xl:h-[7.6cqw] xl:w-[38.5cqw] xl:items-center xl:py-0 xl:pl-[4cqw] xl:pr-[0.8cqw] xl:[clip-path:polygon(12%_0,100%_0,100%_100%,0_100%)]">
+            {HIGHLIGHTS.map(([Icon, first, second]) => (
+              <li key={first} className="flex flex-col items-center gap-2 border-white/30 text-center xl:gap-[0.5cqw] xl:border-l xl:first:border-l-0">
+                <Icon aria-hidden="true" strokeWidth={1.6} className="h-8 w-8 xl:h-[2.4cqw] xl:w-[2.4cqw]" />
+                <span className="text-[13px] font-semibold leading-[1.3] xl:whitespace-nowrap xl:text-[0.92cqw]">
+                  {first}
+                  <br />
+                  {second}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </header>
+
+        <div role="group" aria-label="Filter products" className="flex flex-wrap justify-center gap-3 px-4 py-6 xl:gap-[1.65cqw] xl:pb-[2.5cqw] xl:pt-[1cqw]">
+          {FILTERS.map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={filter === id}
+              onClick={() => setFilter(id)}
+              className={`inline-flex h-11 cursor-pointer items-center justify-center gap-2.5 rounded-full border px-5 text-[14px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1273EA] xl:h-[3cqw] xl:min-w-[9cqw] xl:gap-[0.8cqw] xl:px-[2cqw] xl:text-[0.92cqw] ${
+                filter === id
+                  ? "border-transparent bg-gradient-to-r from-[#1273EA] to-[#0B4FB3] text-white shadow-[0_8px_16px_-8px_rgba(11,79,179,0.7)]"
+                  : "border-[#D3E6F8] bg-white hover:border-[#1273EA] hover:text-[#1273EA]"
+              }`}
             >
-              <span className="relative mx-auto block aspect-square w-[84%] rounded-[18px] transition-transform duration-300 [transform:rotate(var(--tilt))] group-hover:[transform:rotate(calc(var(--tilt)*0.4))_scale(1.08)] group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-[#006EBB] group-focus-visible:[transform:rotate(calc(var(--tilt)*0.4))_scale(1.08)] motion-reduce:transition-none">
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-[10%] -bottom-[7%] h-[17%]"
-                  style={{
-                    background:
-                      "radial-gradient(closest-side, rgba(13,41,61,0.26), rgba(13,41,61,0.09) 58%, rgba(13,41,61,0))",
-                  }}
-                />
-                <Image
-                  src={product.image}
-                  alt=""
-                  fill
-                  unoptimized
-                  sizes="(max-width: 639px) 31vw, 270px"
-                  draggable={false}
-                  className="object-contain"
-                />
-              </span>
-              <span className="mt-1.5 block min-h-[38px] px-1 text-[13px] font-semibold leading-[1.25] sm:text-[16px]">
-                {product.name}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+              <Icon aria-hidden="true" className="h-5 w-5 text-current xl:h-[1.6cqw] xl:w-[1.6cqw]" />
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2 px-2 sm:gap-3 sm:px-4">
+          <button
+            type="button"
+            aria-label="Previous products"
+            onClick={() => swiperRef.current?.slidePrev()}
+            className={`${ARROW} ${locked || visible.length < 2 ? "invisible" : ""}`}
+          >
+            <ArrowLeft aria-hidden="true" className="h-5 w-5" />
+          </button>
+          <div className="min-w-0 flex-1">
+          <Suspense fallback={<div aria-hidden="true" className="h-[340px]" />}>
+            <Swiper
+              key={filter}
+              modules={[Pagination, A11y]}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+                setLocked(swiper.isLocked);
+              }}
+              onLock={() => setLocked(true)}
+              onUnlock={() => setLocked(false)}
+              slidesPerView={1}
+              slidesPerGroup={1}
+              spaceBetween={16}
+              speed={700}
+              rewind
+              watchOverflow
+              centerInsufficientSlides
+              pagination={{ clickable: true }}
+              breakpoints={{
+                640: { slidesPerView: 2, slidesPerGroup: 2 },
+                1024: { slidesPerView: 3, slidesPerGroup: 3 },
+                1280: { slidesPerView: 5, slidesPerGroup: 5 },
+              }}
+              className="!pb-10 !pt-1 [--swiper-pagination-bottom:4px] [--swiper-pagination-color:#1273EA]"
+            >
+              {visible.map((product) => (
+                <SwiperSlide key={product.id}>
+                  <div className="mx-auto max-w-[380px]">
+                    <ProductCard product={product} number={limited.indexOf(product) + 1} />
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </Suspense>
+          </div>
+          <button
+            type="button"
+            aria-label="Next products"
+            onClick={() => swiperRef.current?.slideNext()}
+            className={`${ARROW} ${locked || visible.length < 2 ? "invisible" : ""}`}
+          >
+            <ArrowRight aria-hidden="true" className="h-5 w-5" />
+          </button>
+
+        </div>
+
+        {!visible.length && (
+          <p className="px-4 py-10 text-center">No products in this category.</p>
+        )}
+      </div>
     </section>
   );
-} 
+}
