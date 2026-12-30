@@ -169,4 +169,4 @@ export default function CenterOutProducts2({ products = PRODUCTS, limit }) {
       </ul>
     </section>
   );
-}
+} 
