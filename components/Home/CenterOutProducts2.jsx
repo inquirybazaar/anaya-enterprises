@@ -201,7 +201,7 @@ export default function CenterOutProducts2({
               <span aria-hidden="true" className="h-[3px] w-14 rounded-full bg-[#1273EA] xl:h-[0.2cqw] xl:w-[5cqw]" />
             </div>
             <h2 id={headingId} className="m-0 mt-1 text-[clamp(32px,7vw,52px)] font-bold leading-[1.15] tracking-[-0.03em] xl:mt-0 xl:whitespace-nowrap xl:text-[3.55cqw]">
-              Our Product <em className="text-[#1273EA]">Range</em>
+              Our Product <em className="text-gold">Range</em>
             </h2>
             <p className="m-0 mt-2 max-w-[520px] text-[15px] leading-[1.55] text-[#3D5670] xl:mt-[0.3cqw] xl:w-[38cqw] xl:max-w-none xl:text-[1.08cqw] xl:leading-[1.4]">
               A comprehensive range of industrial chemicals and raw materials for
@@ -243,7 +243,7 @@ export default function CenterOutProducts2({
               onClick={() => setFilter(id)}
               className={`inline-flex h-11 cursor-pointer items-center justify-center gap-2.5 rounded-full border px-5 text-[14px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1273EA] xl:h-[3cqw] xl:min-w-[9cqw] xl:gap-[0.8cqw] xl:px-[2cqw] xl:text-[0.92cqw] ${
                 filter === id
-                  ? "border-transparent bg-gradient-to-r from-[#1273EA] to-[#0B4FB3] text-white shadow-[0_8px_16px_-8px_rgba(11,79,179,0.7)]"
+                  ? "border-transparent bg-[#123F6E] text-white shadow-[0_8px_16px_-8px_rgba(11,79,179,0.7)]"
                   : "border-[#D3E6F8] bg-white hover:border-[#1273EA] hover:text-[#1273EA]"
               }`}
             >

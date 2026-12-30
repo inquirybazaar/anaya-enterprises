@@ -26,7 +26,7 @@ const STATS = [
   { icon: Building2, value: "8", label: ["Years of", "Experience"] },
   { icon: Warehouse, value: "2", label: ["Company", "Warehouses"] },
   { icon: Handshake, value: "400", label: ["Active", "Customers"] },
-  { icon: Globe, label: ["Global", "Sourcing", "Network"] },
+  // { icon: Globe, label: ["Global", "Sourcing", "Network"] },
 ];
 
 const REASONS = [
@@ -94,7 +94,7 @@ export default function AboutUs2({
         <div className="relative flex flex-col xl:min-h-[36cqw] xl:justify-center">
           <div className="relative z-10 px-5 py-12 sm:px-10 sm:py-14 xl:w-[50cqw] xl:py-[3cqw] xl:pl-[4.4cqw] xl:pr-0">
             <div className="about-reveal flex items-center gap-3 xl:gap-[0.85cqw]">
-              <span aria-hidden="true" className="h-[5px] w-10 rounded-full bg-[#38B6FF] xl:h-[0.42cqw] xl:w-[2.75cqw]" />
+              <span aria-hidden="true" className="h-[5px] w-10 rounded-full bg-gold xl:h-[0.42cqw] xl:w-[2.75cqw]" />
               <span className="text-[13px] font-medium uppercase tracking-[0.02em] sm:text-[15px] xl:text-[1.12cqw]">
                 About Our Company
               </span>
@@ -106,7 +106,7 @@ export default function AboutUs2({
             >
               Your Trusted Partner in{" "}
               <br className="hidden sm:block" />
-              Industrial <em className="text-[#1C9BEF]">Raw Materials.</em>
+              Industrial <em className="text-gold">Raw Materials.</em>
             </h2>
 
             <p className="about-reveal mt-5 max-w-[640px] text-[15px] leading-[1.65] text-[#3D5670] sm:text-[17px] xl:mt-[1.5cqw] xl:w-[36cqw] xl:max-w-none xl:text-[1.16cqw] xl:leading-[1.6]">
@@ -118,7 +118,7 @@ export default function AboutUs2({
             <div className="about-reveal mt-8 flex flex-wrap gap-4 xl:mt-[2.25cqw] xl:gap-[1.25cqw]">
               <Link
                 href={productsHref}
-                className="group inline-flex h-12 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#35B4FA] to-[#1686DB] px-7 text-[15px] font-semibold text-white shadow-[0_8px_18px_-8px_rgba(22,134,219,0.7)] transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B2A4A] xl:h-[3.6cqw] xl:w-[15.2cqw] xl:gap-[0.9cqw] xl:px-0 xl:text-[1.15cqw]"
+                className="group inline-flex h-12 items-center justify-center gap-3 rounded-full bg-gradient-to-br from-[#123F6E] to-[#082747] px-7 text-[15px] font-semibold text-white shadow-[0_8px_18px_-8px_rgba(22,134,219,0.7)] transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B2A4A] xl:h-[3.6cqw] xl:w-[15.2cqw] xl:gap-[0.9cqw] xl:px-0 xl:text-[1.15cqw]"
               >
                 Explore Products
                 <ArrowRight aria-hidden="true" className="h-5 w-5 transition-transform motion-safe:group-hover:translate-x-1 xl:h-[1.25cqw] xl:w-[1.25cqw]" />
@@ -140,7 +140,7 @@ export default function AboutUs2({
                   <Icon aria-hidden="true" strokeWidth={1.5} className="mt-1 h-8 w-8 shrink-0 xl:h-[2.35cqw] xl:w-[2.35cqw]" />
                   <p className="m-0 text-[13px] leading-[1.35] xl:whitespace-nowrap xl:text-[0.95cqw]">
                     {value && (
-                      <strong className="block text-[22px] font-bold leading-[1.2] text-[#1C9BEF] xl:text-[1.55cqw]">
+                      <strong className="block text-[22px] font-bold leading-[1.2] text-gold xl:text-[1.55cqw]">
                         {value}
                       </strong>
                     )}
@@ -165,7 +165,7 @@ export default function AboutUs2({
                   />
                 </clipPath>
               </defs>
-              <path d="M136 0C40 120 -5 250 2 380C8 470 35 545 75 595H1052V0Z" fill="#46BDFD" />
+              <path d="M136 0C40 120 -5 250 2 380C8 470 35 545 75 595H1052V0Z" fill="#b17f1c" />
             </svg>
             <div className="absolute inset-0 bg-[#0B2F57]" style={{ clipPath: `url(#${clipId})` }}>
               <Image
@@ -190,7 +190,7 @@ export default function AboutUs2({
                   Why <br className="hidden xl:block" />
                   Choose Us?
                 </h3>
-                <span aria-hidden="true" className="mt-4 h-[5px] w-20 rounded-full bg-[#46BDFD] xl:mt-[1cqw] xl:h-[0.4cqw] xl:w-[5.5cqw]" />
+                <span aria-hidden="true" className="mt-4 h-[5px] w-20 rounded-full bg-gold xl:mt-[1cqw] xl:h-[0.4cqw] xl:w-[5.5cqw]" />
               </div>
             </div>
 
@@ -200,7 +200,7 @@ export default function AboutUs2({
                   key={title.join(" ")}
                   className="flex items-center gap-4 xl:gap-[1cqw] xl:border-l xl:border-[#D3E2EF] xl:pl-[1.4cqw] xl:first:border-l-0 xl:first:pl-0"
                 >
-                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-white to-[#E2F2FE] text-[#1C9BEF] shadow-[0_6px_16px_-6px_rgba(11,42,74,0.3)] xl:h-[5.3cqw] xl:w-[5.3cqw] xl:rounded-[1cqw]">
+                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-white to-[#E2F2FE] text-gold shadow-[0_6px_16px_-6px_rgba(11,42,74,0.3)] xl:h-[5.3cqw] xl:w-[5.3cqw] xl:rounded-[1cqw]">
                     <Icon aria-hidden="true" strokeWidth={1.8} className="h-8 w-8 xl:h-[2.9cqw] xl:w-[2.9cqw]" />
                   </span>
                   <div>

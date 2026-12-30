@@ -156,7 +156,7 @@ export default function DirectorsSection() {
               id="directors-heading"
               className="text-[length:clamp(32px,8vw,56px)] font-extrabold leading-[1.2] tracking-[-0.02em] lg:whitespace-nowrap lg:text-[length:calc(77.5*var(--u))] lg:leading-[calc(76*var(--u))]"
             >
-              Meet Our <span className="text-[#0B5FA8]">Directors</span>
+              Meet Our <span className="text-gold">Directors</span>
             </h2>
             <p className="mx-auto max-w-[520px] text-base leading-normal text-[#142F4E] lg:max-w-none lg:text-[length:calc(21*var(--u))] lg:leading-[calc(30*var(--u))]">
               Experienced leadership driving our commitment to quality, reliability and long-term partnerships.
@@ -168,9 +168,13 @@ export default function DirectorsSection() {
             className="w-full max-w-[420px] rounded-[56px_24px_24px_24px] border-[1.5px] border-[#B5D9F4] bg-gradient-to-br from-white to-[#EDF6FE] p-7 lg:absolute lg:left-[calc(53*var(--u))] lg:top-[calc(229*var(--u))] lg:h-[calc(337*var(--u))] lg:w-[calc(428*var(--u))] lg:max-w-none lg:rounded-[calc(76*var(--u))_calc(30*var(--u))_calc(30*var(--u))] lg:px-[calc(32*var(--u))] lg:py-[calc(28*var(--u))]"
           >
             <Building2 className="h-16 w-16 text-[#1479C9] lg:h-[calc(84*var(--u))] lg:w-[calc(84*var(--u))]" strokeWidth={1.6} aria-hidden="true" />
-            <h3 className="mt-2 text-3xl font-extrabold lg:mt-[calc(12*var(--u))] lg:whitespace-nowrap lg:text-[length:calc(37*var(--u))] lg:leading-[calc(46*var(--u))]">
-              <span className="text-[#0B6BBA]">Aanya</span> Enterprises
-            </h3>
+<h3 className="mt-2 text-3xl font-extrabold lg:mt-[calc(12*var(--u))] lg:whitespace-nowrap lg:text-[length:calc(37*var(--u))] lg:leading-[calc(46*var(--u))]">
+  <span className="bg-gradient-to-br from-[#123F6E] to-[#082747] bg-clip-text text-transparent">
+    Aanya
+  </span>{" "}
+  Enterprises
+</h3>
+
             <span className="mb-4 mt-2.5 block h-1 w-[72px] rounded-full bg-[#EAA91F] lg:mb-[calc(18*var(--u))] lg:mt-[calc(8*var(--u))] lg:h-[calc(5*var(--u))] lg:w-[calc(84*var(--u))]" />
             <p className="text-[17px] leading-normal text-[#142F4E] lg:text-[length:calc(22*var(--u))] lg:leading-[calc(32*var(--u))]">Supplies high-quality raw materials and chemical solutions for a wide range of industries.</p>
           </div>
@@ -193,7 +197,7 @@ export default function DirectorsSection() {
                 data-anim="side"
                 className={`flex gap-5 border-b border-[#D5E3F0] py-4 lg:h-[calc(133*var(--u))] lg:items-start lg:gap-[calc(22*var(--u))] lg:py-4 ${feature.offset}`}
               >
-                <span className="flex h-[68px] w-[68px] flex-none items-center justify-center rounded-2xl bg-[#E3F1FC] text-[#0F6CBD] lg:h-[calc(90*var(--u))] lg:w-[calc(92*var(--u))] lg:rounded-[calc(20*var(--u))] [&>svg]:h-[62%] [&>svg]:w-[62%]">{feature.icon}</span>
+                <span className="flex h-[68px] w-[68px] flex-none items-center justify-center rounded-2xl bg-[#123F6E] text-gold lg:h-[calc(90*var(--u))] lg:w-[calc(92*var(--u))] lg:rounded-[calc(20*var(--u))] [&>svg]:h-[62%] [&>svg]:w-[62%]">{feature.icon}</span>
                 <div>
                   <h3 className="text-lg font-extrabold lg:mt-[calc(3*var(--u))] lg:whitespace-nowrap lg:text-[length:calc(23*var(--u))] lg:leading-[calc(30*var(--u))]">{feature.title}</h3>
                   <p className="mt-1 text-[15px] leading-[1.4] text-[#142F4E] lg:mt-[calc(3*var(--u))] lg:whitespace-nowrap lg:text-[length:calc(19.5*var(--u))] lg:leading-[calc(26*var(--u))]">

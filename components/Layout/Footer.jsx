@@ -217,7 +217,7 @@ export default function Footer({
           <h2 className="max-w-[580px] text-[clamp(23px,2.7vw,36px)] font-semibold leading-[1.18] tracking-[-0.035em]">
             Need the right materials
 
-            <span className="block text-primary">
+            <span className="block text-gold">
               for your business?
             </span>
           </h2>

@@ -342,7 +342,7 @@ export default function Testimonials() {
           type="button"
           onClick={() => engine.current?.step(-1)}
           aria-label="Previous testimonial"
-          className="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-ink/25 text-ink transition-colors duration-300 hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          className="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-ink/25 text-ink transition-colors duration-300 hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary bg-[#123F6E] text-white"
         >
           <ArrowLeft size={20} strokeWidth={1.5} aria-hidden="true" />
         </button>
@@ -362,7 +362,7 @@ export default function Testimonials() {
             type="button"
             onClick={togglePause}
             aria-label={isPaused ? "Start rotation" : "Pause rotation"}
-            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink transition-colors duration-300 hover:bg-ink/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary motion-reduce:hidden"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink transition-colors duration-300 hover:bg-ink/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary motion-reduce:hidden  bg-[#123F6E] text-white"
           >
             {isPaused
               ? <Play size={16} fill="currentColor" strokeWidth={0} aria-hidden="true" />
@@ -374,7 +374,7 @@ export default function Testimonials() {
           type="button"
           onClick={() => engine.current?.step(1)}
           aria-label="Next testimonial"
-          className="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-white transition-colors duration-300 hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          className="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-white transition-colors duration-300 hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 !bg-[#123F6E] text-white"
         >
           <ArrowRight size={20} strokeWidth={1.5} aria-hidden="true" />
         </button>

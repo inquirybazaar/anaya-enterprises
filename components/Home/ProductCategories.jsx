@@ -61,7 +61,7 @@ function CategoryCard({ category, number, featured }) {
         </p>
 
         <span className={`flex items-center gap-3 font-bold text-[#06184a] ${featured ? "mt-7 text-[17px] xl:mt-[2.2cqw] xl:gap-[1.1cqw] xl:text-[1.15cqw]" : "mt-4 text-[14px] xl:mt-[0.8cqw] xl:gap-[0.9cqw] xl:text-[0.93cqw]"}`}>
-          <span className={`flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0a5bc8] to-[#062a6e] text-white transition-transform motion-safe:group-hover:translate-x-1 ${featured ? "h-12 w-12 xl:h-[2.9cqw] xl:w-[2.9cqw]" : "h-9 w-9 xl:h-[2.2cqw] xl:w-[2.2cqw]"}`}>
+          <span className={`flex shrink-0 items-center justify-center rounded-full bg-gold text-white transition-transform motion-safe:group-hover:translate-x-1 ${featured ? "h-12 w-12 xl:h-[2.9cqw] xl:w-[2.9cqw]" : "h-9 w-9 xl:h-[2.2cqw] xl:w-[2.2cqw]"}`}>
             <ArrowRight aria-hidden="true" className="h-1/2 w-1/2" />
           </span>
           Explore {title}
@@ -143,7 +143,7 @@ export default function ProductCategories({ headerImage = "/industry.png" }) {
             </div>
             <h2 id={headingId} className="mt-3 text-[34px] font-bold leading-[1.08] tracking-[-0.02em] text-[#06184a] sm:text-[46px] xl:mt-[0.6cqw] xl:text-[3cqw]">
               Find the right materials{" "}
-              <span className="block text-[#0a4fc4]">for every application</span>
+              <span className="block text-gold">for every application</span>
             </h2>
             <p className="mt-3 text-[15px] text-[#24365f] sm:text-[17px] xl:mt-[0.6cqw] xl:text-[1.2cqw]">
               Discover our key product categories for diverse industrial and manufacturing needs.
