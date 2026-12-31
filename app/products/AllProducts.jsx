@@ -17,7 +17,7 @@ const CATEGORIES = [
   { label: "All Products", value: "all" },
   { label: "Titanium", value: "titanium-dioxide" },
   { label: "Wax", value: "wax" },
-  { label: "OB", value: "ob" },
+  { label: "Optical Brightener", value: "ob" },
   { label: "Lithopone", value: "lithopone" },
   { label: "Calcium", value: "calcium" },
   { label: "Barium", value: "barium" },

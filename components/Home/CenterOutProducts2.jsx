@@ -20,7 +20,7 @@ const FILTERS = [
   { id: "all", label: "All Products", icon: LayoutGrid },
   { id: "titanium-dioxide", label: "Titanium Dioxide", icon: Sun },
   { id: "wax", label: "Wax", icon: Droplet },
-  { id: "ob", label: "OB", icon: Sparkles },
+  { id: "ob", label: "Optical Brightener", icon: Sparkles },
   { id: "calcium", label: "Calcium", icon: Mountain },
   { id: "aluminium-powder", label: "Aluminium Powder", icon: Box },
   { id: "barium", label: "Barium", icon: Weight },

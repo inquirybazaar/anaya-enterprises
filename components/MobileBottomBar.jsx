@@ -24,7 +24,7 @@ const noopSubscribe = () => () => {};
 const categoryList = [
   { name: "Titanium Dioxide", slug: "titanium-dioxide" },
   { name: "Wax", slug: "wax" },
-  { name: "OB", slug: "ob" },
+  { name: "Optical Brightener", slug: "ob" },
   { name: "Lithopone", slug: "lithopone" },
   { name: "Calcium", slug: "calcium" },
   { name: "Barium", slug: "barium" },
