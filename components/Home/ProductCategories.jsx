@@ -53,7 +53,7 @@ function CategoryCard({ category, number, featured }) {
           <span className="h-[3px] w-8 rounded-full bg-[#0a4fc4] xl:w-[2cqw]" />
         </span>
 
-        <h3 className={`font-bold leading-[1.1] tracking-[-0.02em] text-[#06184a] ${featured ? "mt-2 text-[26px] md:mt-5 md:text-[64px] xl:mt-[1.6cqw] xl:text-[5.2cqw]" : "mt-2 text-[26px] xl:mt-[0.6cqw] xl:text-[1.85cqw]"}`}>
+        <h3 className={`font-bold leading-[1.1] tracking-[-0.02em] text-[#06184a] ${featured ? "mt-2 text-[26px] md:mt-5 md:text-[64px] xl:mt-[1.6cqw] xl:text-[4.2cqw]" : "mt-2 text-[26px] xl:mt-[0.6cqw] xl:text-[1.85cqw]"}`}>
           {title}
         </h3>
         <p className={`text-[#24365f] ${featured ? "mt-2 text-[14px] leading-[1.35] md:mt-4 md:max-w-[320px] md:text-[18px] md:leading-[1.4] xl:mt-[1.2cqw] xl:max-w-none xl:text-[1.3cqw]" : "mt-2 text-[14px] leading-[1.35] xl:mt-[0.4cqw] xl:text-[0.98cqw]"}`}>
