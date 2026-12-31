@@ -17,8 +17,25 @@ const STEPS = [
 // Point in the bag's journey (0 to 1) at which each step lights up
 const REVEAL_AT = [0, 0.22, 0.44, 0.68, 0.9];
 
+// Extra scroll distance (px) while the section is held on large screens
+const PIN_SCROLL = 1600;
+
+// position: sticky stops working if a parent element clips or scrolls its content
+function stickyIsBlocked(element) {
+  const clips = (node) => {
+    const { overflowX, overflowY } = getComputedStyle(node);
+    return /hidden|auto|scroll/.test(`${overflowX} ${overflowY}`);
+  };
+  for (let node = element.parentElement; node && node !== document.body; node = node.parentElement) {
+    if (clips(node)) return true;
+  }
+  return clips(document.body) && clips(document.documentElement);
+}
+
 export default function OurProcess({ bagImage = "/categories/titanium.png" }) {
+  const wrapperRef = useRef(null);
   const sectionRef = useRef(null);
+  const sceneRef = useRef(null);
   const bagRef = useRef(null);
   const truckRef = useRef(null);
   const headingId = useId();
@@ -28,32 +45,38 @@ export default function OurProcess({ bagImage = "/categories/titanium.png" }) {
 
     mm.add(
       {
-        desktop: "(min-width: 1024px)",
-        mobile: "(max-width: 1023px)",
+        all: "all",
+        large: "(min-width: 1024px) and (min-height: 640px)",
         reduce: "(prefers-reduced-motion: reduce)",
       },
       (context) => {
-        const { desktop, reduce } = context.conditions;
+        const { large, reduce } = context.conditions;
+        const wrapper = wrapperRef.current;
+        const section = sectionRef.current;
         const bag = bagRef.current;
         const truck = truckRef.current;
 
         // Distance from the bag's start to just beside the truck
         const distance = () =>
-          Math.max(0, truck.offsetLeft - bag.offsetLeft - bag.offsetWidth - 24);
+          Math.max(0, truck.offsetLeft - bag.offsetLeft - bag.offsetWidth - 8);
 
         if (reduce) {
-          gsap.set(bag, { x: distance });
-          return;
+          const place = () => gsap.set(bag, { x: distance() });
+          place();
+          ScrollTrigger.addEventListener("refresh", place);
+          return () => ScrollTrigger.removeEventListener("refresh", place);
         }
+
+        // Hold the section only if all of it fits on the screen
+        const pinned =
+          large && section.offsetHeight <= window.innerHeight && !stickyIsBlocked(wrapper);
+        if (pinned) wrapper.dataset.pinned = "true";
 
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: desktop ? sectionRef.current : bag.parentElement,
-            start: desktop ? "top top" : "top 90%",
-            end: desktop ? "+=1600" : "top 30%",
-            pin: desktop ? sectionRef.current : false,
-            pinSpacing: true,
-            anticipatePin: 1,
+            trigger: pinned ? wrapper : sceneRef.current,
+            start: pinned ? "top top" : "clamp(top 90%)",
+            end: pinned ? "bottom bottom" : "clamp(top 35%)",
             scrub: 0.6,
             invalidateOnRefresh: true,
           },
@@ -61,9 +84,8 @@ export default function OurProcess({ bagImage = "/categories/titanium.png" }) {
 
         tl.to(bag, { x: distance, duration: 1, ease: "none" }, 0);
 
-        const steps = gsap.utils.toArray(".process-step");
-        steps.forEach((step, i) => {
-          if (desktop) {
+        gsap.utils.toArray(".process-step").forEach((step, i) => {
+          if (pinned) {
             if (i === 0) return;
             tl.fromTo(step, { opacity: 0.35 }, { opacity: 1, duration: 0.08 }, REVEAL_AT[i]);
           } else {
@@ -72,28 +94,39 @@ export default function OurProcess({ bagImage = "/categories/titanium.png" }) {
               { opacity: 0.35 },
               {
                 opacity: 1,
-                scrollTrigger: { trigger: step, start: "top 85%", end: "top 65%", scrub: true },
+                scrollTrigger: {
+                  trigger: step,
+                  start: "clamp(top 90%)",
+                  end: "clamp(top 70%)",
+                  scrub: true,
+                },
               }
             );
           }
         });
 
-        // Short hold so the finished state is visible before the pin releases
-        tl.to({}, { duration: 0.15 });
+        // Short hold so the finished state is visible before the section releases
+        if (pinned) tl.to({}, { duration: 0.15 });
+
+        return () => delete wrapper.dataset.pinned;
       },
-      sectionRef
+      wrapperRef
     );
 
     return () => mm.revert();
   }, []);
 
   return (
-    // This block wrapper keeps GSAP's pin spacing working inside flex layouts
-    <div>
+    // When pinned, the wrapper is tall and the section sticks inside it
+    <div
+      ref={wrapperRef}
+      style={{ "--pin-scroll": `${PIN_SCROLL}px` }}
+      className="group/process relative w-full min-w-0 data-[pinned]:h-[calc(100vh+var(--pin-scroll))]"
+    >
     <section
       ref={sectionRef}
       aria-labelledby={headingId}
-      className="overflow-hidden bg-[#e3f2fd] pt-16 text-[#0d2941] lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pt-20"
+      className="overflow-hidden bg-[#e3f2fd] pt-12 text-[#0d2941] sm:pt-16 lg:pt-20 group-data-[pinned]/process:sticky group-data-[pinned]/process:top-0 group-data-[pinned]/process:flex group-data-[pinned]/process:h-screen group-data-[pinned]/process:flex-col group-data-[pinned]/process:justify-center"
     >
       <div className="mx-auto w-full max-w-[1540px] px-5 sm:px-8 lg:px-[5%]">
         <h2
@@ -103,7 +136,7 @@ export default function OurProcess({ bagImage = "/categories/titanium.png" }) {
           From Requirement to Delivery
         </h2>
 
-        <ol className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
+        <ol className="mt-8 grid gap-6 sm:mt-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:gap-8">
           {STEPS.map(([title, text], i) => (
             <li key={title} className="process-step">
               <h3 className="text-[19px] font-bold leading-snug xl:text-[24px]">
@@ -118,9 +151,9 @@ export default function OurProcess({ bagImage = "/categories/titanium.png" }) {
       </div>
 
       {/* Scene: bag travels to the truck */}
-      <div aria-hidden="true" className="relative mx-auto mt-6 h-[clamp(130px,13vw,200px)] w-full max-w-[1540px] shrink-0">
-        <div ref={bagRef} className="absolute bottom-0 left-[5%] z-10 w-[clamp(70px,8.4vw,128px)]">
-          <img src={bagImage} alt="" className="block h-[clamp(96px,11vw,165px)] w-full object-contain object-bottom" />
+      <div ref={sceneRef} aria-hidden="true" className="relative mx-auto mt-6 h-[clamp(120px,13vw,200px)] w-full max-w-[1540px] shrink-0">
+        <div ref={bagRef} className="absolute bottom-0 left-[5%] z-10 w-[clamp(56px,11vw,90px)] lg:w-[clamp(86px,8.4vw,128px)]">
+          <img src={bagImage} alt="" className="block h-[clamp(80px,17vw,130px)] lg:h-[clamp(112px,11vw,165px)] w-full object-contain object-bottom" />
           {/* Pallet */}
           <svg viewBox="0 0 128 28" className="block w-full">
             <path fill="#dfa95c" d="M0 0h128v8H0zM0 21h128v7H0z" />
@@ -128,7 +161,7 @@ export default function OurProcess({ bagImage = "/categories/titanium.png" }) {
           </svg>
         </div>
 
-        <div ref={truckRef} className="absolute -bottom-1 right-[5%] w-[clamp(170px,21.3vw,330px)]">
+        <div ref={truckRef} className="absolute -bottom-1 right-[5%] w-[clamp(140px,38vw,250px)] lg:w-[clamp(218px,21.3vw,330px)]">
           <svg viewBox="0 0 330 140" className="block w-full">
             <rect width="224" height="106" rx="5" fill="#0d2941" />
             <path fill="#0277d4" d="M232 32h54l37 37v39h-91z" />
