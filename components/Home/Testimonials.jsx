@@ -283,7 +283,7 @@ className="mt-3 text-[34px] font-bold leading-[1.08] tracking-[-0.02em] text-[#0
               className="absolute left-1/2 top-3 h-[var(--tall)] w-[var(--card)] will-change-transform"
               style={{ transform: cardTransform(loop(item.slot - 0.5, SLOTS), 1) }}
             >
-              <figure className="m-0 flex h-full flex-col rounded-[24px] bg-soft p-6 md:rounded-[clamp(22px,2vw,36px)] md:p-[clamp(20px,2.1vw,40px)]">
+              <figure className="m-0 flex h-full flex-col rounded-[24px] bg-[#123F6E] text-white p-6 md:rounded-[clamp(22px,2vw,36px)] md:p-[clamp(20px,2.1vw,40px)]">
                 <figcaption className="flex items-center justify-between gap-4">
                   <span className="relative block h-[64px] w-[64px] shrink-0 overflow-hidden rounded-full bg-tint md:h-[clamp(56px,5.4vw,100px)] md:w-[clamp(56px,5.4vw,100px)]">
                     <Image
@@ -307,11 +307,11 @@ className="mt-3 text-[34px] font-bold leading-[1.08] tracking-[-0.02em] text-[#0
                 </figcaption>
 
                 <blockquote className="m-0 mt-auto text-[16px] italic leading-[1.35] tracking-[-0.01em] md:text-[clamp(15px,1.35vw,25px)]">
-                  <span aria-hidden="true" className="mr-[0.1em] text-[1.7em] leading-[0] text-primary align-[-0.28em]">
+                  <span aria-hidden="true" className="mr-[0.1em] text-[1.7em] leading-[0] text-gold align-[-0.28em]">
                     &ldquo;
                   </span>
                   {item.review}
-                  <span aria-hidden="true" className="ml-[0.1em] text-[1.7em] leading-[0] text-primary align-[-0.42em]">
+                  <span aria-hidden="true" className="ml-[0.1em] text-[1.7em] leading-[0] text-gold align-[-0.42em]">
                     &rdquo;
                   </span>
                 </blockquote>
