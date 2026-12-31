@@ -88,7 +88,7 @@ export default function AboutHero({
     <section
       ref={sectionRef}
       aria-label="About Aanya Enterprises"
-      className="overflow-hidden bg-white px-5 pb-8 pt-9 sm:px-8 sm:pb-12 sm:pt-29 lg:px-[4%] lg:pb-14"
+      className="overflow-hidden bg-white px-5 pb-8 pt-9 sm:px-8 sm:pb-12 sm:pt-29 lg:px-[4%] lg:pb-14 py-8 sm:py-12" 
     >
       <div className="mx-auto max-w-[1600px]">
 

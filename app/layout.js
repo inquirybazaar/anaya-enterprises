@@ -2,6 +2,7 @@ import { Albert_Sans, Geist_Mono, Lora } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Layout/Navbar";
 import Footer from "@/components/Layout/Footer";
+import PageWrapper from "./PageWrapper";
 
 const albertSans = Albert_Sans({
   variable: "--font-albert-sans",
@@ -29,7 +30,11 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${albertSans.variable} ${lora.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col" suppressHydrationWarning> <Navbar overlay />{children} <Footer/></body>
+<body className="min-h-full flex flex-col" suppressHydrationWarning>
+  <Navbar overlay />
+  <PageWrapper>{children}</PageWrapper>
+  <Footer />
+</body>
     </html>
   );
 }

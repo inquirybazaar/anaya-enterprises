@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-// ================= NAVIGATION =================
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -12,7 +11,6 @@ const NAV_LINKS = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-// ================= CATEGORIES =================
 
 const CATEGORIES = [
   {
