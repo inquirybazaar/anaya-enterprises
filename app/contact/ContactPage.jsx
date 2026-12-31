@@ -208,7 +208,7 @@ function EnquiryForm({ endpoint }) {
   }
 
   return (
-    <div className="contact-form min-w-0">
+    <div className="contact-form min-w-0 py-4">
       <SectionHeading id="enquiry-heading">Send us an enquiry</SectionHeading>
 
       <form

@@ -1,24 +1,46 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { FaHome, FaIdBadge, FaBoxes, FaMailBulk, FaPhoneAlt } from "react-icons/fa";
-import { contact } from "@/data/content";
-import { categoryList, catalogue } from "@/data/products";
-import { handleCallClick } from "@/lib/track";
+import { Boxes, House, IdCard, Mail, Phone } from "lucide-react";
+import { contact } from "@/libs/contact";
+import { PRODUCTS } from "@/libs/products";
+import { handleCallClick } from "@/libs/track";
 
 const itemCls =
-  "flex h-16 flex-col items-center justify-end gap-1 pb-2 text-[12px] max-[360px]:text-[11px] font-medium leading-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand";
+  "flex h-16 flex-col items-center justify-end gap-1 pb-2 text-[12px] max-[360px]:text-[11px] font-medium leading-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary";
 
 const SHEET_ANIMATION_MS = 220;
+
+const noopSubscribe = () => () => {};
+
+const categoryList = [
+  { name: "Titanium Dioxide", slug: "titanium-dioxide" },
+  { name: "Wax", slug: "wax" },
+  { name: "OB", slug: "ob" },
+  { name: "Lithopone", slug: "lithopone" },
+  { name: "Calcium", slug: "calcium" },
+  { name: "Barium", slug: "barium" },
+  { name: "Aluminium Powder", slug: "aluminium-powder" },
+].map((c) => ({
+  ...c,
+  // categories with no items in products.js show one card on the products page
+  count: PRODUCTS.filter((p) => p.category === c.slug).length || 1,
+}));
 
 function Item({ href, label, Icon, active }) {
   return (
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`${itemCls} ${active ? "text-brand" : "text-black"}`}
+      className={`${itemCls} ${active ? "text-primary" : "text-black"}`}
     >
       <Icon size={22} aria-hidden="true" />
       <span className="whitespace-nowrap">{label}</span>
@@ -39,10 +61,14 @@ export default function MobileBottomBar() {
   const closeBtnRef = useRef(null);
   const closeTimer = useRef(null);
 
-  // Category and product pages live at /<slug>, so they count as "Products" too.
-  const productsActive =
-    pathname === "/products" ||
-    [...categoryList, ...catalogue].some((entry) => pathname === `/${entry.slug}`);
+  // false on the server and during hydration, true afterwards
+  const hydrated = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false
+  );
+  const currentPath = hydrated ? pathname : "";
+  const productsActive = currentPath.startsWith("/products");
 
   const showSearch = categoryList.length > 8;
   const filtered = query.trim()
@@ -135,7 +161,7 @@ export default function MobileBottomBar() {
   const goToCategory = (slug) => {
     closeSheet(false);
     setTimeout(() => {
-      router.push(`/${slug}`);
+      router.push(`/products?category=${slug}`);
     }, SHEET_ANIMATION_MS + 20);
   };
 
@@ -147,14 +173,14 @@ export default function MobileBottomBar() {
       >
         <ul className="grid grid-cols-5">
           <li>
-            <Item href="/" label="Home" Icon={FaHome} active={pathname === "/"} />
+            <Item href="/" label="Home" Icon={House} active={currentPath === "/"} />
           </li>
           <li>
             <Item
               href="/about"
               label="About Us"
-              Icon={FaIdBadge}
-              active={pathname === "/about"}
+              Icon={IdCard}
+              active={currentPath === "/about"}
             />
           </li>
           <li>
@@ -165,10 +191,10 @@ export default function MobileBottomBar() {
               aria-haspopup="dialog"
               aria-expanded={mounted}
               aria-current={productsActive ? "page" : undefined}
-              className={`${itemCls} relative ${productsActive ? "text-brand" : "text-black"}`}
+              className={`${itemCls} relative ${productsActive ? "text-primary" : "text-black"}`}
             >
               <span className="absolute -top-5 grid h-14 w-14 place-items-center rounded-full bg-[#ffcc00] text-black shadow-[0_4px_12px_rgba(15,37,87,0.22)]">
-                <FaBoxes size={24} aria-hidden="true" />
+                <Boxes size={24} aria-hidden="true" />
               </span>
               <span className="text-[13px] max-[360px]:text-[11px]">Products</span>
             </button>
@@ -177,8 +203,8 @@ export default function MobileBottomBar() {
             <Item
               href="/contact"
               label="Contact Us"
-              Icon={FaMailBulk}
-              active={pathname === "/contact"}
+              Icon={Mail}
+              active={currentPath === "/contact"}
             />
           </li>
           <li>
@@ -187,7 +213,7 @@ export default function MobileBottomBar() {
               onClick={() => handleCallClick({ source: "website" })}
               className={`${itemCls} text-black`}
             >
-              <FaPhoneAlt size={20} aria-hidden="true" />
+              <Phone size={20} aria-hidden="true" />
               <span className="whitespace-nowrap">Call Now</span>
             </a>
           </li>
@@ -202,7 +228,7 @@ export default function MobileBottomBar() {
             onClick={() => closeSheet()}
             aria-hidden="true"
             className={
-              "absolute inset-0 bg-navy/45 backdrop-blur-[2px] transition-opacity duration-200 motion-reduce:transition-none " +
+              "absolute inset-0 bg-ink/45 backdrop-blur-[2px] transition-opacity duration-200 motion-reduce:transition-none " +
               (shown ? "opacity-100" : "opacity-0")
             }
           />
@@ -226,10 +252,10 @@ export default function MobileBottomBar() {
             {/* header */}
             <div className="flex items-center justify-between gap-3 px-5 pb-3 pt-3">
               <div>
-                <h2 className="text-[17px] font-bold leading-tight text-navy">
+                <h2 className="text-[17px] font-bold leading-tight text-ink">
                   Browse categories
                 </h2>
-                <p className="mt-0.5 text-[12.5px] text-navy/55">
+                <p className="mt-0.5 text-[12.5px] text-ink/55">
                   {categoryList.length} categories
                 </p>
               </div>
@@ -238,7 +264,7 @@ export default function MobileBottomBar() {
                 type="button"
                 onClick={() => closeSheet()}
                 aria-label="Close"
-                className="grid h-10 w-10 place-items-center rounded-xl border border-[#e3e9f6] bg-white text-navy transition active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="grid h-10 w-10 place-items-center rounded-xl border border-[#e3e9f6] bg-white text-ink transition active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <svg
                   viewBox="0 0 20 20"
@@ -264,7 +290,7 @@ export default function MobileBottomBar() {
                     stroke="currentColor"
                     strokeWidth="1.8"
                     strokeLinecap="round"
-                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-navy/40"
+                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/40"
                   >
                     <circle cx="9" cy="9" r="5.5" />
                     <path d="M13.5 13.5L17 17" />
@@ -274,7 +300,7 @@ export default function MobileBottomBar() {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search categories"
-                    className="h-11 w-full rounded-xl border border-[#e3e9f6] bg-[#f1f5fc] pl-10 pr-3 text-[16px] text-navy placeholder:text-navy/40 focus:border-brand/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20"
+                    className="h-11 w-full rounded-xl border border-[#e3e9f6] bg-[#f1f5fc] pl-10 pr-3 text-[16px] text-ink placeholder:text-ink/40 focus:border-primary/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
                   />
                 </label>
               </div>
@@ -285,10 +311,10 @@ export default function MobileBottomBar() {
               <Link
                 href="/products"
                 onClick={() => closeSheet(false)}
-                className="flex min-h-[48px] items-center gap-3 rounded-xl bg-[#f1f5fc] px-3 py-2.5 text-[15px] font-semibold text-navy transition active:bg-brand/10"
+                className="flex min-h-[48px] items-center gap-3 rounded-xl bg-[#f1f5fc] px-3 py-2.5 text-[15px] font-semibold text-ink transition active:bg-primary/10"
               >
-                <span className="grid h-8 w-8 place-items-center rounded-lg bg-white text-brand shadow-sm ring-1 ring-[#e3e9f6]">
-                  <FaBoxes size={16} />
+                <span className="grid h-8 w-8 place-items-center rounded-lg bg-white text-primary shadow-sm ring-1 ring-[#e3e9f6]">
+                  <Boxes size={16} />
                 </span>
                 <span className="flex-1">All products</span>
                 <svg
@@ -298,7 +324,7 @@ export default function MobileBottomBar() {
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="h-4 w-4 text-navy/40"
+                  className="h-4 w-4 text-ink/40"
                 >
                   <path d="M4 10h12M11 5l5 5-5 5" />
                 </svg>
@@ -308,58 +334,27 @@ export default function MobileBottomBar() {
             {/* category list */}
             <ul className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-[#eef2fa] px-3 py-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
               {filtered.length === 0 && (
-                <li className="px-3 py-10 text-center text-[14px] text-navy/55">
+                <li className="px-3 py-10 text-center text-[14px] text-ink/55">
                   No categories match “{query.trim()}”.
                 </li>
               )}
 
-              {filtered.map((c) => {
-                const isActive =
-                  pathname === `/${c.slug}` ||
-                  pathname.startsWith(`/${c.slug}/`);
-                return (
+              {filtered.map((c) => (
                   <li key={c.slug}>
                     <button
                       type="button"
                       onClick={() => goToCategory(c.slug)}
-                      aria-current={isActive ? "true" : undefined}
-                      className={
-                        "flex w-full min-h-[52px] items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] font-semibold transition-colors active:bg-[#f1f5fc] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand " +
-                        (isActive ? "bg-brand/[0.07] text-brand" : "text-navy")
-                      }
+                      className="flex w-full min-h-[52px] items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] font-semibold text-ink transition-colors active:bg-[#f1f5fc]"
                     >
                       <span className="min-w-0 flex-1 break-words leading-snug">
                         {c.name}
                       </span>
-                      <span
-                        className={
-                          "grid h-6 min-w-6 shrink-0 place-items-center rounded-lg px-1.5 text-[11px] font-extrabold ring-1 " +
-                          (isActive
-                            ? "bg-brand text-white ring-brand"
-                            : "bg-[#f1f5fc] text-navy/70 ring-[#e3e9f6]")
-                        }
-                      >
+                      <span className="grid h-6 min-w-6 shrink-0 place-items-center rounded-lg bg-[#f1f5fc] px-1.5 text-[11px] font-extrabold text-ink/70 ring-1 ring-[#e3e9f6]">
                         {c.count}
                       </span>
-                      {isActive && (
-                        <span className="grid h-5 w-5 shrink-0 place-items-center">
-                          <svg
-                            viewBox="0 0 20 20"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="h-4 w-4 text-brand"
-                          >
-                            <path d="M4 10.5l4 4 8-9" />
-                          </svg>
-                        </span>
-                      )}
                     </button>
                   </li>
-                );
-              })}
+              ))}
             </ul>
           </div>
         </div>

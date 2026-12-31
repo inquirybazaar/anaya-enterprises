@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { QuoteButton } from "@/components/Quote";
 
 
 const NAV_LINKS = [
@@ -133,7 +134,6 @@ export default function Footer({
   copyrightYear = 2025,
   marketplaceHref = "https://inquirybazaar.com",
   logoSrc = "/Logo.webp",
-  quoteHref = "/contact",
 }) {
   return (
     <footer aria-label="Website footer" className="bg-[#F4F8FC] px-0">
@@ -148,8 +148,7 @@ export default function Footer({
             <span className="block text-gold">for your business?</span>
           </h2>
 
-          <Link
-            href={quoteHref}
+          <QuoteButton
             className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-[#fff] transition-colors duration-300 hover:bg-[#B8E3FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             Get a Quote
@@ -158,7 +157,7 @@ export default function Footer({
               aria-hidden="true"
               className="transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
             />
-          </Link>
+          </QuoteButton>
         </div>
 
         {/* ================= DIVIDER ================= */}

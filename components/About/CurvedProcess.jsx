@@ -1,10 +1,10 @@
 "use client";
 
 import { Fragment, useId, useLayoutEffect, useRef } from "react";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ClipboardList, ShieldCheck, Truck } from "lucide-react";
+import { QuoteButton } from "@/components/Quote";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -93,7 +93,7 @@ function createStepReveal(step) {
     );
 }
 
-export default function CurvedProcess({ quoteHref = "/contact" }) {
+export default function CurvedProcess() {
   const sectionRef = useRef(null);
   const headerRef = useRef(null);
   const stageRef = useRef(null);
@@ -255,12 +255,11 @@ export default function CurvedProcess({ quoteHref = "/contact" }) {
           </p>
 
           <div className="process-fade mt-7">
-            <Link
-              href={quoteHref}
+            <QuoteButton
               className="inline-flex items-center justify-center rounded-xl bg-gold px-9 py-3.5 text-sm font-medium text-white shadow-[0_14px_26px_-10px_rgba(0,150,255,0.65)] transition-colors duration-300 hover:bg-[#123F6E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
               Get a Quote
-            </Link>
+            </QuoteButton>
           </div>
         </div>
 

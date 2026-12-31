@@ -3,6 +3,10 @@ import "./globals.css";
 import Navbar from "@/components/Layout/Navbar";
 import Footer from "@/components/Layout/Footer";
 import PageWrapper from "./PageWrapper";
+import { Suspense } from "react";
+import FloatingContact from "@/components/FloatingContact";
+import MobileBottomBar from "@/components/MobileBottomBar";
+import { QuoteModalHost } from "@/components/Quote";
 
 const albertSans = Albert_Sans({
   variable: "--font-albert-sans",
@@ -30,10 +34,15 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${albertSans.variable} ${lora.variable} ${geistMono.variable} h-full antialiased`}
     >
-<body className="min-h-full flex flex-col" suppressHydrationWarning>
+<body className="min-h-full flex flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0" suppressHydrationWarning>
   <Navbar overlay />
   <PageWrapper>{children}</PageWrapper>
   <Footer />
+  <FloatingContact />
+  <Suspense fallback={null}>
+    <MobileBottomBar />
+  </Suspense>
+  <QuoteModalHost />
 </body>
     </html>
   );

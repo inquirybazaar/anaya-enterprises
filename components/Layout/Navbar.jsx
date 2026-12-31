@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
+import { QuoteButton } from "@/components/Quote";
 import gsap from "gsap";
 
 const NAV_LINKS = [
@@ -33,7 +34,6 @@ function CloseOnNavigate({ onNavigate }) {
 export default function Navbar({
   overlay = false,
   logoSrc = "/Logo.webp",
-  quoteHref = "/contact",
 }) {
   const headerRef = useRef(null);
   const menuRef = useRef(null);
@@ -167,13 +167,12 @@ export default function Navbar({
             </nav>
 
             {/* Desktop CTA */}
-            <Link
-              href={quoteHref}
+            <QuoteButton
               className="group hidden shrink-0 items-center gap-2 rounded-full bg-gold px-5 py-3 text-sm md:text-base font-bold text-white transition-colors hover:bg-[#123F6E] lg:flex"
             >
               Get a Quote
               <ArrowUpRight size={16} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
+            </QuoteButton>
 
             {/* Mobile toggle */}
             <button
@@ -200,13 +199,12 @@ export default function Navbar({
             <Suspense fallback={renderMobileLinks(null)}>
               <WithPathname>{renderMobileLinks}</WithPathname>
             </Suspense>
-            <Link
-              href={quoteHref}
+            <QuoteButton
               onClick={() => setMenuOpen(false)}
               className="mt-2 flex items-center justify-between rounded-xl bg-[#123F6E] px-4 py-3 font-bold text-white"
             >
               Get a Quote <ArrowRight size={18} aria-hidden="true" />
-            </Link>
+            </QuoteButton>
           </nav>
         </header>
       </div>

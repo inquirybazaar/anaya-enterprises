@@ -2,16 +2,15 @@
 
 import { useId, useLayoutEffect, useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
+import { QuoteButton } from "@/components/Quote";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function AboutCTA({
   imageSrc = "/testi2.webp",
-  href = "/contact",
   buttonText = "Get a Quote",
 }) {
   const sectionRef = useRef(null);
@@ -148,8 +147,7 @@ export default function AboutCTA({
 
           {/* CTA Button */}
 
-          <Link
-            href={href}
+          <QuoteButton
             className="about-cta-button group mt-7 inline-flex items-center justify-center gap-4 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-black transition-colors duration-300 hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-8 sm:py-4 sm:text-[15px]"
           >
             {buttonText}
@@ -159,7 +157,7 @@ export default function AboutCTA({
               aria-hidden="true"
               className="transition-transform duration-300 motion-safe:group-hover:translate-x-1"
             />
-          </Link>
+          </QuoteButton>
 
         </div>
 

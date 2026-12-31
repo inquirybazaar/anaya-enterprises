@@ -1,17 +1,16 @@
 "use client";
 
 import { useId, useLayoutEffect, useRef } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
+import { QuoteButton } from "@/components/Quote";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function ProductsCTA({
   email = "sales@aanyaenterprise.com",
-  href = "/contact",
   buttonText = "Get a Quote",
   backgroundSrc = "/ctaImage.webp",
 }) {
@@ -111,8 +110,7 @@ export default function ProductsCTA({
           </span>
         </h2>
 
-        <Link
-          href={href}
+        <QuoteButton
           className="cta-button group mt-7 inline-flex items-center justify-center gap-3 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#123F6E] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           {buttonText}
@@ -121,7 +119,7 @@ export default function ProductsCTA({
             aria-hidden="true"
             className="transition-transform duration-300 motion-safe:group-hover:translate-x-1"
           />
-        </Link>
+        </QuoteButton>
       </div>
     </section>
   );

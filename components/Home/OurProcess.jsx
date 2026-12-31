@@ -119,16 +119,7 @@ gsap.utils.toArray(".process-step").forEach((step, i) => {
       },
       wrapperRef
     );
-// Recalculate trigger points when the page height changes
-const refresh = gsap.delayedCall(0.2, () => ScrollTrigger.refresh()).pause();
-const observer = new ResizeObserver(() => refresh.restart(true));
-observer.observe(document.body);
 
-return () => {
-  observer.disconnect();
-  refresh.kill();
-  mm.revert();
-};
     return () => mm.revert();
   }, []);
 
