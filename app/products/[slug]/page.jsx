@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import SingleProductPage from "./SingleProudcts";
 import { PRODUCTS } from "../../../libs/products";
@@ -184,10 +185,34 @@ export async function generateMetadata({ params }) {
   return { title: product ? product.title : "Product not found" };
 }
 
-export default async function ProductPage({ params }) {
+// Reads the URL data, so it has to render inside <Suspense>
+async function ProductContent({ params }) {
   const { slug } = await params;
   const product = findProduct(slug);
   if (!product) notFound();
 
   return <SingleProductPage product={buildDetails(slug, product)} />;
+}
+
+function ProductSkeleton() {
+  return (
+    <div role="status" className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-2">
+      <span className="sr-only">Loading product</span>
+      <div className="aspect-square rounded-2xl bg-slate-100 motion-safe:animate-pulse" />
+      <div className="space-y-4">
+        <div className="h-8 w-3/4 rounded bg-slate-100 motion-safe:animate-pulse" />
+        <div className="h-4 w-full rounded bg-slate-100 motion-safe:animate-pulse" />
+        <div className="h-4 w-5/6 rounded bg-slate-100 motion-safe:animate-pulse" />
+      </div>
+    </div>
+  );
+}
+
+// Not async: pass the params promise down without awaiting it
+export default function ProductPage({ params }) {
+  return (
+    <Suspense fallback={<ProductSkeleton />}>
+      <ProductContent params={params} />
+    </Suspense>
+  );
 }
