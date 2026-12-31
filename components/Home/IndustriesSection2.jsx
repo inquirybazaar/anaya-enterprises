@@ -528,7 +528,7 @@ className="mt-3 text-[34px] font-bold leading-[1.08] tracking-[-0.02em] text-whi
           </div>
 
           <Link
-            href={active.href}
+            href="/about"
             aria-label={`Explore the ${active.title} industry`}
             className="inline-flex h-12 items-center justify-center gap-2.5 justify-self-end whitespace-nowrap rounded-full bg-gold px-6 text-[15px] font-semibold text-[#fff] transition-colors duration-300 hover:bg-[#0096FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#63C3FF] lg:col-start-3 lg:row-start-1"
           >
