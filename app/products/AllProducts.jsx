@@ -274,7 +274,7 @@ function CategorySlider({ active, onSelect }) {
   };
 
   const arrowClass =
-    "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/50 bg-primary text-white transition-colors hover:bg-[#123F6E] hover:text-white disabled:cursor-default disabled:bg-surface disabled:text-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+    "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/50 bg-[#123F6E] text-white transition-colors hover:bg-[#123F6E] hover:text-white disabled:cursor-default disabled:bg-surface disabled:text-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
   return (
     <div
@@ -305,7 +305,7 @@ function CategorySlider({ active, onSelect }) {
             onClick={() => onSelect(value)}
             className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 text-[13px] font-semibold leading-none transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-5 sm:text-sm ${
               active === value
-                ? "border-primary bg-primary text-white"
+                ? "border-primary bg-[#123F6E] text-white"
                 : "border-primary/70 bg-surface text-ink hover:bg-soft"
             }`}
           >
@@ -353,7 +353,7 @@ function ProductCard({ product }) {
         </h2>
         <span
           aria-hidden="true"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white transition-colors duration-300 group-hover:bg-[#123F6E]"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#123F6E] text-white transition-colors duration-300 group-hover:bg-[#123F6E]"
         >
           <ArrowUpRight size={19} strokeWidth={2} />
         </span>
@@ -461,7 +461,7 @@ function ProductCatalogue() {
                 <button
                   type="button"
                   onClick={() => selectCategory("all")}
-                  className="mt-4 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#123F6E]"
+                  className="mt-4 rounded-lg bg-[#123F6E] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#123F6E]"
                 >
                   Show All Products
                 </button>
@@ -474,7 +474,7 @@ function ProductCatalogue() {
               <button
                 type="button"
                 onClick={loadMore}
-                className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#123F6E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="rounded-full bg-[#123F6E] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#123F6E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Load More ({filteredProducts.length - visibleProducts.length})
               </button>

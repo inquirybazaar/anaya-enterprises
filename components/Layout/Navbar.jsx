@@ -203,7 +203,7 @@ export default function Navbar({
             <Link
               href={quoteHref}
               onClick={() => setMenuOpen(false)}
-              className="mt-2 flex items-center justify-between rounded-xl bg-primary px-4 py-3 font-bold text-white"
+              className="mt-2 flex items-center justify-between rounded-xl bg-[#123F6E] px-4 py-3 font-bold text-white"
             >
               Get a Quote <ArrowRight size={18} aria-hidden="true" />
             </Link>

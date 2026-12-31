@@ -173,7 +173,7 @@ export default function Sidebar() {
                                     text-sm font-medium
                                     transition-all duration-200
                                     ${active
-                                        ? "bg-primary text-white"
+                                        ? "bg-[#123F6E] text-white"
                                         : "text-gray-400 hover:bg-white/10 hover:text-white"}
                                 `}
                             >

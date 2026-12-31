@@ -374,7 +374,7 @@ className="mt-3 text-[34px] font-bold leading-[1.08] tracking-[-0.02em] text-[#0
           type="button"
           onClick={() => engine.current?.step(1)}
           aria-label="Next testimonial"
-          className="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-white transition-colors duration-300 hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 !bg-[#123F6E] text-white"
+          className="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#123F6E] text-white transition-colors duration-300 hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 !bg-[#123F6E] text-white"
         >
           <ArrowRight size={20} strokeWidth={1.5} aria-hidden="true" />
         </button>
