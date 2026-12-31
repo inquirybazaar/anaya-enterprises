@@ -96,7 +96,7 @@ export default function WhyChooseUs({
         <div className="w-full max-w-[720px]">
           <h2
             id="why-choose-heading"
-            className="why-reveal text-[36px] font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[48px] lg:text-[clamp(42px,4.4vw,64px)]"
+            className="why-reveal mt-3 text-[34px] font-extrabold leading-[1.08] tracking-[-0.02em] sm:text-[46px] xl:mt-[0.6cqw] xl:text-[3cqw]"
           >
             Why Choose Us
           </h2>

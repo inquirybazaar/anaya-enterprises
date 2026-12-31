@@ -40,7 +40,7 @@ function CategoryCard({ category, number, featured }) {
         aria-hidden="true"
         className={`absolute -z-10 ${
           featured
-            ? "-right-[14%] top-0 h-[150%] w-[52%] rounded-l-[50%] bg-gradient-to-b from-[#b9d9fa] to-[#e6f2fe] md:-right-[35%] md:top-[22%] md:h-[80%] md:w-[140%] md:-rotate-[28deg] md:rounded-[50%] md:bg-gradient-to-br md:from-[#3f8fe8] md:via-[#9cc9f6] md:to-[#e3f0fd]"
+            ? "-right-[14%] top-0 h-[150%] w-[52%] rounded-l-[50%] bg-gradient-to-b from-[#dcecfc] to-[#f4f9fe] md:-right-[35%] md:top-[22%] md:h-[80%] md:w-[140%] md:-rotate-[28deg] md:rounded-[50%] md:bg-gradient-to-br md:from-[#9bc7f7] md:via-[#d2e7fc] md:to-[#f5faff]"
             : "-right-[14%] top-0 h-[150%] w-[52%] rounded-l-[50%] bg-gradient-to-b from-[#b9d9fa] to-[#e6f2fe]"
         }`}
       />
@@ -141,7 +141,7 @@ export default function ProductCategories({ headerImage = "/industry.png" }) {
                 Explore by category
               </span>
             </div>
-            <h2 id={headingId} className="mt-3 text-[34px] font-bold leading-[1.08] tracking-[-0.02em] text-[#06184a] sm:text-[46px] xl:mt-[0.6cqw] xl:text-[3cqw]">
+            <h2 id={headingId} className="mt-3 text-[34px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#06184a] sm:text-[46px] xl:mt-[0.6cqw] xl:text-[3cqw]">
               Find the right materials{" "}
               <span className="block text-gold">for every application</span>
             </h2>

@@ -175,7 +175,7 @@ export default function CenterOutProducts2() {
               </span>
               <span aria-hidden="true" className="h-[3px] w-14 rounded-full bg-[#1273EA] xl:w-[72px]" />
             </div>
-            <h2 id="product-range-heading" className="m-0 mt-1 text-[32px] sm:text-[44px] md:text-[52px] font-bold leading-[1.15] tracking-[-0.03em] xl:mt-0 xl:whitespace-nowrap xl:text-[51px]">
+            <h2 id="product-range-heading" className="mt-3 text-[34px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#06184a] sm:text-[46px] xl:mt-[0.6cqw] xl:text-[3cqw]">
               Our Product <em className="text-gold">Range</em>
             </h2>
             <p className="m-0 mt-2 max-w-[520px] text-[15px] leading-[1.55] text-[#3D5670] xl:mt-1 xl:w-[547px] xl:max-w-none xl:leading-[1.4]">

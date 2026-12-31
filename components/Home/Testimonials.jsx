@@ -258,13 +258,13 @@ export default function Testimonials() {
         </p>
         <h2
           id="testimonials-heading"
-          className="text-[clamp(34px,9.4vw,60px)] font-medium uppercase leading-[0.96] tracking-[-0.055em] md:text-[clamp(52px,3.6vw,80px)]"
-        >
+className="mt-3 text-[34px] font-bold leading-[1.08] tracking-[-0.02em] text-[#06184a] sm:text-[46px] xl:mt-[0.6cqw] xl:text-[3cqw]"
+>
           <span className="block overflow-hidden pb-[0.04em]">
-            <span className="testimonial-heading-line block">Trusted by industry</span>
+            <span className="testimonial-heading-line block">Trusted By Industry</span>
           </span>
           <span className="block overflow-hidden pb-[0.04em]">
-            <span className="testimonial-heading-line block">professionals</span>
+            <span className="testimonial-heading-line block">Professionals</span>
           </span>
         </h2>
       </header>

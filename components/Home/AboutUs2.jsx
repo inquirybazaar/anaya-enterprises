@@ -102,7 +102,7 @@ export default function AboutUs2({
 
             <h2
               id={headingId}
-              className="about-reveal mt-5 text-[clamp(30px,7vw,54px)] font-bold leading-[1.12] tracking-[-0.025em] xl:mt-[1.25cqw] xl:text-[3.25cqw] xl:leading-[1.1]"
+className="mt-3 text-[34px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#06184a] sm:text-[46px] xl:mt-[0.6cqw] xl:text-[3cqw]"
             >
               Your Trusted Partner in{" "}
               <br className="hidden sm:block" />

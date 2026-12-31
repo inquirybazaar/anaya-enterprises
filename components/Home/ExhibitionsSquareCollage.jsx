@@ -47,7 +47,7 @@ export default function ExhibitionsSquareCollage() {
     <section aria-labelledby={headingId} className="bg-white px-4 py-10 sm:px-8 sm:py-16 lg:px-12">
       <div className="mx-auto max-w-[1393px]">
         <header className="mb-6 flex flex-col gap-3 md:mb-10 md:flex-row md:items-start md:justify-between md:gap-10">
-          <h2 id={headingId} className="text-[clamp(34px,4.6vw,68px)] font-bold leading-[1.05] tracking-[-0.03em] text-[#0D293D]">
+          <h2 id={headingId} className="mt-3 text-[34px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#06184a] sm:text-[46px] xl:mt-[0.6cqw] xl:text-[3cqw]">
             Our Exhibitions
           </h2>
           <p className="max-w-[504px] text-[15px] leading-relaxed text-[#526476] md:pt-2 md:text-[clamp(16px,1.5vw,21px)]">

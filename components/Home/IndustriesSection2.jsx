@@ -388,11 +388,11 @@ export default function IndustriesSection2() {
         <header className="industry-fade flex flex-col gap-3 px-5 sm:flex-row sm:items-start sm:justify-between sm:gap-10 sm:px-8 lg:px-12">
           <h2
             id={headingId}
-            className={`${serif.className} text-[clamp(28px,2.7vw,46px)] font-normal leading-[1.1]`}
+className="mt-3 text-[34px] font-bold leading-[1.08] tracking-[-0.02em] text-white sm:text-[46px] xl:mt-[0.6cqw] xl:text-[3cqw]"
           >
             Industries We Serve
           </h2>
-          <p className="max-w-[40ch] text-[15px] leading-[1.6] text-white/70">
+          <p className="max-w-[40ch] text-[15px] leading-[1.6] text-white">
             Supplying high-quality raw materials and chemical solutions for a wide
             range of industries.
           </p>

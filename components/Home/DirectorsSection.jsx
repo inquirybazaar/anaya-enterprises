@@ -154,7 +154,7 @@ export default function DirectorsSection() {
             <p className="flex items-center justify-center gap-3.5 text-[13px] font-bold uppercase tracking-[0.32em] before:h-[3px] before:w-12 before:bg-[#EAA91F] before:content-[''] after:h-[3px] after:w-12 after:bg-[#EAA91F] after:content-[''] lg:before:h-[calc(4*var(--u))] lg:before:w-[calc(92*var(--u))] lg:after:h-[calc(4*var(--u))] lg:after:w-[calc(92*var(--u))] lg:gap-[calc(24*var(--u))] lg:text-[length:calc(22*var(--u))] lg:leading-[calc(32*var(--u))]">Leadership</p>
             <h2
               id="directors-heading"
-              className="text-[length:clamp(32px,8vw,56px)] font-extrabold leading-[1.2] tracking-[-0.02em] lg:whitespace-nowrap lg:text-[length:calc(77.5*var(--u))] lg:leading-[calc(76*var(--u))]"
+className="mt-3 text-[34px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#06184a] sm:text-[46px] xl:mt-[0.6cqw] xl:text-[3cqw]"
             >
               Meet Our <span className="text-gold">Directors</span>
             </h2>
