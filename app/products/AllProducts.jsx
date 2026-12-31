@@ -334,7 +334,6 @@ function ProductCard({ product }) {
       href={product.href}
       className="group flex min-w-0 flex-col overflow-hidden rounded-[22px] border border-tint bg-surface transition-colors duration-300 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     >
-      {/* Square image area: the whole photo is visible, nothing sits on top */}
       <div className="relative aspect-square w-full overflow-hidden">
         <Image
           unoptimized
