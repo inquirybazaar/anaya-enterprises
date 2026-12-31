@@ -4,8 +4,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Send, X } from "lucide-react";
 import { submitQuote } from "@/libs/submitQuote";
 
-const ROYAL_RED = "#B3112B";
-const ROYAL_RED_DARK = "#7A0B1E";
+const NAVY = "#14406B";
+const NAVY_DARK = "#0D2941";
 const YELLOW = "#FFC72C";
 
 const empty = {
@@ -39,7 +39,7 @@ export default function QuoteModal({
   open,
   onClose,
   product = "",
-  image = "/categories/titanium.png",
+  image = "/about-materials_.webp",
 }) {
   const [form, setForm] = useState(empty);
   const [sent, setSent] = useState(false);
@@ -119,7 +119,7 @@ export default function QuoteModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 300, damping: 28 }}
-            className="relative max-h-[92vh] w-full max-w-xl overflow-hidden lg:grid lg:max-w-4xl lg:grid-cols-[2fr_3fr] rounded-xl border border-white/10 bg-[#0A0A0A] shadow-[0_30px_90px_rgba(0,0,0,0.7)]"
+            className="relative max-h-[92vh] w-full max-w-xl overflow-hidden lg:grid lg:max-w-4xl lg:grid-cols-[2fr_3fr] rounded-xl border border-white/10 bg-[#071a2b] shadow-[0_30px_90px_rgba(0,0,0,0.7)]"
           >
             {/* yellow top accent */}
             <div
@@ -131,13 +131,13 @@ export default function QuoteModal({
             <div
               className="relative hidden lg:block"
               style={{
-                background: `linear-gradient(160deg, ${ROYAL_RED} 0%, ${ROYAL_RED_DARK} 55%, #0A0A0A 100%)`,
+                background: `linear-gradient(160deg, ${NAVY} 0%, ${NAVY_DARK} 55%, #071a2b 100%)`,
               }}
             >
               <img
                 src={image}
                 alt=""
-                className="absolute inset-0 h-full w-full object-contain p-8"
+                className="absolute inset-0 h-full w-full object-cover"
               />
             </div>
 
@@ -147,7 +147,7 @@ export default function QuoteModal({
               <div
                 className="relative px-5 py-3.5 sm:px-6"
                 style={{
-                  background: `linear-gradient(135deg, ${ROYAL_RED} 0%, ${ROYAL_RED_DARK} 55%, #0A0A0A 100%)`,
+                  background: `linear-gradient(135deg, ${NAVY} 0%, ${NAVY_DARK} 55%, #071a2b 100%)`,
                 }}
               >
                 <button
