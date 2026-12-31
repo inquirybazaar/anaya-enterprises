@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -62,6 +62,61 @@ function ProductCard({ product }) {
   );
 }
 
+function AutoRow({ children }) {
+  const ref = useRef(null);
+  const paused = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const SPEED = 40; // pixels per second
+    let position = el.scrollLeft;
+    let direction = 1;
+    let last;
+    let frame;
+
+    const tick = (time) => {
+      const elapsed = last === undefined ? 0 : Math.min(time - last, 50);
+      last = time;
+      const max = el.scrollWidth - el.clientWidth;
+
+      if (paused.current || max <= 0) {
+        position = el.scrollLeft; // keep in step with manual scrolling
+      } else {
+        position += (direction * SPEED * elapsed) / 1000;
+        if (position >= max) direction = -1;
+        if (position <= 0) direction = 1;
+        position = Math.max(0, Math.min(position, max));
+        el.scrollLeft = position;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const pause = () => (paused.current = true);
+  const resume = () => (paused.current = false);
+
+  return (
+    <div
+      ref={ref}
+      onMouseEnter={pause}
+      onMouseLeave={resume}
+      onTouchStart={pause}
+      onTouchEnd={resume}
+      onTouchCancel={resume}
+      onFocus={pause}
+      onBlur={resume}
+      className="overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      {children}
+    </div>
+  );
+}
+
 export default function CenterOutProducts2() {
   const [filter, setFilter] = useState("all");
   const [count, setCount] = useState(8);
@@ -112,7 +167,7 @@ export default function CenterOutProducts2() {
         </header>
 
         {/* Category buttons */}
-        <div className="overflow-x-auto py-4 [scrollbar-width:thin] xl:pb-8 xl:pt-3">
+        <div className="overflow-x-auto py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden xl:pb-8 xl:pt-3">
           <div role="group" aria-label="Filter products" className="mx-auto flex w-max gap-3 px-4 xl:gap-6">
             {FILTERS.map(({ id, label, icon: Icon }) => (
               <button
@@ -140,7 +195,7 @@ export default function CenterOutProducts2() {
         {hasRows && (
           <div key={filter} className="hidden space-y-4 md:block">
             {[visible.slice(0, half), visible.slice(half)].map((row, index) => (
-              <div key={index} className="overflow-x-auto py-1 [scrollbar-width:thin]">
+              <AutoRow key={index}>
                 <ul className="mx-auto flex w-max list-none gap-4 px-4">
                   {row.map((product) => (
                     <li key={product.id} className="w-[270px] shrink-0 lg:w-[19vw]">
@@ -148,7 +203,7 @@ export default function CenterOutProducts2() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </AutoRow>
             ))}
           </div>
         )}
