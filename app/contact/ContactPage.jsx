@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { submitQuote } from "@/libs/submitQuote";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -144,7 +145,7 @@ function ContactHero() {
   );
 }
 
-function EnquiryForm({ endpoint }) {
+function EnquiryForm() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null);
@@ -174,28 +175,15 @@ function EnquiryForm({ endpoint }) {
     setStatus(null);
 
     try {
-      // Connect this URL to your existing enquiry/contact API.
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...payload,
-          pageUrl: window.location.origin + window.location.pathname,
-        }),
-      });
-
-      const result = await response.json().catch(() => null);
-
-      // The default contract accepts {"success": true} or HTTP 204.
-      if (!response.ok || (response.status !== 204 && result?.success !== true)) {
-        throw new Error("The enquiry was not confirmed.");
-      }
+      const whatsappUrl = await submitQuote(payload);
 
       setForm(INITIAL_FORM);
       setStatus({
         type: "success",
         text: "Thank you! Your enquiry has been submitted successfully.",
+        whatsappUrl,
       });
+      setTimeout(() => window.open(whatsappUrl, "_blank"), 1000);
     } catch {
       setStatus({
         type: "error",
@@ -329,7 +317,14 @@ function EnquiryForm({ endpoint }) {
             }`}
           >
             {status.type === "success" && <CheckCircle2 size={18} className="mt-0.5 shrink-0" aria-hidden="true" />}
-            {status.text}
+            <span>
+              {status.text}
+              {status.whatsappUrl && (
+                <a href={status.whatsappUrl} target="_blank" rel="noreferrer" className="ml-1 font-semibold underline">
+                  Continue on WhatsApp
+                </a>
+              )}
+            </span>
           </div>
         )}
       </form>
@@ -453,7 +448,6 @@ function ContactMap({ mapEmbedSrc }) {
 }
 
 export default function ContactPage({
-  endpoint = "/api/contact",
   mapEmbedSrc = DEFAULT_MAP_EMBED,
 }) {
   const pageRef = useRef(null);
@@ -520,7 +514,7 @@ export default function ContactPage({
       <ContactHero />
       <div className="mx-auto max-w-[1400px] px-5 py-10 sm:px-8 sm:py-4">
         <div className="contact-form-grid grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,0.95fr)] lg:gap-10">
-          <EnquiryForm endpoint={endpoint} />
+          <EnquiryForm />
           <EnquiryCard />
         </div>
 

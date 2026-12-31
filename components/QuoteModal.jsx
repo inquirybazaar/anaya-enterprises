@@ -18,20 +18,76 @@ const empty = {
   message: "",
 };
 
+const MESSAGE_MAX = 500;
+
+// letters in any language, spaces, and . ' -
+const NAME_RE = /^\p{L}[\p{L}\p{M} .'’-]*$/u;
+const EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/;
+// digits with optional leading +, spaces, hyphens, brackets
+const PHONE_RE = /^\+?[\d\s()-]+$/;
+
+// each rule gets the trimmed value and returns an error message, or "" if valid
+const rules = {
+  name: (v) => {
+    if (!v) return "Full name is required.";
+    if (v.length < 2) return "Name must be at least 2 characters.";
+    if (!NAME_RE.test(v)) return "Use letters, spaces, . ' or - only.";
+    return "";
+  },
+  company: () => "",
+  phone: (v) => {
+    if (!v) return "Phone number is required.";
+    const digits = v.replace(/\D/g, "").length;
+    if (!PHONE_RE.test(v) || digits < 10 || digits > 15)
+      return "Enter a valid phone number (10–15 digits).";
+    return "";
+  },
+  email: (v) => {
+    if (!v) return "Email is required.";
+    if (!EMAIL_RE.test(v)) return "Enter a valid email address.";
+    return "";
+  },
+  product: (v) => {
+    if (!v) return "Product is required.";
+    if (v.length < 2) return "Enter at least 2 characters.";
+    return "";
+  },
+  location: (v) => {
+    if (!v) return "Delivery city is required.";
+    if (v.length < 2 || !NAME_RE.test(v)) return "Enter a valid city name.";
+    return "";
+  },
+  message: (v) =>
+    v.length > MESSAGE_MAX ? `Keep it under ${MESSAGE_MAX} characters.` : "",
+};
+
+// keep digits, spaces, hyphens, brackets, and a + only at the start
+const cleanPhone = (v) =>
+  v.replace(/[^\d\s()+-]/g, "").replace(/(?!^)\+/g, "");
+
+const validate = (key, value) => rules[key](value.trim());
+
 const fieldClass =
   "w-full rounded-md border border-grey/15 px-3 py-2 text-sm text-grey-500 placeholder-slate-500 outline-none transition focus:border-[#FFC72C] focus:ring-2 focus:ring-[#FFC72C]/30";
 const labelClass =
   "mb-1 block text-[10px] font-bold uppercase tracking-[0.14em] text-black-300";
 
-function Field({ label, required, children }) {
+function Field({ label, required, error, errorId, children }) {
   return (
-    <label className="block">
-      <span className={labelClass}>
-        {label}
-        {required && <span className="text-[#FFC72C]"> *</span>}
-      </span>
-      {children}
-    </label>
+    <div>
+      <label className="block">
+        <span className={labelClass}>
+          {label}
+          {required && <span className="text-[#FFC72C]"> *</span>}
+        </span>
+        {children}
+      </label>
+      {error && (
+        <p id={errorId} className="mt-1 text-xs text-red-600" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -42,27 +98,36 @@ export default function QuoteModal({
   image = "/about-materials_.webp",
 }) {
   const [form, setForm] = useState(empty);
-  const [sent, setSent] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState(""); // set once the enquiry is sent
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [errors, setErrors] = useState({}); // per-field messages
   const firstRef = useRef(null);
 
   useEffect(() => {
     if (open) {
       setForm({ ...empty, product });
-      setSent(false);
+      setWhatsappUrl("");
       setError("");
+      setErrors({});
       const t = setTimeout(() => firstRef.current?.focus(), 150);
       return () => clearTimeout(t);
     }
   }, [open, product]);
 
-  // auto-close shortly after a successful submission
+  // after success: open WhatsApp, then close the modal.
+  // If the browser blocks the new tab, stay open so the link can be tapped.
   useEffect(() => {
-    if (!open || !sent) return;
-    const t = setTimeout(onClose, 2000);
-    return () => clearTimeout(t);
-  }, [open, sent, onClose]);
+    if (!open || !whatsappUrl) return;
+    let closeTimer;
+    const openTimer = setTimeout(() => {
+      if (window.open(whatsappUrl, "_blank")) closeTimer = setTimeout(onClose, 2000);
+    }, 1000);
+    return () => {
+      clearTimeout(openTimer);
+      clearTimeout(closeTimer);
+    };
+  }, [open, whatsappUrl, onClose]);
 
   // esc to close + lock body scroll
   useEffect(() => {
@@ -77,18 +142,61 @@ export default function QuoteModal({
     };
   }, [open, onClose]);
 
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const set = (k) => (e) => {
+    let { value } = e.target;
+    // phone: drop letters and symbols as they are typed or pasted
+    if (k === "phone") value = cleanPhone(value);
+    setForm((f) => ({ ...f, [k]: value }));
+    // once a field shows an error, re-check it as the user types
+    if (errors[k]) setErrors((errs) => ({ ...errs, [k]: validate(k, value) }));
+  };
+
+  const blur = (k) => (e) => {
+    const { value } = e.target;
+    setErrors((errs) => ({ ...errs, [k]: validate(k, value) }));
+  };
+
+  // shared props for every input and the textarea
+  const fieldProps = (k) => ({
+    name: k,
+    value: form[k],
+    onChange: set(k),
+    onBlur: blur(k),
+    "aria-invalid": Boolean(errors[k]),
+    "aria-describedby": errors[k] ? `quote-${k}-error` : undefined,
+    className: `${fieldClass} ${errors[k] ? "!border-red-500" : ""}`,
+  });
+
+  const errorProps = (k) => ({
+    error: errors[k],
+    errorId: `quote-${k}-error`,
+  });
 
   const submit = async (e) => {
     e.preventDefault();
     if (sending) return;
+
+    const formEl = e.currentTarget;
+    const values = Object.fromEntries(
+      Object.entries(form).map(([k, v]) => [k, v.trim()])
+    );
+    const found = Object.fromEntries(
+      Object.keys(rules).map((k) => [k, validate(k, values[k])])
+    );
+    setErrors(found);
+    const firstInvalid = Object.keys(rules).find((k) => found[k]);
+    if (firstInvalid) {
+      formEl.elements[firstInvalid].focus();
+      return;
+    }
+
     setSending(true);
     setError("");
     try {
-      await submitQuote({ ...form, place: form.location });
-      setSent(true);
+      setWhatsappUrl(await submitQuote({ ...values, place: values.location }));
     } catch (err) {
-      setError(err.message);
+      console.log(err);
+      setError("Failed to send. Please try again.");
     } finally {
       setSending(false);
     }
@@ -170,7 +278,7 @@ export default function QuoteModal({
 
               {/* body */}
               <div className="max-h-[calc(92vh-90px)] overflow-y-auto px-5 py-4 sm:px-6 bg-white">
-                {sent ? (
+                {whatsappUrl ? (
                   <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -187,6 +295,14 @@ export default function QuoteModal({
                       Your request has been received. We will contact you
                       shortly with a quotation.
                     </p>
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-3 block text-sm font-semibold text-green-700 underline"
+                    >
+                      Continue on WhatsApp
+                    </a>
                     <button
                       onClick={onClose}
                       className="mt-6 rounded-lg px-6 py-2.5 text-sm font-bold text-black transition hover:brightness-110"
@@ -196,79 +312,77 @@ export default function QuoteModal({
                     </button>
                   </motion.div>
                 ) : (
-                  <form onSubmit={submit} className="grid gap-3 sm:grid-cols-2">
-                    <Field label="Full name" required>
+                  <form onSubmit={submit} noValidate className="grid gap-3 sm:grid-cols-2">
+                    <Field label="Full name" required {...errorProps("name")}>
                       <input
                         ref={firstRef}
                         required
-                        value={form.name}
-                        onChange={set("name")}
+                        maxLength={60}
                         placeholder="Your name"
-                        className={fieldClass}
                         autoComplete="name"
+                        {...fieldProps("name")}
                       />
                     </Field>
-                    <Field label="Company">
+                    <Field label="Company" {...errorProps("company")}>
                       <input
-                        value={form.company}
-                        onChange={set("company")}
+                        maxLength={100}
                         placeholder="Company name"
-                        className={fieldClass}
                         autoComplete="organization"
+                        {...fieldProps("company")}
                       />
                     </Field>
-                    <Field label="Phone" required>
+                    <Field label="Phone" required {...errorProps("phone")}>
                       <input
                         required
                         type="tel"
-                        value={form.phone}
-                        onChange={set("phone")}
+                        maxLength={20}
+                        inputMode="tel"
                         placeholder="Enter Mobile Number"
-                        className={fieldClass}
                         autoComplete="tel"
+                        {...fieldProps("phone")}
                       />
                     </Field>
-                    <Field label="Email" required>
+                    <Field label="Email" required {...errorProps("email")}>
                       <input
                         required
                         type="email"
-                        value={form.email}
-                        onChange={set("email")}
+                        maxLength={100}
                         placeholder="Enter Email"
-                        className={fieldClass}
                         autoComplete="email"
+                        {...fieldProps("email")}
                       />
                     </Field>
 
-                    <Field label="Product needed" required>
+                    <Field label="Product needed" required {...errorProps("product")}>
                       <input
                         required
-                        value={form.product}
-                        onChange={set("product")}
+                        maxLength={100}
                         placeholder="e.g. Titanium Dioxide R2195"
-                        className={fieldClass}
+                        {...fieldProps("product")}
                       />
                     </Field>
-                    <Field label="Delivery city" required>
+                    <Field label="Delivery city" required {...errorProps("location")}>
                       <input
                         required
-                        value={form.location}
-                        onChange={set("location")}
+                        maxLength={60}
                         placeholder="City"
-                        className={fieldClass}
+                        {...fieldProps("location")}
                       />
                     </Field>
 
                     <div className="sm:col-span-2">
-                      <Field label="Project details">
+                      <Field label="Project details" {...errorProps("message")}>
                         <textarea
                           rows={2}
-                          value={form.message}
-                          onChange={set("message")}
+                          maxLength={MESSAGE_MAX}
                           placeholder="Grade, quantity, anything else we should know…"
-                          className={`${fieldClass} resize-none`}
+                          {...fieldProps("message")}
+                          className={`${fieldProps("message").className} resize-none`}
                         />
                       </Field>
+                      <p className="mt-1 text-right text-[10px] text-slate-500">
+                        {form.message.length}/{MESSAGE_MAX}
+                      </p>
                     </div>
 
                     {error && (
