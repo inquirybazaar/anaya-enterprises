@@ -29,20 +29,18 @@ function CategoryCard({ category, number, featured }) {
   return (
     <Link
       href={href}
-      className={`pc-reveal group relative isolate flex overflow-hidden border-2 border-white bg-gradient-to-br from-white via-[#f6faff] to-[#e3f0fd] shadow-[0_8px_24px_-10px_rgba(20,80,160,0.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a4fc4] ${
-        featured
+      className={`pc-reveal group relative isolate flex overflow-hidden border-2 border-white bg-gradient-to-br from-white via-[#f6faff] to-[#e3f0fd] shadow-[0_8px_24px_-10px_rgba(20,80,160,0.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a4fc4] ${featured
           ? "min-h-[220px] rounded-[28px] p-6 md:col-span-2 md:min-h-[520px] md:rounded-[32px] md:p-7 xl:col-span-1 xl:row-span-3 xl:min-h-0 xl:rounded-[2cqw] xl:p-[2.1cqw]"
           : "min-h-[220px] rounded-[28px] p-6 xl:min-h-[12cqw] xl:rounded-[1.8cqw] xl:px-[1.9cqw] xl:py-[1.2cqw]"
-      }`}
+        }`}
     >
       {/* Blue curved backdrop */}
       <div
         aria-hidden="true"
-        className={`absolute -z-10 ${
-          featured
+        className={`absolute -z-10 ${featured
             ? "-right-[14%] top-0 h-[150%] w-[52%] rounded-l-[50%] bg-gradient-to-b from-[#dcecfc] to-[#f4f9fe] md:-right-[35%] md:top-[22%] md:h-[80%] md:w-[140%] md:-rotate-[28deg] md:rounded-[50%] md:bg-gradient-to-br md:from-[#9bc7f7] md:via-[#d2e7fc] md:to-[#f5faff]"
             : "-right-[14%] top-0 h-[150%] w-[52%] rounded-l-[50%] bg-gradient-to-b from-[#b9d9fa] to-[#e6f2fe]"
-        }`}
+          }`}
       />
 
       <div className={`relative z-10 flex flex-col items-start ${featured ? "max-w-[60%] md:max-w-[80%] xl:max-w-[62%]" : "max-w-[60%]"}`}>
@@ -77,11 +75,10 @@ function CategoryCard({ category, number, featured }) {
       )}
 
       <div
-        className={`pointer-events-none absolute ${
-          featured
+        className={`pointer-events-none absolute ${featured
             ? "bottom-[5%] right-[3%] h-[88%] w-[34%] md:bottom-[8%] md:h-[48%] md:w-[62%] xl:h-[56%]"
             : "bottom-[5%] right-[3%] h-[88%] w-[34%]"
-        }`}
+          }`}
       >
         <Image
           unoptimized
@@ -123,10 +120,10 @@ export default function ProductCategories({ headerImage = "/industry.png" }) {
     <section
       ref={sectionRef}
       aria-labelledby={headingId}
-      className={`${roboto.className} overflow-hidden bg-gradient-to-b from-white to-[#eaf4fe] py-16`}
+      className={`${roboto.className} overflow-hidden bg-gradient-to-b from-white to-[#eaf4fe] py-6 lg:py-16`}
     >
       <div className="w-full [container-type:inline-size]">
-        <header className="relative px-5 pb-8 pt-10 sm:px-8 xl:h-[13.7cqw] xl:px-[3.9cqw] xl:pb-0 xl:pt-[1.8cqw]">
+        <header className="relative px-5 pb-8 pt-0 sm:px-8 lg:pt-10 xl:h-[13.7cqw] xl:px-[3.9cqw] xl:pb-0 xl:pt-[1.8cqw]">
           <div
             aria-hidden="true"
             className="absolute -top-16 bottom-0 right-0 hidden w-[48.5%] [mask-image:linear-gradient(to_right,transparent,black_18%)] lg:block"
@@ -151,7 +148,7 @@ export default function ProductCategories({ headerImage = "/industry.png" }) {
           </div>
         </header>
 
-        <div className="grid gap-4 px-5 pb-10 sm:px-8 md:grid-cols-2 xl:grid-cols-[515fr_512fr_520fr] xl:grid-rows-3 xl:gap-x-[1.3cqw] xl:gap-y-[1.1cqw] xl:pb-[3cqw] xl:pl-[2.7cqw] xl:pr-[2.1cqw] xl:pt-[0.7cqw]">
+        <div className="grid gap-4 px-5 pb-0 sm:px-8 md:grid-cols-2 lg:pb-10 xl:grid-cols-[515fr_512fr_520fr] xl:grid-rows-3 xl:gap-x-[1.3cqw] xl:gap-y-[1.1cqw] xl:pb-[3cqw] xl:pl-[2.7cqw] xl:pr-[2.1cqw] xl:pt-[0.7cqw]">
           {CATEGORIES.map((category, index) => (
             <CategoryCard
               key={category.title}

@@ -125,10 +125,9 @@ export default function Hero({
           }`}>
 
           {/* Split headline and description */}
-<div className="relative grid flex-1 content-center gap-7 pb-12 pt-16 sm:pb-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:content-stretch lg:gap-[12%] lg:pb-8 lg:pt-24">
+<div className="relative grid flex-1 content-start gap-7 pb-12 pt-28 sm:pb-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:content-stretch lg:gap-[12%] lg:pb-8 lg:pt-24">
 
-  {/* LEFT SIDE — Vertically Centered */}
-  <div className="md:self-start mt-30">
+<div className="md:self-start lg:mt-30">
 
     <div className="hero-eyebrow mb-6 flex items-center gap-3 text-xs font-medium tracking-wide text-white sm:text-sm">
       <span

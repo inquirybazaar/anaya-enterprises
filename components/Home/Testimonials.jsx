@@ -249,7 +249,7 @@ export default function Testimonials() {
     <section
       ref={sectionRef}
       aria-labelledby="testimonials-heading"
-      className="relative overflow-hidden bg-white py-12 text-ink sm:py-14"
+className="relative overflow-hidden bg-white py-6 text-ink sm:py-4"
     >
       {/* Heading */}
       <header className="px-4 text-center sm:px-8">

@@ -92,7 +92,7 @@ export default function AboutUs2({
       <div className="mx-auto max-w-[1906px] [container-type:inline-size]">
         {/* Hero: text stays in normal flow, so spacing can grow without clipping */}
         <div className="relative flex flex-col xl:min-h-[36cqw] xl:justify-center">
-          <div className="relative z-10 px-5 py-12 sm:px-10 sm:py-14 xl:w-[50cqw] xl:py-[3cqw] xl:pl-[4.4cqw] xl:pr-0">
+         <div className="relative z-10 px-5 py-6 sm:px-10 lg:py-14 xl:w-[50cqw] xl:py-[3cqw] xl:pl-[4.4cqw] xl:pr-0">
             <div className="about-reveal flex items-center gap-3 xl:gap-[0.85cqw]">
               <span aria-hidden="true" className="h-[5px] w-10 rounded-full bg-gold xl:h-[0.42cqw] xl:w-[2.75cqw]" />
               <span className="text-[13px] font-medium uppercase tracking-[0.02em] sm:text-[15px] xl:text-[1.12cqw]">
@@ -161,7 +161,7 @@ className="mt-3 text-[34px] font-extrabold leading-[1.08] tracking-[-0.02em] tex
         </div>
 
         {/* Why choose us */}
-        <div className="px-5 pb-12 pt-8 sm:px-10 sm:pb-14 xl:px-[2.5cqw] xl:pb-[2.5cqw] xl:pt-[2cqw]">
+        <div className="px-5 pb-6 pt-6 sm:px-10 lg:pb-14 lg:pt-8 xl:px-[2.5cqw] xl:pb-[2.5cqw] xl:pt-[2cqw]">
           <div className="about-reveal relative flex flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_10px_30px_-10px_rgba(11,42,74,0.28)] xl:min-h-[11cqw] xl:flex-row xl:rounded-[2.2cqw]">
             <div className="flex shrink-0 flex-col bg-[#46BDFD] pb-1.5 xl:w-[16cqw] xl:rounded-r-[1.4cqw] xl:pb-0 xl:pr-[0.55cqw]">
               <div className="flex flex-1 flex-col justify-center bg-gradient-to-br from-[#123F6E] to-[#082747] px-6 py-8 text-white sm:px-8 xl:rounded-r-[1.2cqw] xl:py-[1.6cqw] xl:pl-[1.9cqw] xl:pr-0">

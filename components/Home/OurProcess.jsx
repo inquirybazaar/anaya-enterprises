@@ -72,38 +72,45 @@ export default function OurProcess({ bagImage = "/categories/titanium.png" }) {
           large && section.offsetHeight <= window.innerHeight && !stickyIsBlocked(wrapper);
         if (pinned) wrapper.dataset.pinned = "true";
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: pinned ? wrapper : sceneRef.current,
-            start: pinned ? "top top" : "clamp(top 90%)",
-            end: pinned ? "bottom bottom" : "clamp(top 35%)",
-            scrub: 0.6,
-            invalidateOnRefresh: true,
-          },
-        });
+ const tl = gsap.timeline({
+  scrollTrigger: pinned
+    ? {
+        trigger: wrapper,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+      }
+    : {
+        trigger: sceneRef.current,
+        start: "top 85%",
+        toggleActions: "restart none none reset",
+        invalidateOnRefresh: true,
+      },
+});
 
-        tl.to(bag, { x: distance, duration: 1, ease: "none" }, 0);
+tl.to(bag, { x: distance, duration: pinned ? 1 : 2.5, ease: "none" }, 0);
 
-        gsap.utils.toArray(".process-step").forEach((step, i) => {
-          if (pinned) {
-            if (i === 0) return;
-            tl.fromTo(step, { opacity: 0.35 }, { opacity: 1, duration: 0.08 }, REVEAL_AT[i]);
-          } else {
-            gsap.fromTo(
-              step,
-              { opacity: 0.35 },
-              {
-                opacity: 1,
-                scrollTrigger: {
-                  trigger: step,
-                  start: "clamp(top 90%)",
-                  end: "clamp(top 70%)",
-                  scrub: true,
-                },
-              }
-            );
-          }
-        });
+gsap.utils.toArray(".process-step").forEach((step, i) => {
+  if (pinned) {
+    if (i === 0) return;
+    tl.fromTo(step, { opacity: 0.35 }, { opacity: 1, duration: 0.08 }, REVEAL_AT[i]);
+  } else {
+    gsap.fromTo(
+      step,
+      { opacity: 0.35 },
+      {
+        opacity: 1,
+        duration: 0.5,
+        scrollTrigger: {
+          trigger: step,
+          start: "top 85%",
+          toggleActions: "play none none reverse",
+        },
+      }
+    );
+  }
+});
 
         // Short hold so the finished state is visible before the section releases
         if (pinned) tl.to({}, { duration: 0.15 });
@@ -112,7 +119,16 @@ export default function OurProcess({ bagImage = "/categories/titanium.png" }) {
       },
       wrapperRef
     );
+// Recalculate trigger points when the page height changes
+const refresh = gsap.delayedCall(0.2, () => ScrollTrigger.refresh()).pause();
+const observer = new ResizeObserver(() => refresh.restart(true));
+observer.observe(document.body);
 
+return () => {
+  observer.disconnect();
+  refresh.kill();
+  mm.revert();
+};
     return () => mm.revert();
   }, []);
 

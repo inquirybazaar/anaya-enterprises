@@ -97,77 +97,49 @@ function ContactHero() {
   return (
     <section
       aria-labelledby="contact-page-heading"
-      className="
-        relative isolate flex min-h-[280px]
-        flex-col items-center justify-center
-        overflow-hidden bg-[#F5FAFF]
-        px-5 py-14 text-center
-
-        sm:px-8 sm:py-16
-
-        lg:min-h-[400px]
-        lg:bg-[url('/contact.webp')]
-        lg:bg-cover
-        lg:bg-center
-        lg:bg-no-repeat
-      "
+      className="relative isolate flex flex-col items-center overflow-hidden bg-[#F5FAFF] text-center lg:min-h-[400px] lg:justify-center"
     >
-
       {/* ================= HERO CONTENT ================= */}
 
-      <div className="relative z-10 mx-auto w-full max-w-[670px] pt-20 lg:max-w-[40%]">
-
-        {/* ================= BREADCRUMB ================= */}
-
+      <div className="mx-auto w-full max-w-[670px] px-5 py-10 sm:px-8 lg:max-w-[40%] lg:px-0 lg:pb-16 lg:pt-20">
         <nav
           aria-label="Breadcrumb"
           className="contact-hero-breadcrumb flex items-center justify-center gap-2 text-sm font-medium text-muted"
         >
-          <Link
-            href="/"
-            className="transition-colors duration-300 hover:text-primary"
-          >
+          <Link href="/" className="transition-colors duration-300 hover:text-primary">
             Home
           </Link>
-
           <span aria-hidden="true">/</span>
-
-          <span
-            aria-current="page"
-            className="font-semibold text-primary"
-          >
+          <span aria-current="page" className="font-semibold text-primary">
             Contact
           </span>
         </nav>
 
-        {/* ================= MAIN HEADING ================= */}
-
         <div className="mt-5 overflow-hidden pb-2">
-
           <h1
             id="contact-page-heading"
             className="contact-hero-title text-[clamp(42px,5.2vw,76px)] font-bold leading-[1.06] tracking-[-0.055em] text-ink"
           >
             Contact Us
           </h1>
-
         </div>
-
-        {/* ================= BLUE LINE ================= */}
 
         <div
           aria-hidden="true"
           className="contact-hero-line mx-auto mt-3 h-[4px] w-14 rounded-full bg-[#123F6E]"
         />
 
-        {/* ================= DESCRIPTION ================= */}
-
         <p className="contact-hero-copy mx-auto mt-5 max-w-[520px] text-[15px] leading-[1.7] text-muted sm:text-[17px]">
           Get in touch with us for product enquiries and supply requirements.
         </p>
-
       </div>
 
+      {/* Full image below text on mobile, background on desktop */}
+      <img
+        src="/contact.webp"
+        alt=""
+        className="block h-auto w-full lg:absolute lg:inset-0 lg:-z-10 lg:h-full lg:object-cover"
+      />
     </section>
   );
 }

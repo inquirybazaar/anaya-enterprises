@@ -168,25 +168,31 @@ export default function Footer({
         {/* ================= MAIN CONTENT ================= */}
 
         <div className="grid items-start gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.3fr)_minmax(0,1.15fr)_minmax(0,0.7fr)] lg:gap-x-8">
-          {/* ================= COMPANY LOGO ================= */}
+{/* ================= COMPANY LOGO ================= */}
 
-          <div>
-            <Link
-              href="/"
-              aria-label="Aanya Enterprises home"
-              className="inline-flex rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              <div className="relative h-[125px] w-[142px] sm:h-[146px] sm:w-[160px] lg:h-[150px] lg:w-[170px]">
-                <Image
-                  src={logoSrc}
-                  alt="Aanya Enterprises"
-                  fill
-                  sizes="(max-width: 639px) 142px, (max-width: 1023px) 160px, 170px"
-                  className="object-contain"
-                />
-              </div>
-            </Link>
-          </div>
+<div className="min-w-0">
+  <Link
+    href="/"
+    aria-label="Aanya Enterprises home"
+    className="inline-flex rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+  >
+    <div className="relative h-[125px] w-[142px] sm:h-[146px] sm:w-[160px] lg:h-[150px] lg:w-[170px]">
+      <Image
+        src={logoSrc}
+        alt="Aanya Enterprises"
+        fill
+        sizes="(max-width: 639px) 142px, (max-width: 1023px) 160px, 170px"
+        className="object-contain"
+      />
+    </div>
+  </Link>
+
+  <p className="mt-4 max-w-[280px] text-[14px] leading-[1.7] text-[#E1EDF6]">
+    Aanya Enterprises supplies high-quality industrial chemicals and
+    essential raw materials to diverse industries, with a focus on reliable
+    supply and long-term business partnerships.
+  </p>
+</div>
 
           {/* ================= CONTACT DETAILS ================= */}
 

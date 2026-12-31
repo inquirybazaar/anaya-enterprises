@@ -11,12 +11,12 @@ function Wrapper({ className, children }) {
 function PathAwareWrapper({ children }) {
   const isHome = usePathname() === "/";
 
-  return <Wrapper className={isHome ? "" : "pt-28 lg:pt-36"}>{children}</Wrapper>;
+  return <Wrapper className={isHome ? "" : "pt-24 lg:pt-24"}>{children}</Wrapper>;
 }
 
 export default function PageWrapper({ children }) {
   return (
-    <Suspense fallback={<Wrapper className="pt-28 lg:pt-36">{children}</Wrapper>}>
+    <Suspense fallback={<Wrapper className="pt-24 lg:pt-24">{children}</Wrapper>}>
       <PathAwareWrapper>{children}</PathAwareWrapper>
     </Suspense>
   );

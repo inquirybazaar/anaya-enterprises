@@ -93,20 +93,20 @@ function Portrait({ director, side }) {
             alt={`${director.name}, ${director.role}`}
             fill
             unoptimized
-            sizes="(max-width: 1023px) 90vw, 380px"
+            sizes="(max-width: 1023px) 50vw, 380px"
             onError={() => setFailed(true)}
             style={{ objectFit: "cover", objectPosition: director.focus }}
           />
         )}
       </div>
       <div className="absolute inset-0 overflow-hidden rounded-full">
-      <div
+        <div
           className={`absolute bottom-0 flex h-[31%] flex-col items-center rounded-[12cqw_12cqw_0_0/10cqw_10cqw_0_0] bg-white pt-[3cqw] ${
             side === "left" ? "left-[14.5%] right-[12.5%]" : "inset-x-[13.5%]"
           }`}
         >
-          <h3 className="whitespace-nowrap text-[7.1cqw] font-extrabold leading-[1.2]">{director.name}</h3>
-          <p className="text-[5.1cqw] leading-[1.35] text-[#142F4E]">{director.role}</p>
+          <h3 className="whitespace-nowrap text-[8.5cqw] font-extrabold leading-[1.2] sm:text-[7.1cqw]">{director.name}</h3>
+          <p className="text-[7cqw] leading-[1.35] text-[#142F4E] sm:text-[5.1cqw]">{director.role}</p>
           <span className="mt-[1.2cqw] h-[1.1cqw] w-[18cqw] rounded-full bg-[#EAA91F]" />
         </div>
       </div>
@@ -146,15 +146,15 @@ export default function DirectorsSection() {
     <section
       ref={sectionRef}
       aria-labelledby="directors-heading"
-      className="overflow-hidden bg-gradient-to-b from-white to-[#F1F7FD] text-[#08305C] py-16"
+      className="overflow-hidden bg-gradient-to-b from-white to-[#F1F7FD] text-[#08305C] py-6 lg:py-16"
     >
       <div className="mx-auto max-w-[1905px] [container-type:inline-size]">
-        <div className="relative flex flex-col items-center gap-7 px-4 py-10 lg:block lg:h-[calc(825*var(--u))] lg:p-0 lg:[--u:calc(100cqw/1905)]">
+        <div className="relative flex flex-col items-center gap-7 px-4 lg:block lg:h-[calc(825*var(--u))] lg:p-0 lg:[--u:calc(100cqw/1905)]">
           <header data-anim="head" className="relative text-center lg:absolute lg:inset-x-0 lg:top-[calc(14*var(--u))]">
             <p className="flex items-center justify-center gap-3.5 text-[13px] font-bold uppercase tracking-[0.32em] before:h-[3px] before:w-12 before:bg-[#EAA91F] before:content-[''] after:h-[3px] after:w-12 after:bg-[#EAA91F] after:content-[''] lg:before:h-[calc(4*var(--u))] lg:before:w-[calc(92*var(--u))] lg:after:h-[calc(4*var(--u))] lg:after:w-[calc(92*var(--u))] lg:gap-[calc(24*var(--u))] lg:text-[length:calc(22*var(--u))] lg:leading-[calc(32*var(--u))]">Leadership</p>
             <h2
               id="directors-heading"
-className="mt-3 text-[34px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#06184a] sm:text-[46px] xl:mt-[0.6cqw] xl:text-[3cqw]"
+              className="mt-3 text-[34px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#06184a] sm:text-[46px] xl:mt-[0.6cqw] xl:text-[3cqw]"
             >
               Meet Our <span className="text-gold">Directors</span>
             </h2>
@@ -168,18 +168,18 @@ className="mt-3 text-[34px] font-extrabold leading-[1.08] tracking-[-0.02em] tex
             className="w-full max-w-[420px] rounded-[56px_24px_24px_24px] border-[1.5px] border-[#B5D9F4] bg-gradient-to-br from-white to-[#EDF6FE] p-7 lg:absolute lg:left-[calc(53*var(--u))] lg:top-[calc(229*var(--u))] lg:h-[calc(337*var(--u))] lg:w-[calc(428*var(--u))] lg:max-w-none lg:rounded-[calc(76*var(--u))_calc(30*var(--u))_calc(30*var(--u))] lg:px-[calc(32*var(--u))] lg:py-[calc(28*var(--u))]"
           >
             <Building2 className="h-16 w-16 text-[#1479C9] lg:h-[calc(84*var(--u))] lg:w-[calc(84*var(--u))]" strokeWidth={1.6} aria-hidden="true" />
-<h3 className="mt-2 text-3xl font-extrabold lg:mt-[calc(12*var(--u))] lg:whitespace-nowrap lg:text-[length:calc(37*var(--u))] lg:leading-[calc(46*var(--u))]">
-  <span className="bg-gradient-to-br from-[#123F6E] to-[#082747] bg-clip-text text-transparent">
-    Aanya
-  </span>{" "}
-  Enterprises
-</h3>
+            <h3 className="mt-2 text-3xl font-extrabold lg:mt-[calc(12*var(--u))] lg:whitespace-nowrap lg:text-[length:calc(37*var(--u))] lg:leading-[calc(46*var(--u))]">
+              <span className="bg-gradient-to-br from-[#123F6E] to-[#082747] bg-clip-text text-transparent">
+                Aanya
+              </span>{" "}
+              Enterprises
+            </h3>
 
             <span className="mb-4 mt-2.5 block h-1 w-[72px] rounded-full bg-[#EAA91F] lg:mb-[calc(18*var(--u))] lg:mt-[calc(8*var(--u))] lg:h-[calc(5*var(--u))] lg:w-[calc(84*var(--u))]" />
             <p className="text-[17px] leading-normal text-[#142F4E] lg:text-[length:calc(22*var(--u))] lg:leading-[calc(32*var(--u))]">Supplies high-quality raw materials and chemical solutions for a wide range of industries.</p>
           </div>
 
-          <div className="relative flex w-full flex-wrap justify-center gap-6 lg:static lg:block">
+          <div className="relative grid w-full max-w-[664px] grid-cols-2 justify-items-center gap-3 sm:gap-6 lg:static lg:block lg:max-w-none">
             <Portrait director={DIRECTORS[0]} side="left" />
             <Portrait director={DIRECTORS[1]} side="right" />
             <span
