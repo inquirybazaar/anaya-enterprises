@@ -546,7 +546,7 @@ export default function ContactPage({
   return (
     <main ref={pageRef} className="bg-white text-ink">
       <ContactHero />
-      <div className="mx-auto max-w-[1400px] px-5 py-10 sm:px-8 sm:py-12">
+      <div className="mx-auto max-w-[1400px] px-5 py-10 sm:px-8 sm:py-4">
         <div className="contact-form-grid grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,0.95fr)] lg:gap-10">
           <EnquiryForm endpoint={endpoint} />
           <EnquiryCard />

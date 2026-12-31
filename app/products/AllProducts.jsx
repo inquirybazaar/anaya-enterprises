@@ -119,7 +119,7 @@ function ProductsHero() {
     <section
       ref={heroRef}
       aria-labelledby="products-heading"
-      className="relative isolate overflow-hidden pt-20 bg-white"
+      className="relative isolate overflow-hidden pt-0 bg-white"
     >
       <div
         aria-hidden="true"
