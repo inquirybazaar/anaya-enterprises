@@ -207,7 +207,7 @@ export default function FAQSection({ imageSrc = "/download.webp", contactHref = 
               <span className="faq-eyebrow-text text-[13px] font-semibold text-gold-dark sm:text-[16px]">Frequently Asked Questions</span>
             </div>
             <div className="overflow-hidden pb-1">
-              <h2 id={`${uid}-heading`} className="faq-heading text-[clamp(32px,4vw,56px)] font-bold leading-[1.13] tracking-[-0.045em] text-ink">Answers to Your Questions</h2>
+              <h2 id={`${uid}-heading`} className="faq-heading text-[clamp(32px,4vw,56px)] font-bold leading-[1.13] tracking-[-0.045em] text-ink">Answers To Your Questions</h2>
             </div>
           </div>
           <p className="faq-intro max-w-[510px] text-[15px] leading-[1.65] text-muted sm:text-[17px] lg:justify-self-end lg:pb-1">Find helpful information about our products, supply and order enquiries.</p>
