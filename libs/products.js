@@ -1033,7 +1033,7 @@ export const PRODUCTS = [
     ],
     "category": "lithopone",
     "price": "₹110/Kg",
-    "image": "/categories/products/lithopone-b301.webp",
+    "image": "/categories/products/lithopone-b301_.webp",
     "href": "/products/lithopone-b301",
     "sourceUrl": "https://titaniumdioxidesuppliers.com/product/lithopone-b301/",
     "sourceImage": "https://titaniumdioxidesuppliers.com/storage/2025/05/Lithopone-B301.webp",
@@ -1046,10 +1046,101 @@ export const PRODUCTS = [
     ],
     "category": "lithopone",
     "price": null,
-    "image": "/categories/products/lithopone-b301.webp",
+    "image": "/categories/products/lithopone-b311_.webp",
     "href": "/products/lithopone-b311",
     "sourceUrl": "https://titaniumdioxidesuppliers.com/product/lithopone-b311/",
     "sourceImage": "https://titaniumdioxidesuppliers.com/storage/2025/05/Lithopone-B301.webp",
+    "features": []
+  },
+  {
+    "id": "lomon-billions-ds-911-lithopone",
+    "name": [
+      "Lomon Billions DS-911 Lithopone"
+    ],
+    "category": "lithopone",
+    "price": null,
+    "image": "/categories/products/lomon-billions-ds-911-lithopone_n.webp",
+    "href": "/products/lomon-billions-ds-911-lithopone",
+    "sourceUrl": "https://lithoponesupplier.com/product/lomon-billions-ds-911-lithopone/",
+    "sourceImage": "https://lithoponesupplier.com/wp-content/uploads/2025/09/Lomon-Billions-DS-911-Lithopone.webp",
+    "features": []
+  },
+  {
+    "id": "lithopone-powder-pp-bag",
+    "name": [
+      "Lithopone Powder, PP Bag"
+    ],
+    "category": "lithopone",
+    "price": null,
+    "image": "/categories/products/lithopo_.webp",
+    "href": "/products/lithopone-powder-pp-bag",
+    "sourceUrl": "https://lithoponesupplier.com/product/lithopone-powder-pp-bag/",
+    "sourceImage": "https://lithoponesupplier.com/wp-content/uploads/2025/09/Lithopo.webp",
+    "features": []
+  },
+  {
+    "id": "lithopone-pigment-powder",
+    "name": [
+      "Lithopone Pigment Powder"
+    ],
+    "category": "lithopone",
+    "price": null,
+    "image": "/categories/products/lithopone-pigment-powder.webp",
+    "href": "/products/lithopone-pigment-powder",
+    "sourceUrl": "https://lithoponesupplier.com/product/lithopone-pigment-powder/",
+    "sourceImage": "https://lithoponesupplier.com/wp-content/uploads/2025/09/Lithopone-Pigment-Powder.webp",
+    "features": []
+  },
+  {
+    "id": "lithopone-powder-imported",
+    "name": [
+      "Lithopone Powder (Imported)"
+    ],
+    "category": "lithopone",
+    "price": null,
+    "image": "/categories/products/lithopone-powder-imported.webp",
+    "href": "/products/lithopone-powder-imported",
+    "sourceUrl": "https://lithoponesupplier.com/product/lithopone-powder-imported/",
+    "sourceImage": "https://lithoponesupplier.com/wp-content/uploads/2025/09/Lithopone-Powder-Imported.webp",
+    "features": []
+  },
+  {
+    "id": "lithopone-chemical",
+    "name": [
+      "Lithopone Chemical"
+    ],
+    "category": "lithopone",
+    "price": null,
+    "image": "/categories/products/lithopone-chemical.webp",
+    "href": "/products/lithopone-chemical",
+    "sourceUrl": "https://lithoponesupplier.com/product/lithopone-chemical/",
+    "sourceImage": "https://lithoponesupplier.com/wp-content/uploads/2025/09/Lithopone-Chemical.webp",
+    "features": []
+  },
+  {
+    "id": "lithopone-07-powder",
+    "name": [
+      "Lithopone 07 Powder"
+    ],
+    "category": "lithopone",
+    "price": null,
+    "image": "/categories/products/lithopone-powder07.webp",
+    "href": "/products/lithopone-07-powder",
+    "sourceUrl": "https://lithoponesupplier.com/product/lithopone-07-powder/",
+    "sourceImage": "https://lithoponesupplier.com/wp-content/uploads/2025/09/Lithopone-powder.webp",
+    "features": []
+  },
+  {
+    "id": "lithopone-powder",
+    "name": [
+      "Lithopone Powder"
+    ],
+    "category": "lithopone",
+    "price": null,
+    "image": "/categories/products/lithopone-powder-1.webp",
+    "href": "/products/lithopone-powder",
+    "sourceUrl": "https://lithoponesupplier.com/product/lithopone-powder/",
+    "sourceImage": "https://lithoponesupplier.com/wp-content/uploads/2025/09/Lithopone-powder-1.webp",
     "features": []
   }
 ];

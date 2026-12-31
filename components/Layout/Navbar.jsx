@@ -18,9 +18,6 @@ const NAV_LINKS = [
 const isActive = (pathname, href) =>
   href === "/" ? pathname === "/" : pathname === href || pathname?.startsWith(href + "/");
 
-// usePathname() suspends while prerendering routes with unknown params
-// (e.g. /products/[slug]), so only these small components read it, each inside
-// <Suspense>. The rest of the navbar stays in the prerendered HTML.
 function WithPathname({ children }) {
   return children(usePathname());
 }
@@ -150,16 +147,15 @@ export default function Navbar({
           <Suspense fallback={null}>
             <CloseOnNavigate onNavigate={setMenuOpen} />
           </Suspense>
-          <div className="flex  items-center justify-between gap-4 rounded-full bg-white px-4 py-8 md:py-4 text-ink shadow-[0_8px_30px_rgba(0,0,0,0.08)] sm:px-6 xl:px-8">
-
-            <Link href="/" aria-label="Aanya Enterprises home" className="relative block h-10 w-[130px] shrink-0 md:h-17 sm:w-[185px]">
+          <div className="flex items-center justify-between gap-4 rounded-full bg-white px-4 py-2 md:py-4 text-ink shadow-[0_8px_30px_rgba(0,0,0,0.08)] sm:px-6 xl:px-8">
+            <Link href="/" aria-label="Aanya Enterprises home" className="relative block h-16 w-[130px] shrink-0 md:h-17 sm:w-[185px]">
               <Image
                 unoptimized
                 src={logoSrc}
                 alt="Aanya Enterprises"
                 height={100}
                 width={100}
-                className="object-cover h-auto object-left"
+                className="h-full w-auto object-contain object-left md:h-auto md:w-[100px]"
               />
             </Link>
 
